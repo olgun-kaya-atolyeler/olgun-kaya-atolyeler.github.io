@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yükselteç: Tek Transistörlü Amfi</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -62,7 +61,7 @@
   @media (max-width:760px){
     :root, :root[data-mode="proj"]{
       --board-h:520px;
-      --board-fik:860px; --board-nok:860px; --board-kaz:860px; --board-boo:860px;
+      --board-fik:1060px; --board-nok:1000px; --board-kaz:1000px; --board-boo:1060px;
     }
   }
 
@@ -476,7 +475,7 @@
         <div class="ctl-row" id="row-fik">
           <div class="field"><label for="f-fgir">Giriş <em id="v-fgir"></em></label>
             <input id="f-fgir" type="range" min="10" max="150" step="5" value="100"></div>
-          <div class="btn-group sm"><button type="button" id="b-fcalis">Canlandır</button></div>
+          <div class="btn-group sm"><button type="button" id="b-fcalis">Dondur</button></div>
           <span class="ctl-note" id="f-note"></span>
         </div>
 
@@ -625,7 +624,7 @@
   var S = {
     mode:'fik',
     /* --- sahne 1: yükseltme fikri --- */
-    fGir:0.1, fCalis:false,
+    fGir:0.1, fCalis:true,
     /* --- sahne 2: çalışma noktası --- */
     nR2:43e3, nGir:0.1,
     /* --- sahne 3: kazanç --- */
@@ -671,7 +670,7 @@
   var sysDark = window.matchMedia('(prefers-color-scheme: dark)');
   var stored = null;
   try { stored = localStorage.getItem('dalga-tema'); } catch(e){}
-  if (stored === 'light' || stored === 'dark' || MODES[stored]) applyTheme(stored, false);
+  if (stored === 'light' || stored === 'dark' || MODES[stored]) { applyTheme(stored, false); readColors(); }
   else markTheme(sysDark.matches ? 'dark' : 'light');
   sysDark.addEventListener('change', function(){
     readColors(); render();
@@ -1357,65 +1356,10 @@
   var DEV = { r1:430e3, r2:43e3, rc:10e3, re:390 };
   var TCACHE = {};
   function tabloAl(d){ var k = d.r1 + '|' + d.r2 + '|' + d.rc + '|' + d.re; if (!TCACHE[k]){ TCACHE[k] = { T:tablo(d), D:devre(d) }; } return TCACHE[k]; }
-  function drawFik(w, h){
-    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, X = tabloAl(DEV), T = X.T, D = X.D, A = S.fGir, K2 = kirpDurum(T, D, A);
-    var cik = (tabOku(T, -A) - tabOku(T, A))/2;
-    sahneBaslik(w, 'YÜKSELTME FİKRİ  ·  giriş ' + vTxt(A) + ' tepe → çıkış ' + vTxt(cik) + ' tepe, ters',
-      'kazanç × ' + kis(cik/A, 0) + '  ·  ' + dbTxt(20*lg(cik/A)), C.sin, '× ' + kis(cik/A, 0));
-    var P = yerlesim(dar, top, pad, w, h, dar ? [0.44, 0.20] : [0.58, 0.22, 0.64, 0.56]), P1 = P[0], P2 = P[1], P3 = P[2];
-    frame(P1[0], P1[1], P1[2], P1[3]);
-    baslikP(dar ? 'DEVRE' : 'DEVRE  ·  ortak emetörlü tek transistör: en basit yükselteç', P1[0], P1[1], dar);
-    devreCiz([P1[0], P1[1] + 16*K.fs, P1[2], P1[3] - 36*K.fs], DEV, D, { gir:A, cik:cik, kirp:K2.ust || K2.alt ? Math.min(Math.abs(K2.cikUst), Math.abs(K2.cikAlt)) : null }, dar);
-    txt(sig('taban biraz yükselince kolektör akımı artar, Rc’de daha çok gerilim düşer: kolektör iner', 'küçük giriş, büyük ve ters çıkış', P1[2] - 24*K.fs, 8.5),
-      P1[0] + P1[2]/2, P1[1] + P1[3] - 11*K.fs, C.ink3, 8.5, 'center', MONO);
-    sayiPanel(P2, dar ? 'SAYILAR' : 'SAYILAR  ·  β = 200 (bu sayfa)', [
-      ['giriş (tepe)', vTxt(A), C.cos],
-      ['çıkış (tepe)', vTxt(cik), C.sin],
-      ['kazanç', '× ' + kis(cik/A, 1) + ' (' + dbTxt(20*lg(cik/A)) + ')', C.sin, '× ' + kis(cik/A, 0)],
-      ['Rc ÷ (Re + re)', '× ' + kis(D.kaz, 1), C.ink2],
-      ['kolektör akımı', aTxt(D.o.ic), C.ink2],
-      ['durum', K2.ad, K2.ust || K2.alt ? C.arc : C.ink, K2.kisa]
-    ], dar);
-    voltCiz(P3, D, T, A, S.anim*0.25, dar ? 'AYNI ÖLÇEKTE' : 'AYNI ÖLÇEKTE  ·  ince: taban, kalın: kolektör · 0–9 V', dar);
-  }
-
   /* ================= SAHNE 2: ÇALIŞMA NOKTASI =================
      R2 tabanın dinlenme gerilimini, o da kolektörün dinlenme gerilimini belirler. Sinyal bu noktanın
      etrafında iki yöne salınır: yukarıda 9 V, aşağıda emetörün hemen üstü. Ortada durmazsa bir yandan
      kırpılır.                                                                                          */
-  function drawNok(w, h){
-    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, d = { r1:DEV.r1, r2:S.nR2, rc:DEV.rc, re:DEV.re }, X = tabloAl(d), T = X.T, D = X.D, A = S.nGir, K2 = kirpDurum(T, D, A);
-    var o = D.o, ustPay = VCC - o.vc, altPay = o.vc - o.ve - VCE_SAT;
-    sahneBaslik(w, 'ÇALIŞMA NOKTASI  ·  R2 ' + ohmTxt(S.nR2) + '  ·  kolektör dinlenmede ' + vTxt(o.vc) + '  ·  giriş ' + vTxt(A),
-      K2.ad, K2.ust || K2.alt ? C.arc : C.sin, K2.kisa);
-    var P = yerlesim(dar, top, pad, w, h, dar ? [0.44, 0.20] : [0.58, 0.22, 0.64, 0.56]), P1 = P[0], P2 = P[1], P3 = P[2];
-    frame(P1[0], P1[1], P1[2], P1[3]);
-    baslikP(dar ? 'DEVRE' : 'DEVRE  ·  R2 tabanın, taban da kolektörün dinlenme gerilimini belirler', P1[0], P1[1], dar);
-    var cik = (tabOku(T, -A) - tabOku(T, A))/2;
-    var Q = dar ? [P1[0], P1[1] + 16*K.fs, P1[2], P1[3] - 36*K.fs] : [P1[0], P1[1] + 16*K.fs, P1[2]*0.78, P1[3] - 36*K.fs];
-    devreCiz(Q, d, D, { gir:A, cik:cik, kirp:K2.ust || K2.alt ? Math.min(Math.abs(K2.cikUst), Math.abs(K2.cikAlt)) : null }, dar);
-    /* dikey gösterge: 0–9 V ve kolektörün dinlenme noktası */
-    if (!dar){
-      var gx = P1[0] + P1[2]*0.89, g0 = P1[1] + 40*K.fs, g1 = P1[1] + P1[3] - 44*K.fs, GY = function(v){ return g1 - v/9*(g1 - g0); };
-      ctx.fillStyle = mixc(C.panel, C.ink3, 0.12); ctx.fillRect(gx - 7*K.fs, g0, 14*K.fs, g1 - g0);
-      ctx.fillStyle = mixc(C.panel, C.sin, 0.35); ctx.fillRect(gx - 7*K.fs, GY(Math.min(9, o.vc + cik)), 14*K.fs, GY(Math.max(o.ve + VCE_SAT, o.vc - cik)) - GY(Math.min(9, o.vc + cik)));
-      ctx.fillStyle = C.sin; ctx.fillRect(gx - 11*K.fs, GY(o.vc) - 1.5, 22*K.fs, 3);
-      txt('9 V', gx, g0 - 9*K.fs, C.ink3, 7.5, 'center', MONO); txt('0', gx, g1 + 9*K.fs, C.ink3, 7.5, 'center', MONO);
-      txt('Vc', gx - 14*K.fs, GY(o.vc), C.sin, 8, 'right', MONO, 600);
-      txt('salınım', gx, g1 + 22*K.fs, C.ink3, 7.5, 'center', MONO);
-    }
-    txt(sig(K2.ust ? 'kolektör 9 V’a çok yakın: tepeler tavana çarpıyor (transistör kapanıyor)' : K2.alt ? 'kolektör çok aşağıda: dipler tabana çarpıyor (transistör tam açılıyor)' : 'kolektör ortaya yakın: sinyal iki yöne de rahatça salınıyor',
-      K2.ad, P1[2] - 24*K.fs, 8.5), P1[0] + P1[2]/2, P1[1] + P1[3] - 11*K.fs, K2.ust || K2.alt ? C.arc : C.ink3, 8.5, 'center', MONO);
-    sayiPanel(P2, dar ? 'SAYILAR' : 'SAYILAR  ·  R1 430 kΩ, Rc 10 kΩ, Re 390 Ω', [
-      ['taban (dinlenme)', vTxt(o.vbn), C.cos],
-      ['kolektör (dinlenme)', vTxt(o.vc), C.sin],
-      ['yukarı pay', vTxt(Math.max(0, ustPay)), C.ink2],
-      ['aşağı pay', vTxt(Math.max(0, altPay)), C.ink2],
-      ['çıkış tepe (temiz olsa)', vTxt(D.kaz*A), C.sin, vTxt(D.kaz*A)],
-      ['durum', K2.ad, K2.ust || K2.alt ? C.arc : C.ink, K2.kisa]
-    ], dar);
-    voltCiz(P3, D, T, A, S.anim*0.25, dar ? 'AYNI ÖLÇEKTE' : 'AYNI ÖLÇEKTE  ·  kesikli çizgiler: kolektörün gidebileceği tavan ve taban', dar);
-  }
   /* ================= SAHNE 3: KAZANÇ =================
      Kazanç kabaca Rc ÷ Re. Re küçüldükçe kazanç büyür; ama çok küçülünce transistörün kendi iç
      direnci re (≈ 26 mV ÷ Ic) belirleyici olur: kazanç artık dirençlere değil transistöre bağlıdır
@@ -1427,41 +1371,6 @@
     var lo = 1e3, hi = 400e3;
     for (var k = 0; k < 50; k++){ var m = (lo + hi)/2; if (devre({ r1:DEV.r1, r2:m, rc:DEV.rc, re:re }).o.vc > 4.5) lo = m; else hi = m; }
     return (RE_R2[re] = Math.round((lo + hi)/2/100)*100);
-  }
-  function drawKaz(w, h){
-    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, d = { r1:DEV.r1, r2:r2Icin(S.kRe), rc:DEV.rc, re:S.kRe }, X = tabloAl(d), T = X.T, D = X.D, A = S.kGir, K2 = kirpDurum(T, D, A);
-    var cik = (tabOku(T, -A) - tabOku(T, A))/2, kucuk = (tabOku(T, -0.005) - tabOku(T, 0.005))/0.01;
-    sahneBaslik(w, 'KAZANÇ  ·  Re ' + ohmTxt(S.kRe) + '  ·  kazanç × ' + kis(kucuk, 0) + '  ·  giriş ' + vTxt(A),
-      K2.ad + '  ·  çıkış ' + vTxt(cik), K2.ust || K2.alt ? C.arc : C.sin, '× ' + kis(kucuk, 0));
-    var P = yerlesim(dar, top, pad, w, h, dar ? [0.44, 0.20] : [0.58, 0.22, 0.64, 0.56]), P1 = P[0], P2 = P[1], P3 = P[2];
-    frame(P1[0], P1[1], P1[2], P1[3]);
-    baslikP(dar ? 'DEVRE' : 'DEVRE  ·  emetör direnci Re kazancı belirler', P1[0], P1[1], dar);
-    var Q = dar ? [P1[0], P1[1] + 16*K.fs, P1[2], P1[3] - 36*K.fs] : [P1[0], P1[1] + 16*K.fs, P1[2]*0.72, P1[3] - 36*K.fs];
-    devreCiz(Q, d, D, { gir:A, cik:cik, kirp:K2.ust || K2.alt ? Math.min(Math.abs(K2.cikUst), Math.abs(K2.cikAlt)) : null }, dar);
-    if (!dar){
-      /* sağda: dört Re için kazanç çubukları */
-      var bx0 = P1[0] + P1[2]*0.76, bx1 = P1[0] + P1[2] - 14*K.fs, by = P1[1] + 44*K.fs, rs = Math.min(40*K.fs, (P1[3] - 100*K.fs)/4);
-      txt('küçük sinyalde kazanç', (bx0 + bx1)/2, by - 16*K.fs, C.ink2, 7.5, 'center', MONO, 600);
-      RE_SEC.forEach(function(re, k){
-        var dd = { r1:DEV.r1, r2:r2Icin(re), rc:DEV.rc, re:re }, XX = tabloAl(dd), g = (tabOku(XX.T, -0.005) - tabOku(XX.T, 0.005))/0.01, yy = by + k*rs + 8*K.fs, sec = re === S.kRe;
-        var L = (bx1 - bx0)*Math.min(1, g/100);
-        txt(ohmTxt(re), bx0, yy - 9*K.fs, sec ? C.ink : C.ink3, 7.5, 'left', MONO, 600);
-        ctx.fillStyle = mixc(C.panel, C.sin, sec ? 0.9 : 0.35); ctx.fillRect(bx0, yy, L, 7*K.fs);
-        txt('× ' + kis(g, 0), bx1, yy - 9*K.fs, sec ? C.sin : C.ink3, 7.5, 'right', MONO, 600);
-      });
-      txt('Rc ÷ (Re + re)', (bx0 + bx1)/2, by + 4*rs + 16*K.fs, C.ink3, 7.5, 'center', MONO);
-    }
-    txt(sig(S.kRe <= 47 ? 'Re çok küçük: kazanç transistörün iç direncine bağlı kaldı, sinyal çarpılıyor' : K2.ust || K2.alt ? 'kazanç büyük, giriş de büyük: çıkış 9 V’luk alana sığmıyor' : 'kazanç ≈ Rc ÷ Re: dirençlerle ayarlanır, transistöre pek bağlı değil',
-      K2.ad, P1[2] - 24*K.fs, 8.5), P1[0] + P1[2]/2, P1[1] + P1[3] - 11*K.fs, K2.ust || K2.alt ? C.arc : C.ink3, 8.5, 'center', MONO);
-    sayiPanel(P2, dar ? 'SAYILAR' : 'SAYILAR  ·  Rc 10 kΩ, kolektör 4,5 V’ta', [
-      ['Re', ohmTxt(S.kRe), C.sin],
-      ['Rc ÷ Re', '× ' + kis(DEV.rc/S.kRe, 0), C.ink2],
-      ['transistörün re', kis(D.re_, 0) + ' Ω', C.ink2],
-      ['kazanç (küçük sinyal)', '× ' + kis(kucuk, 0) + ' (' + dbTxt(20*lg(kucuk)) + ')', C.sin, '× ' + kis(kucuk, 0)],
-      ['temiz en büyük giriş', vTxt(temizSinir(T, D)), C.cos],
-      ['durum', K2.ad, K2.ust || K2.alt ? C.arc : C.ink, K2.kisa]
-    ], dar);
-    voltCiz(P3, D, T, A, S.anim*0.25, dar ? 'AYNI ÖLÇEKTE' : 'AYNI ÖLÇEKTE  ·  ince: taban, kalın: kolektör · 0–9 V', dar);
   }
   function temizSinir(T, D){ for (var a = 0.005; a < 1.5; a += 0.005){ var k = kirpDurum(T, D, a); if (k.ust || k.alt) return a - 0.005; } return 1.5; }
 
@@ -1475,35 +1384,687 @@
     var cik = S.bAcik ? (tabOku(X.T, -A) - tabOku(X.T, A))/2*vol : A;
     return { X:X, A:A, vol:vol, K2:K2, cik:cik, db:20*lg(cik/A) };
   }
+  /* ================= GÖRSEL KİT (14 ve 15 ortak; her atölyeye KOPYALANIR) =================
+     Gerçeğe benzeyen parçalar: boru ve su, yaylı kapaklı vana, pil, LED, TO-92, röle,
+     akan akım noktaları, büyük sayı kartları. Hepsi tema renklerinden türetilir.           */
+  function kRgba(c, a){ var q = rgbOf(c); return 'rgba(' + q[0] + ',' + q[1] + ',' + q[2] + ',' + a + ')'; }
+  function kKoyu(){ return K.glow > 0; }
+  function kGrad(x0, y0, x1, y1, stops){
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    stops.forEach(function(s2, i){ g.addColorStop(s2[0] != null && typeof s2 !== 'string' ? s2[0] : i/(stops.length - 1), typeof s2 === 'string' ? s2 : s2[1]); });
+    return g;
+  }
+  function kYuvarlak(x, y, w2, h2, r){
+    r = Math.min(r, w2/2, h2/2);
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w2 - r, y); ctx.quadraticCurveTo(x + w2, y, x + w2, y + r);
+    ctx.lineTo(x + w2, y + h2 - r); ctx.quadraticCurveTo(x + w2, y + h2, x + w2 - r, y + h2);
+    ctx.lineTo(x + r, y + h2); ctx.quadraticCurveTo(x, y + h2, x, y + h2 - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function kGolge(on, b, oy){ if (on){ ctx.shadowColor = kKoyu() ? 'rgba(0,0,0,.6)' : 'rgba(11,22,32,.22)'; ctx.shadowBlur = (b || 10)*K.fs; ctx.shadowOffsetY = (oy == null ? 3 : oy)*K.fs; } else { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; } }
+  /* metal ve su renkleri */
+  function kMetal(){ return kKoyu() ? ['#2a3644', '#7d8fa3', '#c9d6e3', '#5d6f82', '#1c2631'] : ['#7f8c99', '#c9d3dc', '#f4f7fa', '#a9b6c2', '#6c7987']; }
+  function kSu(){ return kKoyu() ? ['#0b4a66', '#1d86b3', '#3fbfe8'] : ['#2f86bd', '#58a9d8', '#9fd2ef']; }
+  function kSuDuz(a){ return kKoyu() ? 'rgba(40,150,200,' + (a == null ? 1 : a) + ')' : 'rgba(70,150,205,' + (a == null ? 1 : a) + ')'; }
+  /* yatay boru parçası (eksen y, iç yarıçap r, duvar d) */
+  function kBoruY(x0, x1, y, r, d){
+    var R = r + d, M = kMetal();
+    ctx.fillStyle = kGrad(0, y - R, 0, y + R, [[0, M[4]], [0.18, M[1]], [0.32, M[2]], [0.62, M[3]], [1, M[0]]]);
+    ctx.fillRect(Math.min(x0, x1), y - R, Math.abs(x1 - x0), 2*R);
+  }
+  function kBoruD(x, y0, y1, r, d){
+    var R = r + d, M = kMetal();
+    ctx.fillStyle = kGrad(x - R, 0, x + R, 0, [[0, M[4]], [0.18, M[1]], [0.32, M[2]], [0.62, M[3]], [1, M[0]]]);
+    ctx.fillRect(x - R, Math.min(y0, y1), 2*R, Math.abs(y1 - y0));
+  }
+  function kDirsek(x, y, R){                      /* boru köşesi : dolu daire, radyal parlak */
+    var M = kMetal(), g = ctx.createRadialGradient(x - R*0.3, y - R*0.35, R*0.1, x, y, R);
+    g.addColorStop(0, M[2]); g.addColorStop(0.6, M[1]); g.addColorStop(1, M[4]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.fill();
+  }
+  function kFlans(x, y, R, dikey){                /* boru birleşim bileziği */
+    var M = kMetal(), w2 = 7*K.fs, h2 = R*2 + 8*K.fs;
+    ctx.fillStyle = dikey ? kGrad(0, y - w2/2, 0, y + w2/2, [M[4], M[2], M[0]]) : kGrad(x - w2/2, 0, x + w2/2, 0, [M[4], M[2], M[0]]);
+    if (dikey) ctx.fillRect(x - h2/2, y - w2/2, h2, w2); else ctx.fillRect(x - w2/2, y - h2/2, w2, h2);
+  }
+  /* boru içindeki su : dolu bant + akış çizgileri (hız ∝ oran) */
+  function kSuY(x0, x1, y, r, oran, t, faz){
+    var S2 = kSu(), xa = Math.min(x0, x1), xb = Math.max(x0, x1);
+    ctx.fillStyle = kGrad(0, y - r, 0, y + r, [S2[0], S2[1], S2[2], S2[1], S2[0]]); ctx.fillRect(xa, y - r, xb - xa, 2*r);
+    if (oran > 0.003){
+      var yon = x1 >= x0 ? 1 : -1, ad = 22*K.fs, hiz = (40 + 260*oran)*K.fs, off = ((t*hiz + (faz || 0)) % ad + ad) % ad;
+      ctx.save(); ctx.beginPath(); ctx.rect(xa, y - r, xb - xa, 2*r); ctx.clip();
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.25 + 0.45*Math.min(1, oran*2)) + ')'; LW(1.4);
+      for (var k = -1; k < (xb - xa)/ad + 1; k++){
+        var xx = yon > 0 ? xa + k*ad + off : xb - k*ad - off;
+        for (var j = 0; j < 3; j++){
+          var yy = y - r*0.55 + j*r*0.55, L = (6 + 10*oran)*K.fs*(j === 1 ? 1.3 : 0.8), sx = xx + (j - 1)*ad*0.33;
+          line(sx, yy, sx - yon*L, yy);
+        }
+      }
+      ctx.restore();
+    }
+  }
+  function kSuD(x, y0, y1, r, oran, t, faz){
+    var S2 = kSu(), ya = Math.min(y0, y1), yb = Math.max(y0, y1);
+    ctx.fillStyle = kGrad(x - r, 0, x + r, 0, [S2[0], S2[1], S2[2], S2[1], S2[0]]); ctx.fillRect(x - r, ya, 2*r, yb - ya);
+    if (oran > 0.003){
+      var yon = y1 >= y0 ? 1 : -1, ad = 18*K.fs, hiz = (40 + 200*oran)*K.fs, off = ((t*hiz + (faz || 0)) % ad + ad) % ad;
+      ctx.save(); ctx.beginPath(); ctx.rect(x - r, ya, 2*r, yb - ya); ctx.clip();
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.3 + 0.4*Math.min(1, oran*2)) + ')'; LW(1.3);
+      for (var k = -1; k < (yb - ya)/ad + 1; k++){
+        var yy = yon > 0 ? ya + k*ad + off : yb - k*ad - off;
+        line(x, yy, x, yy - yon*(5 + 8*oran)*K.fs);
+      }
+      ctx.restore();
+    }
+  }
+  /* su çarkı (yük) : boru içinde döner */
+  function kCark(x, y, R, aci, kanat){
+    var M = kMetal(), n2 = kanat || 8;
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = kKoyu() ? '#0d2533' : '#e4eef5'; ctx.beginPath(); ctx.arc(0, 0, R*1.08, 0, TAU); ctx.fill();
+    ctx.rotate(aci);
+    for (var k = 0; k < n2; k++){
+      ctx.save(); ctx.rotate(TAU*k/n2);
+      ctx.fillStyle = kGrad(0, -R*0.18, 0, R*0.18, [M[4], M[2], M[0]]);
+      ctx.beginPath(); ctx.moveTo(R*0.2, -R*0.1); ctx.lineTo(R*0.98, -R*0.16); ctx.quadraticCurveTo(R*1.02, 0, R*0.98, R*0.06); ctx.lineTo(R*0.2, R*0.1); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    var g = ctx.createRadialGradient(-R*0.08, -R*0.08, 1, 0, 0, R*0.28); g.addColorStop(0, M[2]); g.addColorStop(1, M[4]);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R*0.26, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  /* yay (zikzak, dikey) */
+  function kYay(x, y0, y1, gen, n2){
+    ctx.strokeStyle = kKoyu() ? '#c9d6e3' : '#56636f'; LW(2.2);
+    ctx.beginPath(); ctx.moveTo(x, y0);
+    for (var k = 1; k <= n2; k++){ var yy = y0 + (y1 - y0)*(k - 0.5)/n2; ctx.lineTo(x + (k % 2 ? gen : -gen), yy); }
+    ctx.lineTo(x, y1); ctx.stroke();
+  }
+  /* akan akım noktaları : bir yol boyunca, hız ve sıklık akımla */
+  function kYolUz(pts){ var L = 0; for (var i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]); return L; }
+  function kYolNokta(pts, s){
+    for (var i = 1; i < pts.length; i++){
+      var L = Math.hypot(pts[i][0] - pts[i-1][0], pts[i][1] - pts[i-1][1]);
+      if (s <= L){ var u = s/Math.max(L, 1e-6); return [pts[i-1][0] + (pts[i][0] - pts[i-1][0])*u, pts[i-1][1] + (pts[i][1] - pts[i-1][1])*u]; }
+      s -= L;
+    }
+    return pts[pts.length - 1];
+  }
+  function kAkim(pts, oran, col, t, r){
+    if (oran <= 0.002) return;
+    var L = kYolUz(pts), ad = (26 - 14*Math.min(1, oran))*K.fs, hiz = (18 + 110*Math.min(1, oran))*K.fs, off = (t*hiz) % ad;
+    ctx.fillStyle = col; glowOn(col, 6);
+    for (var s2 = off; s2 < L; s2 += ad){ var p = kYolNokta(pts, s2); ctx.beginPath(); ctx.arc(p[0], p[1], (r || 2.6)*K.fs, 0, TAU); ctx.fill(); }
+    glowOff();
+  }
+  /* kablo : yumuşak kenarlı kalın tel (renkli kılıflı) */
+  function kKablo(pts, col, lw){
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = kKoyu() ? 'rgba(0,0,0,.55)' : 'rgba(11,22,32,.25)'; LW((lw || 3) + 2);
+    ctx.beginPath(); pts.forEach(function(p, k){ if (k) ctx.lineTo(p[0], p[1] + 1); else ctx.moveTo(p[0], p[1] + 1); }); ctx.stroke();
+    ctx.strokeStyle = col; LW(lw || 3);
+    ctx.beginPath(); pts.forEach(function(p, k){ if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+  }
+  /* 9 V pil (dik blok, uçlar üstte) */
+  function kPil9(x, y, w2, h2, etiket){
+    kGolge(true, 10, 3);
+    ctx.fillStyle = kGrad(x - w2/2, 0, x + w2/2, 0, ['#16191d', '#3a3f46', '#1c2025']); kYuvarlak(x - w2/2, y - h2/2, w2, h2, 4*K.fs); ctx.fill();
+    kGolge(false);
+    /* etiket bandı */
+    ctx.fillStyle = kGrad(x - w2/2, 0, x + w2/2, 0, ['#b8560e', '#f08a24', '#b8560e']); ctx.fillRect(x - w2/2, y - h2*0.05, w2, h2*0.34);
+    txt('9V', x, y + h2*0.12, '#fff', Math.max(9, w2/K.fs*0.36), 'center', SANS, 700);
+    /* uçlar */
+    var M = kMetal(), uy = y - h2/2;
+    ctx.fillStyle = kGrad(0, uy - 7*K.fs, 0, uy, [M[2], M[0]]);
+    ctx.fillRect(x - w2*0.32, uy - 6*K.fs, w2*0.2, 6*K.fs);
+    ctx.beginPath(); ctx.arc(x + w2*0.22, uy - 3.5*K.fs, w2*0.12, 0, TAU); ctx.fill();
+    txt('+', x - w2*0.22, uy - 14*K.fs, C.sin, 11, 'center', SANS, 700);
+    txt('−', x + w2*0.22, uy - 14*K.fs, C.ink2, 11, 'center', SANS, 700);
+    if (etiket) txt(etiket, x, y + h2/2 + 14*K.fs, C.ink2, 10, 'center', SANS, 600);
+    return { art:[x - w2*0.22, uy - 6*K.fs], eksi:[x + w2*0.22, uy - 6*K.fs] };
+  }
+  /* LED (5 mm kubbe), parlaklık 0..1, renk */
+  function kLed(x, y, r, par, renk){
+    renk = renk || '#ff3b2f';
+    if (par > 0.01){
+      var R = r*(2.4 + 4*par), g = ctx.createRadialGradient(x, y - r*0.2, 0, x, y - r*0.2, R);
+      g.addColorStop(0, kRgba(renk, 0.55*par + 0.1)); g.addColorStop(0.35, kRgba(renk, 0.25*par)); g.addColorStop(1, kRgba(renk, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - r*0.2, R, 0, TAU); ctx.fill();
+    }
+    var M = kMetal();
+    ctx.strokeStyle = M[0]; LW(2); line(x - r*0.4, y + r*0.9, x - r*0.4, y + r*2.4); line(x + r*0.4, y + r*0.9, x + r*0.4, y + r*2.0);
+    var koyu = mixc('#3a0d0b', renk, 0.35), aciq = mixc(renk, '#ffffff', 0.55);
+    ctx.fillStyle = kGrad(x - r, 0, x + r, 0, par > 0.05 ? [mixc(renk, '#ffd9cf', par*0.6), mixc(renk, '#ffffff', 0.25 + 0.6*par), renk] : [koyu, mixc(koyu, renk, 0.6), koyu]);
+    ctx.beginPath(); ctx.moveTo(x - r, y + r*0.9); ctx.lineTo(x - r, y - r*0.2); ctx.arc(x, y - r*0.2, r, Math.PI, 0); ctx.lineTo(x + r, y + r*0.9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = kGrad(0, y + r*0.8, 0, y + r*1.05, [mixc(renk, '#000', 0.2), mixc(renk, '#000', 0.5)]); ctx.fillRect(x - r*1.15, y + r*0.78, r*2.3, r*0.24);
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(x - r*0.42, y - r*0.45, r*0.18, r*0.42, -0.2, 0, TAU); ctx.fill();
+    if (par > 0.05){ ctx.fillStyle = kRgba('#ffffff', 0.5*par); ctx.beginPath(); ctx.arc(x, y - r*0.1, r*0.35, 0, TAU); ctx.fill(); }
+  }
+  /* TO-92 transistör (düz yüz önde) ; bacak uçlarını döndürür */
+  function kTO92(x, y, s, ad, sira){
+    var w2 = s, h2 = s*1.05;
+    kGolge(true, 8, 2);
+    ctx.fillStyle = kGrad(x - w2/2, 0, x + w2/2, 0, ['#0c0d0f', '#34383e', '#17191c']);
+    ctx.beginPath(); ctx.moveTo(x - w2/2, y + h2*0.35); ctx.lineTo(x - w2/2, y - h2*0.15); ctx.arc(x, y - h2*0.15, w2/2, Math.PI, 0); ctx.lineTo(x + w2/2, y + h2*0.35); ctx.closePath(); ctx.fill();
+    kGolge(false);
+    txt(ad || '2N3904', x, y + h2*0.05, '#c9ced6', Math.max(6.5, s/K.fs*0.16), 'center', MONO, 600);
+    var M = kMetal(), L = s*1.25, uc = {};
+    (sira || ['E', 'B', 'C']).forEach(function(b, i){
+      var lx = x - w2*0.3 + w2*0.3*i;
+      ctx.fillStyle = kGrad(lx - 1.6*K.fs, 0, lx + 1.6*K.fs, 0, [M[0], M[2], M[0]]);
+      ctx.fillRect(lx - 1.5*K.fs, y + h2*0.35, 3*K.fs, L);
+      uc[b] = [lx, y + h2*0.35 + L];
+    });
+    return uc;
+  }
+  /* gerçekçi direnç (bej gövde, renk halkaları) yatay ya da dikey */
+  var KRENK = ['#111111', '#7a4a1e', '#d4251f', '#f07c1a', '#f2d21b', '#2f9a3a', '#2363c7', '#7b3fb3', '#8a8a8a', '#f4f4f4'];
+  function kDirenc(x, y, L, dikey, ohm){
+    var bw = L*0.62, bh = L*0.22, M = kMetal();
+    ctx.save(); ctx.translate(x, y); if (dikey) ctx.rotate(Math.PI/2);
+    ctx.strokeStyle = M[0]; LW(2); line(-L/2, 0, L/2, 0);
+    kGolge(true, 5, 1.5);
+    ctx.fillStyle = kGrad(0, -bh/2, 0, bh/2, ['#b99a6c', '#efdcb8', '#d9bf91', '#a88a5c']);
+    kYuvarlak(-bw/2, -bh/2, bw, bh, bh*0.45); ctx.fill(); kGolge(false);
+    if (ohm){
+      var e = Math.floor(Math.log10(ohm) + 1e-9) - 1, d1 = Math.floor(ohm/Math.pow(10, e + 1)) % 10, d2 = Math.round(ohm/Math.pow(10, e)) % 10;
+      [d1, d2, Math.max(0, e), -1].forEach(function(c, i){
+        var bx = -bw/2 + bw*(0.2 + i*0.17) + (i === 3 ? bw*0.08 : 0);
+        ctx.fillStyle = c < 0 ? '#c9a227' : KRENK[c]; ctx.fillRect(bx, -bh/2, bw*0.07, bh);
+      });
+    }
+    ctx.restore();
+  }
+  /* büyük sayı kartı */
+  function kKart(x, y, w2, h2, baslik, deger, col, alt){
+    ctx.fillStyle = mixc(C.panel, col, 0.07); kYuvarlak(x, y, w2, h2, 4*K.fs); ctx.fill();
+    ctx.strokeStyle = mixc(C.panel, col, 0.45); LW(1.2); ctx.stroke();
+    ctx.fillStyle = col; ctx.fillRect(x, y + 6*K.fs, 3*K.fs, h2 - 12*K.fs);
+    txt(baslik, x + 12*K.fs, y + 13*K.fs, C.ink3, 8.5, 'left', MONO, 600);
+    var altVar = alt && h2 > 56*K.fs, bosY0 = y + 22*K.fs, bosY1 = y + h2 - (altVar ? 18 : 6)*K.fs;
+    var ds = Math.min(22, (bosY1 - bosY0)/K.fs*0.85);
+    while (ds > 10 && tw(deger, ds, MONO, 600) > w2 - 20*K.fs) ds -= 1;
+    txt(deger, x + 12*K.fs, (bosY0 + bosY1)/2 + 1, col, ds, 'left', MONO, 600);
+    if (altVar) txt(alt, x + 12*K.fs, y + h2 - 10*K.fs, C.ink3, 8.5, 'left', MONO);
+  }
+  /* ibreli ölçü aleti (yarım daire) */
+  function kKadran(x, y, R, oran, col, baslik, deger, bolgeler){
+    kGolge(true, 8, 2);
+    ctx.fillStyle = kKoyu() ? '#18232e' : '#fbfcfd'; kYuvarlak(x - R*1.15, y - R*1.05, R*2.3, R*1.62, 6*K.fs); ctx.fill(); kGolge(false);
+    ctx.strokeStyle = C.line; LW(1.2); ctx.stroke();
+    var a0 = Math.PI*1.12, a1 = Math.PI*1.88, aOf = function(f){ return a0 + (a1 - a0)*Math.max(0, Math.min(1, f)); };
+    (bolgeler || []).forEach(function(b){ ctx.strokeStyle = mixc(C.panel, b[2], 0.55); LW(5); ctx.beginPath(); ctx.arc(x, y, R*0.82, aOf(b[0]), aOf(b[1])); ctx.stroke(); });
+    ctx.strokeStyle = C.ink3; LW(1.2);
+    for (var k = 0; k <= 10; k++){ var a = aOf(k/10), L = k % 5 ? 0.08 : 0.15; line(x + Math.cos(a)*R*(0.95 - L), y + Math.sin(a)*R*(0.95 - L), x + Math.cos(a)*R*0.95, y + Math.sin(a)*R*0.95); }
+    var an = aOf(oran);
+    ctx.strokeStyle = col; LW(2.4); glowOn(col, 6); line(x, y, x + Math.cos(an)*R*0.9, y + Math.sin(an)*R*0.9); glowOff();
+    ctx.fillStyle = C.ink2; ctx.beginPath(); ctx.arc(x, y, 4*K.fs, 0, TAU); ctx.fill();
+    txt(baslik, x, y + R*0.17, C.ink3, 8, 'center', MONO, 600);
+    txt(deger, x, y + R*0.40, col, 11.5, 'center', MONO, 600);
+  }
+  /* termometre */
+  function kTermo(x, y0, y1, oran, col, baslik, deger){
+    var w2 = 10*K.fs, bR = 11*K.fs;
+    ctx.fillStyle = kKoyu() ? '#18232e' : '#f4f7fa'; kYuvarlak(x - w2/2, y0, w2, y1 - y0, w2/2); ctx.fill();
+    ctx.strokeStyle = C.ink3; LW(1.2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y1 + bR*0.6, bR, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+    var hy = y1 - (y1 - y0 - 6*K.fs)*Math.max(0.04, Math.min(1, oran));
+    ctx.fillStyle = col; ctx.fillRect(x - w2/2 + 2.5*K.fs, hy, w2 - 5*K.fs, y1 - hy + 4*K.fs);
+    for (var k = 1; k < 5; k++){ var ty = y0 + (y1 - y0)*k/5; ctx.strokeStyle = C.ink3; LW(1); line(x + w2/2, ty, x + w2/2 + 5*K.fs, ty); }
+    if (baslik) txt(baslik, x, y0 - 12*K.fs, C.ink3, 8.5, 'center', MONO, 600);
+    if (deger) txt(deger, x, y1 + bR*2 + 8*K.fs, col, 11, 'center', MONO, 600);
+  }
+  /* kontrol kaynağı : ayarlı güç kaynağı kutusu (ekranlı) */
+  function kKaynak(x, y, w2, h2, deger, col, baslik){
+    kGolge(true, 8, 2);
+    ctx.fillStyle = kGrad(0, y - h2/2, 0, y + h2/2, kKoyu() ? ['#2b3744', '#1a232d'] : ['#eef2f6', '#c9d3dc']); kYuvarlak(x - w2/2, y - h2/2, w2, h2, 5*K.fs); ctx.fill(); kGolge(false);
+    ctx.strokeStyle = C.line; LW(1); ctx.stroke();
+    ctx.fillStyle = '#0d1f14'; kYuvarlak(x - w2*0.4, y - h2*0.36, w2*0.8, h2*0.36, 3*K.fs); ctx.fill();
+    txt(deger, x, y - h2*0.18, '#7dff9a', Math.min(12, h2/K.fs*0.22), 'center', MONO, 600);
+    txt(baslik, x, y + h2*0.24, col, 9, 'center', SANS, 700);
+  }
+  function kKartlar(x, y, w2, h2, liste, dar){        /* liste: [baslik, deger, col, alt] */
+    var n2 = liste.length, sut = dar && n2 > 2 ? 2 : n2, sat = Math.ceil(n2/sut), g = 10*K.fs;
+    var cw = (w2 - g*(sut - 1))/sut, chh = (h2 - g*(sat - 1))/sat;
+    liste.forEach(function(q, k){ var c = k % sut, r = Math.floor(k/sut); kKart(x + c*(cw + g), y + r*(chh + g), cw, chh, q[0], q[1], q[2], q[3]); });
+  }
+  /* sade açıklama cümlesi : sans, iki satıra kadar sarar */
+  function kCumle(s2, x, y, maxw, col, size){
+    size = size || 12.5;
+    var words = s2.split(' '), ln = '', out = [];
+    words.forEach(function(w3){ var t2 = ln ? ln + ' ' + w3 : w3; if (tw(t2, size, SANS, 500) > maxw && ln){ out.push(ln); ln = w3; } else ln = t2; });
+    if (ln) out.push(ln);
+    out.slice(0, 3).forEach(function(l, k){ txt(l, x, y + k*size*1.35*K.fs, col, size, 'left', SANS, 500); });
+    return out.length;
+  }
+  /* rozet : yuvarlak köşeli renkli etiket (sans) */
+  function kRozet(s2, x, y, col, size, hiza){
+    size = size || 10; var w2 = tw(s2, size, SANS, 600) + 14*K.fs, h2 = (size + 9)*K.fs;
+    var x0 = hiza === 'left' ? x : hiza === 'right' ? x - w2 : x - w2/2;
+    ctx.fillStyle = kKoyu() ? mixc(C.panel, col, 0.22) : mixc('#ffffff', col, 0.12); kYuvarlak(x0, y - h2/2, w2, h2, h2/2); ctx.fill();
+    ctx.strokeStyle = mixc(C.panel, col, 0.6); LW(1.1); ctx.stroke();
+    txt(s2, x0 + w2/2, y + 0.5, col, size, 'center', SANS, 600);
+    return w2;
+  }
+  /* kılavuz çizgili etiket */
+  function kEtiket(px, py, lx, ly, s2, col, size){
+    ctx.strokeStyle = kRgba(col, 0.7); LW(1.1); line(px, py, lx, ly);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 2.6*K.fs, 0, TAU); ctx.fill();
+    kRozet(s2, lx, ly, col, size || 9.5, lx < px ? 'right' : lx > px ? 'left' : null);
+  }
+  /* osiloskop ekranı : ızgara + başlık; Y(v) döndürür (aynı ölçek için V/bölme verilir) */
+  function kEkran(x, y, w2, h2, baslik, vBolme, col){
+    kGolge(true, 10, 3);
+    ctx.fillStyle = kKoyu() ? '#04121a' : '#0f2430'; kYuvarlak(x, y, w2, h2, 6*K.fs); ctx.fill(); kGolge(false);
+    ctx.strokeStyle = 'rgba(120,200,230,.13)'; LW(1);
+    var gx = 10, gy = 8, k;
+    for (k = 1; k < gx; k++) line(x + w2*k/gx, y + 6*K.fs, x + w2*k/gx, y + h2 - 6*K.fs);
+    for (k = 1; k < gy; k++) line(x + 6*K.fs, y + h2*k/gy, x + w2 - 6*K.fs, y + h2*k/gy);
+    ctx.strokeStyle = 'rgba(120,200,230,.28)'; line(x + 6*K.fs, y + h2/2, x + w2 - 6*K.fs, y + h2/2);
+    txt(baslik, x + 10*K.fs, y + 12*K.fs, col || '#bfe9ff', 9, 'left', MONO, 600);
+    if (vBolme) txt(vBolme + ' / bölme', x + w2 - 10*K.fs, y + 12*K.fs, 'rgba(190,230,250,.7)', 8.5, 'right', MONO);
+    return function(v, olc){ return y + h2/2 - v*olc; };
+  }
+  function kIz(x, y, w2, fn, col, lw){
+    ctx.strokeStyle = col; LW(lw || 2.2); ctx.shadowColor = col; ctx.shadowBlur = 8*K.fs;
+    ctx.beginPath(); for (var k = 0; k <= 240; k++){ var u = k/240, yy = fn(u); if (k) ctx.lineTo(x + w2*u, yy); else ctx.moveTo(x + w2*u, yy); }
+    ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  /* ===== HİDROLİK TRANSİSTÖR =====
+     B: [x,y,w,h]. o: { ib (0..1 küçük akış), ic (0..1 büyük akış), acik (kapak 0..1), t,
+       ibTxt, icTxt, dar, tavan (kapak tam açık ama akış yükle sınırlı), mini (etiketsiz) }
+     Su deposu = pil, ince boru = taban, yaylı kapak = transistör, çark = yük, havuz = toprak. */
+  function kHidrolik(B, o){
+    var x = B[0], y = B[1], w2 = B[2], h2 = B[3], t = o.t || 0, dar = o.dar;
+    var u = Math.min(w2/640, h2/330);
+    var r = 15*u, d = 4.5*u, R = r + d;                         /* ana boru */
+    var rs = 5*u, ds = 2.6*u, Rs = rs + ds;                     /* ince boru */
+    var py = y + h2*0.70;                                       /* ana borunun ekseni */
+    var tx = x + w2*0.03, tw2 = w2*0.17, ty = y + h2*0.16, th = py + R*1.2 - ty;    /* depo */
+    var vx = x + w2*0.58;                                       /* vana kulesi */
+    var cxk = x + w2*0.33;                                      /* çark */
+    var hx = x + w2*0.86, hw = w2*0.13;                         /* havuz */
+    /* depo */
+    kGolge(true, 12, 4);
+    ctx.fillStyle = kGrad(tx, 0, tx + tw2, 0, kMetal().slice(0, 4).concat([kMetal()[0]]));
+    kYuvarlak(tx, ty, tw2, th, 6*u); ctx.fill(); kGolge(false);
+    var su0 = ty + th*0.12, S2 = kSu();
+    ctx.fillStyle = kGrad(0, su0, 0, ty + th, [S2[2], S2[1], S2[0]]); ctx.fillRect(tx + 5*u, su0, tw2 - 10*u, ty + th - su0 - 5*u);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; LW(1.2);
+    for (var k = 0; k < 3; k++){ var wy = su0 + 2*u + k*0.6*u, ph2 = t*2 + k; ctx.beginPath(); for (var q = 0; q <= 20; q++){ var xx = tx + 5*u + (tw2 - 10*u)*q/20; var yy2 = wy + Math.sin(q*0.9 + ph2)*1.2*u; if (q) ctx.lineTo(xx, yy2); else ctx.moveTo(xx, yy2); } ctx.stroke(); }
+    /* basınç işaretleri */
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (k = 0; k < 3; k++){ var ay2 = su0 + (py - su0)*(0.3 + 0.25*k); ctx.beginPath(); ctx.moveTo(tx + tw2*0.5 - 5*u, ay2 - 3*u); ctx.lineTo(tx + tw2*0.5 + 5*u, ay2 - 3*u); ctx.lineTo(tx + tw2*0.5, ay2 + 4*u); ctx.closePath(); ctx.fill(); }
+    /* havuz (toprak) */
+    var hy = py + R*0.2, hh = y + h2 - hy - 4*u;
+    ctx.fillStyle = kGrad(0, hy, 0, hy + hh, [S2[1], S2[0]]); ctx.fillRect(hx, hy + hh*0.35, hw, hh*0.65);
+    ctx.strokeStyle = kMetal()[0]; LW(3*u/K.fs*K.fs); ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx, hy + hh); ctx.lineTo(hx + hw, hy + hh); ctx.lineTo(hx + hw, hy); ctx.stroke();
+    /* ana boru : depo → çark → vana → havuz */
+    var x0 = tx + tw2, x1 = hx + hw*0.35;
+    kBoruY(x0, x1, py, r, d);
+    var ak = o.ic;
+    kSuY(x0, vx - 9*u, py, r, ak, t);
+    kSuY(vx + 9*u, x1, py, r, ak, t, 7);
+    [x0 + 10*u, cxk - 26*u, cxk + 26*u, vx - 30*u, vx + 30*u].forEach(function(fx){ kFlans(fx, py, R, false); });
+    /* çıkış ağzı ve şelale */
+    if (ak > 0.003){
+      var fx2 = x1, fy = py + r*0.2, dw = r*1.8*Math.min(1, 0.25 + ak);
+      ctx.fillStyle = kSuDuz(0.75); ctx.beginPath(); ctx.moveTo(fx2, py - r*0.9*Math.min(1, ak + 0.2)); ctx.quadraticCurveTo(fx2 + 18*u*(0.5 + ak), py, fx2 + 14*u*(0.5 + ak), hy + hh*0.4);
+      ctx.lineTo(fx2 + 14*u*(0.5 + ak) - dw*0.5, hy + hh*0.4); ctx.quadraticCurveTo(fx2 + 4*u, py + r, fx2, py + r*0.9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.7)';
+      for (k = 0; k < 6; k++){ var sx = fx2 + 14*u*(0.5 + ak) + Math.sin(t*9 + k*2)*6*u, sy = hy + hh*0.38 - Math.abs(Math.sin(t*7 + k))*6*u*ak; ctx.beginPath(); ctx.arc(sx, sy, 1.4*u, 0, TAU); ctx.fill(); }
+    }
+    /* çark (yük) : yarı boruda, hızı akışla */
+    var cR = r*1.55;
+    kCark(cxk, py, cR, t*ak*9, 8);
+    ctx.strokeStyle = kMetal()[0]; LW(2); ctx.beginPath(); ctx.arc(cxk, py, cR*1.1, 0, TAU); ctx.stroke();
+    /* vana kulesi */
+    var kw = 24*u, pistY0 = py - R - 44*u, kTop = pistY0 - 2*r - 62*u, kBot = py + R + 4*u;
+    kGolge(true, 10, 3);
+    ctx.fillStyle = kGrad(vx - kw, 0, vx + kw, 0, kMetal());
+    kYuvarlak(vx - kw, kTop, 2*kw, kBot - kTop, 4*u); ctx.fill(); kGolge(false);
+    /* kesit penceresi : iç görünüm */
+    var iw = kw - 5*u, iTop = kTop + 6*u;
+    ctx.fillStyle = kKoyu() ? '#0a1219' : '#dfe7ee'; ctx.fillRect(vx - iw, iTop, 2*iw, py - R - iTop);
+    var lift = o.acik*2*r;                                                       /* kapağın kalkışı */
+    var pY = pistY0 - lift;
+    /* yay : tavan ile piston arası */
+    kYay(vx, iTop + 2*u, pY - 3*u, iw*0.62, 8);
+    /* tavan plakası */
+    ctx.fillStyle = kMetal()[0]; ctx.fillRect(vx - iw, iTop, 2*iw, 3*u);
+    /* taban suyu odası (pistonun altı) */
+    ctx.fillStyle = kGrad(0, pY, 0, py - R, [S2[1], S2[0]]); ctx.globalAlpha = o.ib > 0.003 ? 1 : 0.35;
+    ctx.fillRect(vx - iw, pY + 4*u, 2*iw, py - R - pY - 4*u); ctx.globalAlpha = 1;
+    /* piston + çubuk */
+    var M = kMetal();
+    ctx.fillStyle = kGrad(0, pY - 4*u, 0, pY + 6*u, [M[2], M[1], M[4]]); ctx.fillRect(vx - iw, pY - 4*u, 2*iw, 10*u);
+    ctx.fillStyle = kKoyu() ? '#111' : '#333'; ctx.fillRect(vx - iw, pY + 1*u, 2*iw, 1.5*u);
+    /* kapak : borunun içinde, kalkınca su geçer */
+    var gy0 = py - r - lift, gh = 2*r;
+    ctx.save(); ctx.beginPath(); ctx.rect(vx - 10*u, py - R - 2*u, 20*u, 2*R + 4*u); ctx.clip();
+    ctx.fillStyle = kKoyu() ? '#0a1219' : '#dfe7ee'; ctx.fillRect(vx - 7*u, py - r, 14*u, 2*r);
+    if (lift > 0.5){ kSuY(vx - 7*u, vx + 7*u, py + r - Math.min(2*r, lift)/2, Math.min(2*r, lift)/2, ak, t, 3); }
+    ctx.fillStyle = kGrad(vx - 6*u, 0, vx + 6*u, 0, [o.acik > 0.02 ? C.sin : M[4], o.acik > 0.02 ? mixc(C.sin, '#ffffff', 0.4) : M[2], o.acik > 0.02 ? C.sin : M[0]]);
+    ctx.fillRect(vx - 6*u, gy0, 12*u, gh);
+    ctx.restore();
+    ctx.fillStyle = kGrad(vx - 2.5*u, 0, vx + 2.5*u, 0, [M[4], M[2], M[0]]); ctx.fillRect(vx - 2.5*u, pY + 4*u, 5*u, gy0 - pY - 4*u);
+    /* ince boru : sol üstten kuleye (pistonun altına) girer, akıntı kuleden aşağı ana boruya iner */
+    var sx0 = x + w2*0.36, sy0 = y + h2*0.20, gir = py - R - 14*u;
+    var yolS = [[sx0, sy0], [sx0, gir], [vx - kw, gir]];
+    kBoruD(sx0, sy0, gir, rs, ds); kDirsek(sx0, gir, Rs); kBoruY(sx0, vx - kw, gir, rs, ds);
+    kSuD(sx0, sy0, gir, rs, o.ib, t); kSuY(sx0, vx - kw, gir, rs, o.ib, t);
+    /* küçük kaynak (kontrol) + el çarkı */
+    var kkw = 44*u, kkh = 30*u, kky = sy0 - kkh;
+    ctx.fillStyle = kGrad(sx0 - kkw/2, 0, sx0 + kkw/2, 0, kMetal()); kYuvarlak(sx0 - kkw/2, kky, kkw, kkh, 4*u); ctx.fill();
+    ctx.fillStyle = kGrad(0, kky + 6*u, 0, kky + kkh, [S2[2], S2[0]]); ctx.fillRect(sx0 - kkw/2 + 3*u, kky + 8*u, kkw - 6*u, kkh - 11*u);
+    var muy = sy0 + 16*u, cr = 11*u;
+    ctx.fillStyle = kGrad(sx0 - 8*u, 0, sx0 + 8*u, 0, kMetal()); ctx.fillRect(sx0 - 8*u, muy - 6*u, 16*u, 12*u);
+    ctx.save(); ctx.translate(sx0 - 16*u, muy); ctx.rotate(o.ib*2.5);
+    ctx.strokeStyle = C.arc; LW(2.6*u/K.fs*K.fs); ctx.beginPath(); ctx.arc(0, 0, cr, 0, TAU); ctx.stroke();
+    for (var sp = 0; sp < 4; sp++){ var aa = sp*Math.PI/2; line(0, 0, Math.cos(aa)*cr, Math.sin(aa)*cr); }
+    ctx.fillStyle = C.arc; ctx.beginPath(); ctx.arc(0, 0, 3*u, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = kMetal()[0]; LW(2); line(sx0 - 16*u, muy, sx0 - 8*u, muy);
+    /* boşaltma : kulenin sağından ana boruya inen ince boru */
+    var dx = vx + kw, dy = gir;
+    kBoruY(dx, dx + 14*u, dy, rs*0.8, ds); kDirsek(dx + 14*u, dy, Rs*0.85); kBoruD(dx + 14*u, dy, py - R + 1, rs*0.8, ds);
+    kSuD(dx + 14*u, dy, py - R, rs*0.8, o.ib, t);
+    /* ana boruya yazılar */
+    if (!o.mini){
+      var fs2 = dar ? 9 : 10;
+      kEtiket(tx + tw2/2, ty + 10*u, tx + tw2/2, y + 10*K.fs, dar ? 'depo = pil' : 'su deposu = 9 V pil', C.ink2, fs2);
+      kEtiket(sx0 + kkw/2, kky + 8*u, sx0 + kkw/2 + (dar ? 30 : 44)*u, y + 10*K.fs, dar ? 'taban (B)' : 'ince boru = taban (B)', C.arc, fs2);
+      kEtiket(vx + kw, kTop + 14*u, vx + kw + 40*u, y + 10*K.fs, dar ? 'kapak' : 'yaylı kapak = transistör', C.ink, fs2);
+      kEtiket(cxk, py + cR*1.1, cxk, y + h2 - 10*K.fs, dar ? 'çark = yük' : 'çark = yük (LED, lamba, röle)', C.sin, fs2);
+      if (!dar) kEtiket(vx + iw*0.5, (iTop + pY)/2, vx + kw + 60*u, (iTop + pY)/2, 'yay = 0,6 V eşiği', C.ink2, fs2);
+      kEtiket(hx + hw/2, hy + hh*0.5, hx + hw/2, y + h2 - 10*K.fs, dar ? 'toprak' : 'havuz = toprak (E)', C.ink2, fs2);
+      if (o.ibTxt) kRozet(o.ibTxt, sx0 + 12*u, (muy + gir)/2, C.arc, dar ? 10 : 11.5, 'left');
+      if (o.icTxt) kRozet(o.icTxt, (vx + x1)/2 + 10*u, py - R - 14*u, C.sin, dar ? 10 : 11.5);
+      if (o.tavan) kRozet(dar ? 'kapak tam açık' : 'kapak tam açık: akışı artık çark (yük) sınırlıyor', vx, kBot + 16*u, C.sin, dar ? 9 : 10);
+      else if (o.acik < 0.01 && !o.mini) kRozet(dar ? 'kapak kapalı' : 'kapak kapalı: büyük boruda su durdu', vx, kBot + 16*u, C.ink3, dar ? 9 : 10);
+    }
+    return { vx:vx, py:py, sx0:sx0, cxk:cxk };
+  }
+  /* ================= 15 : YENİ GÖRSELLER =================
+     Hesaplar öncekiyle aynı (tabloAl, tabOku, kirpDurum). Değişen: benzetme, osiloskop ekranları
+     (giriş ile çıkış AYNI ÖLÇEKTE), tavanlı/tabanlı "oda", gerçek bir pedal.                       */
+  function ekranCifti(P, A, T, ek, dar, t, opt){
+    /* üstte giriş, altta çıkış; ikisi de ±5 V, aynı V/bölme */
+    var g = 10*K.fs, x = P[0] + 10*K.fs, w2 = P[2] - 20*K.fs, h1 = (P[3] - 30*K.fs - g)/2, y1 = P[1] + 24*K.fs, y2 = y1 + h1 + g;
+    var olc = (h1/2 - 10*K.fs)/5, ph = t*0.5;
+    var fn = function(u){ return A*Math.sin(TAU*(2*u + ph)); };
+    var Y1 = kEkran(x, y1, w2, h1, (opt && opt.girAd) || 'GİRİŞ', '1 V', '#9fe6ff');
+    kIz(x + 8*K.fs, y1, w2 - 16*K.fs, function(u){ return Y1(fn(u), olc); }, '#6fd8ff', 2.2);
+    txt(vTxt(A) + ' tepe', x + w2 - 10*K.fs, y1 + h1 - 10*K.fs, '#9fe6ff', 10, 'right', MONO, 600);
+    if (A < 0.3) txt('aynı ölçekte giriş neredeyse düz', x + 10*K.fs, y1 + h1 - 10*K.fs, 'rgba(190,230,250,.75)', 9, 'left', SANS, 500);
+    var Y2 = kEkran(x, y2, w2, h1, (opt && opt.cikAd) || 'ÇIKIŞ', '1 V', '#ffd27a');
+    var kirp = false;
+    kIz(x + 8*K.fs, y2, w2 - 16*K.fs, function(u){ var v = ek(fn(u)); return Y2(Math.max(-5, Math.min(5, v)), olc); }, '#ffb52e', 2.6);
+    var cik = (opt && opt.cikTepe != null) ? opt.cikTepe : 0;
+    txt(vTxt(cik) + ' tepe', x + w2 - 10*K.fs, y2 + h1 - 10*K.fs, '#ffd27a', 10, 'right', MONO, 600);
+    if (opt && opt.kirp){ kRozet('tepeler kırpılıyor', x + 12*K.fs, y2 + h1 - 14*K.fs, C.arc, 9.5, 'left'); }
+    return { y1:y1, y2:y2, h1:h1 };
+  }
+  function devrePanel(P, d, D, opt, dar, baslik){
+    frame(P[0], P[1], P[2], P[3]);
+    baslikP(baslik, P[0], P[1], dar);
+    devreCiz([P[0], P[1] + 16*K.fs, P[2], P[3] - 24*K.fs], d, D, opt, dar);
+  }
+  function altBolge(w, h, top, pad, dar, oranUst){
+    var gw = w - 2*pad, gap = 12*K.fs, gh = h - top - 6*K.fs, hu = gh*oranUst;
+    return { gw:gw, gap:gap, gh:gh, hu:hu };
+  }
+
+  /* ================= SAHNE 1: YÜKSELTME FİKRİ (yeniden) ================= */
+  function drawFik(w, h){
+    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, X = tabloAl(DEV), T = X.T, D = X.D, A = S.fGir, K2 = kirpDurum(T, D, A), t = S.anim;
+    var cik = (tabOku(T, -A) - tabOku(T, A))/2, kir = K2.ust || K2.alt;
+    sahneBaslik(w, 'YÜKSELTME FİKRİ  ·  küçük bir salınım, büyük bir salınımı yönetir',
+      'kazanç × ' + kis(cik/A, 0) + '  ·  ' + dbTxt(20*lg(cik/A)), C.sin, '× ' + kis(cik/A, 0));
+    var B = altBolge(w, h, top, pad, dar, dar ? 0.62 : 0.60), gw = B.gw, gap = B.gap, P1, P2, P3, P4;
+    if (dar){
+      P1 = [pad, top, gw, B.hu*0.55]; P2 = [pad, top + B.hu*0.55 + gap, gw, B.hu*0.45 - gap];
+      P3 = [pad, top + B.hu + gap, gw, (B.gh - B.hu - gap)*0.52]; P4 = [pad, P3[1] + P3[3] + gap, gw, B.gh - B.hu - gap - P3[3] - gap];
+    } else {
+      var wl = (gw - gap)*0.60; P1 = [pad, top, wl, B.hu]; P2 = [pad + wl + gap, top, gw - gap - wl, B.hu];
+      P3 = [pad, top + B.hu + gap, wl, B.gh - B.hu - gap]; P4 = [pad + wl + gap, P3[1], gw - gap - wl, P3[3]];
+    }
+    /* P1 : su benzetmesi, kapak yarı açık bekliyor ve küçük salınımla oynuyor */
+    frame(P1[0], P1[1], P1[2], P1[3]);
+    baslikP(dar ? 'SU İLE' : 'SU İLE DÜŞÜNELİM  ·  kapak yarı açık bekliyor; küçük el hareketi büyük akışı oynatıyor', P1[0], P1[1], dar);
+    var sal = Math.sin(TAU*t*0.5), ibO = 0.40 + 0.40*Math.min(1, A/0.4)*sal*0.5, ac = Math.max(0, Math.min(1, 0.5 + Math.min(0.48, cik/9)*sal*1.0));
+    kHidrolik([P1[0] + 10*K.fs, P1[1] + 26*K.fs, P1[2] - 20*K.fs, P1[3] - 34*K.fs], { ib:ibO, ic:ac*0.9, acik:ac, t:t, dar:dar,
+      ibTxt:dar ? 'giriş' : 'giriş: küçük salınım', icTxt:dar ? 'çıkış' : 'çıkış: büyük salınım' });
+    /* P2 : osiloskop */
+    frame(P2[0], P2[1], P2[2], P2[3]);
+    baslikP(dar ? 'OSİLOSKOP' : 'OSİLOSKOP  ·  iki ekran aynı ölçekte', P2[0], P2[1], dar);
+    ekranCifti(P2, A, T, function(v){ return tabOku(T, v); }, dar, t, { cikTepe:cik, kirp:kir, girAd:'GİRİŞ · taban', cikAd:'ÇIKIŞ · kolektör (ters)' });
+    /* P3 : devre */
+    devrePanel(P3, DEV, D, { gir:A, cik:cik, kirp:kir ? Math.min(Math.abs(K2.cikUst), Math.abs(K2.cikAlt)) : null }, dar,
+      dar ? 'DEVRE' : 'DEVRE  ·  ortak emetörlü tek transistör: en basit yükselteç');
+    /* P4 : kartlar + cümle */
+    var kh = Math.min(P4[3]*(dar ? 0.6 : 0.56), 140*K.fs);
+    kKartlar(P4[0], P4[1], P4[2], kh, [
+      ['GİRİŞ', vTxt(A), C.cos, 'tepe'], ['ÇIKIŞ', vTxt(cik), C.sin, 'tepe, ters'],
+      ['KAZANÇ', '× ' + kis(cik/A, 0), C.sin, dbTxt(20*lg(cik/A))], ['DURUM', K2.kisa, kir ? C.arc : C.ink, kir ? 'kırpılıyor' : 'temiz']
+    ], true);
+    kCumle(kir ? 'Giriş çok büyük: çıkış 9 V’luk alana sığmıyor, tepeleri kırpılıyor.' :
+      'Taban biraz yükselince kolektör akımı artar, Rc’de daha çok gerilim düşer ve kolektör iner. Çıkış girişten ' + kis(cik/A, 0) + ' kat büyük ve ters.',
+      P4[0] + 4*K.fs, P4[1] + kh + 20*K.fs, P4[2] - 8*K.fs, C.ink2, dar ? 11.5 : 12);
+  }
+
+  /* ================= SAHNE 2: ÇALIŞMA NOKTASI (yeniden) =================
+     Kolektörün yaşadığı "oda": tavan 9 V (transistör kapanır), taban emetörün hemen üstü (tam açılır).
+     Dinlenme noktası R2 ile ayarlanır; sinyal bu noktanın iki yanına salınır.                        */
+  function drawNok(w, h){
+    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, d = { r1:DEV.r1, r2:S.nR2, rc:DEV.rc, re:DEV.re }, X = tabloAl(d), T = X.T, D = X.D, A = S.nGir, K2 = kirpDurum(T, D, A), t = S.anim;
+    var o = D.o, alt = o.ve + VCE_SAT, cik = (tabOku(T, -A) - tabOku(T, A))/2, kir = K2.ust || K2.alt;
+    sahneBaslik(w, 'ÇALIŞMA NOKTASI  ·  R2 ' + ohmTxt(S.nR2) + '  ·  kolektör dinlenmede ' + vTxt(o.vc), K2.ad, kir ? C.arc : C.sin, K2.kisa);
+    var B = altBolge(w, h, top, pad, dar, dar ? 0.60 : 0.64), gw = B.gw, gap = B.gap, P1, P2, P3;
+    if (dar){ P1 = [pad, top, gw, B.hu]; P2 = [pad, top + B.hu + gap, gw, (B.gh - B.hu - gap)*0.6]; P3 = [pad, P2[1] + P2[3] + gap, gw, B.gh - B.hu - gap - P2[3] - gap]; }
+    else { var wl = (gw - gap)*0.62; P1 = [pad, top, wl, B.gh]; P2 = [pad + wl + gap, top, gw - gap - wl, B.hu]; P3 = [P2[0], top + B.hu + gap, P2[2], B.gh - B.hu - gap]; }
+    /* P1 : oda */
+    frame(P1[0], P1[1], P1[2], P1[3]);
+    baslikP(dar ? 'KOLEKTÖRÜN ODASI' : 'KOLEKTÖRÜN ODASI  ·  tavan 9 V, taban emetörün hemen üstü; dalga ikisine de çarpmamalı', P1[0], P1[1], dar);
+    var rx0 = P1[0] + (dar ? 52 : 74)*K.fs, rx1 = P1[0] + P1[2] - (dar ? 14 : 24)*K.fs, ry0 = P1[1] + 46*K.fs, ry1 = P1[1] + P1[3] - 40*K.fs;
+    var Y = function(v){ return ry1 - v/9*(ry1 - ry0); };
+    /* tavan ve taban levhaları */
+    var lev = function(yy, yon){
+      var hh = 16*K.fs, ya = yon < 0 ? yy - hh : yy;
+      ctx.fillStyle = kKoyu() ? '#2a3542' : '#c5ced7'; ctx.fillRect(rx0, ya, rx1 - rx0, hh);
+      ctx.save(); ctx.beginPath(); ctx.rect(rx0, ya, rx1 - rx0, hh); ctx.clip();
+      ctx.strokeStyle = kKoyu() ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.15)'; LW(1);
+      for (var q = rx0 - hh; q < rx1; q += 9*K.fs) line(q, ya + hh, q + hh, ya);
+      ctx.restore();
+    };
+    lev(Y(9), -1); lev(Y(alt), 1);
+    kRozet('TAVAN · 9 V', rx0 + 12*K.fs, Y(9) - 8*K.fs, C.ink2, 9.5, 'left');
+    kRozet('TABAN · ' + vTxt(alt), rx0 + 12*K.fs, Y(alt) + 8*K.fs, C.ink2, 9.5, 'left');
+    /* dinlenme çizgisi ve tutamak */
+    ctx.strokeStyle = C.sin; LW(1.4); dash([6, 5]); line(rx0, Y(o.vc), rx1, Y(o.vc)); dash(null);
+    ctx.fillStyle = C.sin; kYuvarlak(rx0 - 30*K.fs, Y(o.vc) - 10*K.fs, 30*K.fs, 20*K.fs, 4*K.fs); ctx.fill();
+    txt('⇕', rx0 - 15*K.fs, Y(o.vc) + 1, kKoyu() ? '#0A1017' : '#fff', 12, 'center', SANS, 700);
+    kRozet('dinlenme ' + vTxt(o.vc), rx0 + 10*K.fs, Y(o.vc) - 14*K.fs, C.sin, 10, 'left');
+    /* dalga : zamanla akar; çarptığı yerler kırmızı */
+    var ph = t*0.35, fn = function(u){ return A*Math.sin(TAU*(3*u + ph)); };
+    var N = 360, pts = [], rxw = dar ? rx1 : rx1 - 150*K.fs;
+    for (var k = 0; k <= N; k++){ var u = k/N, v = o.vc + tabOku(T, fn(u)); pts.push([rx0 + (rxw - rx0)*u, Y(v), v]); }
+    ctx.strokeStyle = C.sin; LW(3.2); glowOn(C.sin, 6); ctx.beginPath(); pts.forEach(function(p, i2){ if (i2) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke(); glowOff();
+    var yak = false;
+    ctx.strokeStyle = C.arc; LW(5); glowOn(C.arc, 10);
+    for (k = 1; k <= N; k++){ var p0 = pts[k - 1], p1 = pts[k]; if (p1[2] > 8.85 || p1[2] < alt + 0.08){ line(p0[0], p0[1], p1[0], p1[1]); yak = true; } }
+    glowOff();
+    if (yak) kRozet(K2.ust ? 'tavana çarpıyor: transistör kapanıyor' : 'tabana çarpıyor: transistör tam açılıyor', (rx0 + rx1)/2, K2.ust ? Y(9) + 26*K.fs : Y(alt) - 26*K.fs, C.arc, 10.5);
+    /* paylar */
+    if (!dar){
+      var px = rx1 - 70*K.fs;
+      okla(px, Y(9) + 2*K.fs, Y(o.vc) - 2*K.fs, C.ink2, 'yukarı ' + vTxt(Math.max(0, 9 - o.vc)), true);
+      okla(px, Y(o.vc) + 2*K.fs, Y(alt) - 2*K.fs, C.ink2, 'aşağı ' + vTxt(Math.max(0, o.vc - alt)), true);
+    }
+    /* P2 : devre (R2 vurgulu) */
+    devrePanel(P2, d, D, { gir:A, cik:cik, kirp:kir ? Math.min(Math.abs(K2.cikUst), Math.abs(K2.cikAlt)) : null }, dar,
+      dar ? 'DEVRE' : 'DEVRE  ·  R2 dinlenme noktasını ayarlar');
+    /* P3 : kartlar + cümle */
+    var kh = Math.min(P3[3]*(dar ? 0.6 : 0.55), 130*K.fs);
+    kKartlar(P3[0], P3[1], P3[2], kh, [
+      ['DİNLENME', vTxt(o.vc), C.sin, 'kolektör'], ['YUKARI PAY', vTxt(Math.max(0, 9 - o.vc)), C.ink2, 'tavana'],
+      ['AŞAĞI PAY', vTxt(Math.max(0, o.vc - alt)), C.ink2, 'tabana'], ['DURUM', K2.kisa, kir ? C.arc : C.sin, kir ? 'kırpılıyor' : 'temiz']
+    ], true);
+    kCumle(K2.ust ? 'Dinlenme noktası tavana çok yakın: yukarı salınacak yer kalmadı, tepeler düzleşiyor.' : K2.alt ? 'Dinlenme noktası tabana çok yakın: aşağı salınacak yer kalmadı, dipler düzleşiyor.' :
+      'Kolektör odanın ortasına yakın bekliyor: dalga iki yöne de rahatça salınıyor.', P3[0] + 4*K.fs, P3[1] + kh + 20*K.fs, P3[2] - 8*K.fs, C.ink2, dar ? 11.5 : 12);
+  }
+
+  /* ================= SAHNE 3: KAZANÇ (yeniden) ================= */
+  function drawKaz(w, h){
+    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, d = { r1:DEV.r1, r2:r2Icin(S.kRe), rc:DEV.rc, re:S.kRe }, X = tabloAl(d), T = X.T, D = X.D, A = S.kGir, K2 = kirpDurum(T, D, A), t = S.anim;
+    var cik = (tabOku(T, -A) - tabOku(T, A))/2, kucuk = (tabOku(T, -0.005) - tabOku(T, 0.005))/0.01, kir = K2.ust || K2.alt;
+    sahneBaslik(w, 'KAZANÇ  ·  Re ' + ohmTxt(S.kRe) + '  ·  kazanç × ' + kis(kucuk, 0) + '  ·  giriş ' + vTxt(A),
+      K2.ad + '  ·  çıkış ' + vTxt(cik), kir ? C.arc : C.sin, '× ' + kis(kucuk, 0));
+    var B = altBolge(w, h, top, pad, dar, dar ? 0.58 : 0.60), gw = B.gw, gap = B.gap, P1, P2, P3;
+    if (dar){ P1 = [pad, top, gw, B.hu*0.55]; P2 = [pad, top + B.hu*0.55 + gap, gw, B.hu*0.45 - gap]; P3 = [pad, top + B.hu + gap, gw, B.gh - B.hu - gap]; }
+    else { var wl = (gw - gap)*0.46; P1 = [pad, top, wl, B.hu]; P2 = [pad + wl + gap, top, gw - gap - wl, B.hu]; P3 = [pad, top + B.hu + gap, gw, B.gh - B.hu - gap]; }
+    /* P1 : osiloskop + kazanç ibresi */
+    frame(P1[0], P1[1], P1[2], P1[3]);
+    baslikP(dar ? 'OSİLOSKOP' : 'OSİLOSKOP  ·  aynı ölçek', P1[0], P1[1], dar);
+    var Q = [P1[0], P1[1], P1[2]*(dar ? 1 : 0.66), P1[3]];
+    ekranCifti(Q, A, T, function(v){ return tabOku(T, v); }, dar, t, { cikTepe:cik, kirp:kir });
+    if (!dar){
+      var kx = P1[0] + P1[2]*0.83, ky = P1[1] + P1[3]*0.55, kR = Math.min(52*K.fs, P1[2]*0.14);
+      kKadran(kx, ky, kR, lg(Math.max(1, kucuk))/2, C.sin, 'KAZANÇ', '× ' + kis(kucuk, 0), [[0, 0.5, C.cos], [0.5, 1, C.sin]]);
+      txt('×1', kx - kR*0.95, ky + 6*K.fs, C.ink3, 8, 'center', MONO); txt('×100', kx + kR*0.95, ky + 6*K.fs, C.ink3, 8, 'center', MONO);
+      txt('≈ Rc ÷ Re', kx, ky + kR*0.95 + 10*K.fs, C.ink2, 10, 'center', SANS, 700);
+    }
+    /* P2 : devre */
+    devrePanel(P2, d, D, { gir:A, cik:cik, kirp:kir ? Math.min(Math.abs(K2.cikUst), Math.abs(K2.cikAlt)) : null }, dar,
+      dar ? 'DEVRE' : 'DEVRE  ·  emetör direnci Re kazancı belirler');
+    /* P3 : dört Re yan yana */
+    frame(P3[0], P3[1], P3[2], P3[3]);
+    baslikP(dar ? 'DÖRT Re' : 'DÖRT Re  ·  aynı giriş, aynı ölçek · küçüldükçe kazanç büyür, çok küçülünce sinyal bozulmaya başlar', P3[0], P3[1], dar);
+    var n4 = RE_SEC.length, cg = 10*K.fs, cw = (P3[2] - 20*K.fs - cg*(n4 - 1))/n4, cy0 = P3[1] + 26*K.fs, ch = P3[3] - 36*K.fs;
+    RE_SEC.forEach(function(re, k){
+      var dd = { r1:DEV.r1, r2:r2Icin(re), rc:DEV.rc, re:re }, XX = tabloAl(dd), g = (tabOku(XX.T, -0.005) - tabOku(XX.T, 0.005))/0.01, sec = re === S.kRe;
+      var cx0 = P3[0] + 10*K.fs + k*(cw + cg), K3 = kirpDurum(XX.T, XX.D, A);
+      ctx.fillStyle = sec ? mixc(C.panel, C.sin, 0.12) : mixc(C.panel, C.ink3, 0.05); kYuvarlak(cx0, cy0, cw, ch, 5*K.fs); ctx.fill();
+      ctx.strokeStyle = sec ? C.sin : C.line; LW(sec ? 2 : 1); ctx.stroke();
+      txt('Re ' + ohmTxt(re), cx0 + 10*K.fs, cy0 + 14*K.fs, sec ? C.ink : C.ink2, 10, 'left', SANS, 700);
+      txt('× ' + kis(g, 0), cx0 + cw - 10*K.fs, cy0 + 14*K.fs, sec ? C.sin : C.ink3, 11, 'right', MONO, 600);
+      var my2 = cy0 + ch*0.58, olc = (ch*0.36)/5, ww = cw - 20*K.fs;
+      ctx.strokeStyle = C.line; LW(1); line(cx0 + 10*K.fs, my2, cx0 + cw - 10*K.fs, my2);
+      ctx.strokeStyle = sec ? C.sin : mixc(C.panel, C.sin, 0.55); LW(sec ? 2.6 : 1.8);
+      ctx.beginPath(); for (var q = 0; q <= 120; q++){ var u = q/120, v = tabOku(XX.T, A*Math.sin(TAU*(2*u + t*0.5))), yy = my2 - Math.max(-5, Math.min(5, v))*olc; if (q) ctx.lineTo(cx0 + 10*K.fs + ww*u, yy); else ctx.moveTo(cx0 + 10*K.fs + ww*u, yy); } ctx.stroke();
+      if (K3.ust || K3.alt) txt('kırpılıyor', cx0 + cw/2, cy0 + ch - 10*K.fs, C.arc, 9.5, 'center', SANS, 600);
+      else if (re <= 47) txt('biraz çarpık', cx0 + cw/2, cy0 + ch - 10*K.fs, C.arc, 9.5, 'center', SANS, 600);
+      else txt('temiz', cx0 + cw/2, cy0 + ch - 10*K.fs, C.ink3, 9.5, 'center', SANS, 600);
+    });
+  }
+
+  /* ================= SAHNE 4: BOOSTER PEDALI (yeniden) ================= */
+  function kGitar(x, y, s2){                      /* genel bir elektro gitar gövdesi (markasız) */
+    ctx.save(); ctx.translate(x, y);
+    kGolge(true, 8, 3);
+    ctx.fillStyle = kGrad(-s2, -s2*0.6, s2, s2*0.6, ['#7a1f1a', '#c2412f', '#8a2a20']);
+    ctx.beginPath(); ctx.moveTo(s2*0.62, -s2*0.08);
+    ctx.bezierCurveTo(s2*0.62, -s2*0.42, s2*0.18, -s2*0.40, s2*0.02, -s2*0.24);
+    ctx.bezierCurveTo(-s2*0.12, -s2*0.12, -s2*0.30, -s2*0.56, -s2*0.66, -s2*0.36);
+    ctx.bezierCurveTo(-s2*0.98, -s2*0.18, -s2*0.96, s2*0.40, -s2*0.60, s2*0.52);
+    ctx.bezierCurveTo(-s2*0.28, s2*0.62, -s2*0.08, s2*0.20, s2*0.06, s2*0.30);
+    ctx.bezierCurveTo(s2*0.30, s2*0.44, s2*0.62, s2*0.26, s2*0.62, -s2*0.08);
+    ctx.closePath(); ctx.fill();
+    kGolge(false);
+    ctx.fillStyle = kGrad(0, -s2*0.06, 0, s2*0.06, ['#5b3a1f', '#9a6a3a', '#5b3a1f']); ctx.fillRect(s2*0.5, -s2*0.07, s2*1.1, s2*0.14);
+    ctx.fillStyle = '#2a1a10'; kYuvarlak(s2*1.55, -s2*0.12, s2*0.34, s2*0.24, 3*K.fs); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(-s2*0.05, -s2*0.18, s2*0.12, s2*0.36); ctx.fillRect(s2*0.2, -s2*0.16, s2*0.1, s2*0.32);
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; LW(0.8); for (var k = 0; k < 4; k++) line(-s2*0.3, -s2*0.05 + k*s2*0.033, s2*1.6, -s2*0.05 + k*s2*0.033);
+    ctx.restore();
+    return [x - s2*0.75, y + s2*0.45];
+  }
+  function kAmfi(x, y, w2, h2, ses){
+    kGolge(true, 10, 3);
+    ctx.fillStyle = kGrad(0, y, 0, y + h2, ['#2a2a2a', '#151515']); kYuvarlak(x, y, w2, h2, 6*K.fs); ctx.fill(); kGolge(false);
+    ctx.fillStyle = kGrad(0, y, 0, y + h2*0.2, ['#d9c9a3', '#b8a77f']); ctx.fillRect(x + 6*K.fs, y + 6*K.fs, w2 - 12*K.fs, h2*0.16);
+    for (var k = 0; k < 5; k++){ ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(x + w2*0.2 + k*w2*0.14, y + 6*K.fs + h2*0.08, h2*0.035, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#3a3226'; ctx.fillRect(x + 6*K.fs, y + h2*0.26, w2 - 12*K.fs, h2*0.68);
+    ctx.strokeStyle = 'rgba(0,0,0,.35)'; LW(1); for (k = 0; k < 14; k++){ var yy = y + h2*0.26 + k*h2*0.68/14; line(x + 6*K.fs, yy, x + w2 - 6*K.fs, yy); }
+    var r = Math.min(w2, h2)*0.26*(1 + 0.04*ses), cx = x + w2/2, cy = y + h2*0.6;
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; LW(2); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+    if (ses > 0.02){ ctx.strokeStyle = kRgba(C.sin, 0.5*ses); LW(2); for (k = 1; k <= 3; k++){ ctx.beginPath(); ctx.arc(cx, cy, r + k*7*K.fs*(1 + ses), -0.5, 0.5); ctx.stroke(); } }
+    txt('AMFİ', cx, y + h2 + 14*K.fs, C.ink2, 10, 'center', SANS, 700);
+    return [x, y + h2*0.45];
+  }
+  function kPedal(x, y, w2, h2, acik, vol, kir, t){
+    var M = kMetal();
+    kGolge(true, 14, 5);
+    ctx.fillStyle = kGrad(x, y, x + w2, y + h2, ['#d6451f', '#ff7a3d', '#c23a18']); kYuvarlak(x, y, w2, h2, 10*K.fs); ctx.fill(); kGolge(false);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; LW(1.5); kYuvarlak(x + 3*K.fs, y + 3*K.fs, w2 - 6*K.fs, h2 - 6*K.fs, 8*K.fs); ctx.stroke();
+    /* LED */
+    var lx = x + w2/2, ly = y + h2*0.12, lr = Math.max(4*K.fs, w2*0.035);
+    if (acik){ var g = ctx.createRadialGradient(lx, ly, 0, lx, ly, lr*5); g.addColorStop(0, 'rgba(255,40,30,.8)'); g.addColorStop(1, 'rgba(255,40,30,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, lr*5, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = acik ? '#ff4a3a' : '#5a1a14'; ctx.beginPath(); ctx.arc(lx, ly, lr, 0, TAU); ctx.fill();
+    /* düğme (volume) */
+    var kx = x + w2/2, ky = y + h2*0.33, kr = w2*0.17, ang = -Math.PI*1.25 + vol*Math.PI*1.5;
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; LW(1.2);
+    for (var k = 0; k <= 10; k++){ var a = -Math.PI*1.25 + k*Math.PI*0.15; line(kx + Math.cos(a)*kr*1.2, ky + Math.sin(a)*kr*1.2, kx + Math.cos(a)*kr*1.35, ky + Math.sin(a)*kr*1.35); }
+    kGolge(true, 6, 3);
+    var gk = ctx.createRadialGradient(kx - kr*0.3, ky - kr*0.3, kr*0.1, kx, ky, kr);
+    gk.addColorStop(0, '#5a5a5a'); gk.addColorStop(1, '#0d0d0d'); ctx.fillStyle = gk; ctx.beginPath(); ctx.arc(kx, ky, kr, 0, TAU); ctx.fill(); kGolge(false);
+    ctx.strokeStyle = '#fff'; LW(2.4); line(kx + Math.cos(ang)*kr*0.3, ky + Math.sin(ang)*kr*0.3, kx + Math.cos(ang)*kr*0.9, ky + Math.sin(ang)*kr*0.9);
+    txt('VOLUME', kx, ky + kr*1.55, '#fff', 8.5, 'center', SANS, 700);
+    /* isim */
+    txt('BOOST', x + w2/2, y + h2*0.62, '#fff', Math.max(12, w2/K.fs*0.11), 'center', 'var(--font-display), ' + SANS, 700);
+    /* ayak anahtarı */
+    var fx = x + w2/2, fy = y + h2*0.84, fr = w2*0.11;
+    var gf = ctx.createRadialGradient(fx - fr*0.3, fy - fr*0.3, fr*0.1, fx, fy, fr);
+    gf.addColorStop(0, M[2]); gf.addColorStop(0.7, M[1]); gf.addColorStop(1, M[4]);
+    kGolge(true, 6, acik ? 1 : 3); ctx.fillStyle = gf; ctx.beginPath(); ctx.arc(fx, fy, fr*(acik ? 0.94 : 1), 0, TAU); ctx.fill(); kGolge(false);
+    /* jaklar */
+    [[x, y + h2*0.3], [x + w2, y + h2*0.3]].forEach(function(p){ ctx.fillStyle = kGrad(0, p[1] - 8*K.fs, 0, p[1] + 8*K.fs, M); ctx.fillRect(p[0] - 6*K.fs, p[1] - 7*K.fs, 12*K.fs, 14*K.fs); });
+    return { gir:[x - 6*K.fs, y + h2*0.3], cik:[x + w2 + 6*K.fs, y + h2*0.3] };
+  }
   function drawBoo(w, h){
-    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, H = booHesap(), X = H.X, D = X.D, T = X.T, A = H.A, kir = S.bAcik && (H.K2.ust || H.K2.alt);
+    var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, H = booHesap(), X = H.X, D = X.D, T = X.T, A = H.A, kir = S.bAcik && (H.K2.ust || H.K2.alt), t = S.anim;
     sahneBaslik(w, 'BOOSTER  ·  ' + (S.bAcik ? 'açık' : 'bypass') + '  ·  ' + MANS[S.bMan].ad + ' ' + vTxt(A) + '  ·  volume ' + kis(S.bVol*10, 1),
       (S.bAcik ? dbTxt(H.db) : 'bypass') + (kir ? '  ·  kırpılıyor (overdrive)' : ''), kir ? C.arc : C.sin, S.bAcik ? dbTxt(H.db) : 'bypass');
-    var P = yerlesim(dar, top, pad, w, h, dar ? [0.46, 0.20] : [0.58, 0.22, 0.64, 0.56]), P1 = P[0], P2 = P[1], P3 = P[2];
+    var B = altBolge(w, h, top, pad, dar, dar ? 0.58 : 0.60), gw = B.gw, gap = B.gap, P1, P2, P3, P4;
+    if (dar){
+      P1 = [pad, top, gw, B.hu*0.55]; P2 = [pad, top + B.hu*0.55 + gap, gw, B.hu*0.45 - gap];
+      P3 = [pad, top + B.hu + gap, gw, (B.gh - B.hu - gap)*0.52]; P4 = [pad, P3[1] + P3[3] + gap, gw, B.gh - B.hu - gap - P3[3] - gap];
+    } else {
+      var wl = (gw - gap)*0.60; P1 = [pad, top, wl, B.hu]; P2 = [pad + wl + gap, top, gw - gap - wl, B.hu];
+      P3 = [pad, top + B.hu + gap, wl, B.gh - B.hu - gap]; P4 = [pad + wl + gap, P3[1], gw - gap - wl, P3[3]];
+    }
+    /* P1 : gitar → pedal → amfi */
     frame(P1[0], P1[1], P1[2], P1[3]);
-    baslikP(dar ? 'PEDAL' : 'PEDAL  ·  tek transistörlü temiz booster: giriş ve çıkışta kapasitör, çıkışta volume', P1[0], P1[1], dar);
-    devreCiz([P1[0], P1[1] + 16*K.fs, P1[2], P1[3] - 36*K.fs], DEV, D, { gir:A, cik:S.bAcik ? H.cik : A, kirp:kir ? Math.min(Math.abs(H.K2.cikUst), Math.abs(H.K2.cikAlt))*H.vol : null, boo:{ acik:S.bAcik, vol:S.bVol } }, dar);
-    txt(sig(!S.bAcik ? 'bypass: gitar doğrudan amfiye; pedalın devresi devre dışı' : kir ? 'güçlü giriş: çıkış tavana ve tabana çarpıyor, ses kırpılıyor: overdrive' : 'temiz booster: aynı ses, daha yüksek; volume ile ayarlanır',
-      S.bAcik ? (kir ? 'overdrive' : 'temiz') : 'bypass', P1[2] - 24*K.fs, 8.5), P1[0] + P1[2]/2, P1[1] + P1[3] - 11*K.fs, kir ? C.arc : C.ink3, 8.5, 'center', MONO);
-    sayiPanel(P2, dar ? 'SAYILAR' : 'SAYILAR  ·  430 k / 43 k, 10 k / 390 Ω', [
-      ['giriş (tepe)', vTxt(A), C.cos],
-      ['çıkış (volume sonrası)', vTxt(H.cik), C.sin, vTxt(H.cik)],
-      ['seviye farkı', S.bAcik ? dbTxt(H.db) : '0 dB', C.sin],
-      ['devrenin kazancı', '× ' + kis(D.kaz, 0) + ' (' + dbTxt(20*lg(D.kaz)) + ')', C.ink2, '× ' + kis(D.kaz, 0)],
-      ['volume', kis(S.bVol*10, 1) + ' → %' + kis(H.vol*100, 0), C.arc],
-      ['durum', !S.bAcik ? 'bypass' : kir ? 'kırpılıyor' : 'temiz', kir ? C.arc : C.ink]
-    ], dar);
-    /* P3: giriş ve çıkış, aynı ölçekte, sıfır ortada */
-    frame(P3[0], P3[1], P3[2], P3[3]);
-    baslikP(dar ? 'GİRİŞ VE ÇIKIŞ' : 'GİRİŞ VE ÇIKIŞ  ·  aynı ölçek, sıfır ortada · ince: gitar, kalın: pedal çıkışı', P3[0], P3[1], dar);
-    var x0 = P3[0] + 42*K.fs, x1 = P3[0] + P3[2] - 16*K.fs, y0 = P3[1] + 28*K.fs, y1 = P3[1] + P3[3] - 14*K.fs, ym = (y0 + y1)/2;
-    var Y = function(v){ return ym - v/5*(y1 - y0)/2; };
-    ctx.strokeStyle = C.line; LW(1); line(x0, ym, x1, ym); line(x0, y0, x0, y1);
-    [-4, -2, 0, 2, 4].forEach(function(v){ txt((v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' V', x0 - 6*K.fs, Y(v), C.ink3, 7.5, 'right', MONO); });
-    var t0 = S.anim*0.25, fn = function(u){ return A*Math.sin(TAU*(3*u + t0)); };
-    var ciz = function(g, col, lw){ ctx.strokeStyle = col; LW(lw); ctx.beginPath(); for (var k = 0; k <= 400; k++){ var u = k/400, yy = Y(Math.max(-5, Math.min(5, g(u)))); if (k) ctx.lineTo(x0 + (x1 - x0)*u, yy); else ctx.moveTo(x0 + (x1 - x0)*u, yy); } glowOn(col, 5); ctx.stroke(); glowOff(); };
-    ciz(fn, C.cos, 2);
-    ciz(function(u){ return S.bAcik ? tabOku(T, fn(u))*H.vol : fn(u); }, C.sin, 2.8);
+    baslikP(dar ? 'ZİNCİR' : 'ZİNCİR  ·  gitar → booster → amfi', P1[0], P1[1], dar);
+    var pw = Math.min(P1[2]*0.24, P1[3]*0.48), ph = pw*1.55, px = P1[0] + P1[2]*0.5 - pw/2, py = P1[1] + (P1[3] - ph)/2 + 8*K.fs;
+    var gs = Math.min(P1[2]*0.09, P1[3]*0.16), G = kGitar(P1[0] + P1[2]*0.09 + gs*0.6, P1[1] + P1[3]*0.34, gs);
+    var aw = Math.min(P1[2]*0.17, P1[3]*0.42), ah = aw*0.95, Am = kAmfi(P1[0] + P1[2] - aw - 18*K.fs, P1[1] + P1[3]*0.34, aw, ah, Math.min(1, H.cik/2));
+    var Pd = kPedal(px, py, pw, ph, S.bAcik, S.bVol, kir, t);
+    var kab = kKoyu() ? '#0b0b0b' : '#1c1c1c';
+    var k1 = [G, [G[0], Pd.gir[1] + 40*K.fs], [Pd.gir[0] - 30*K.fs, Pd.gir[1] + 40*K.fs], [Pd.gir[0] - 30*K.fs, Pd.gir[1]], Pd.gir];
+    var k2 = [Pd.cik, [Pd.cik[0] + 30*K.fs, Pd.cik[1]], [Pd.cik[0] + 30*K.fs, Am[1]], Am];
+    kKablo(k1, kab, 4); kKablo(k2, kab, 4);
+    kAkim(k1, Math.min(1, A/0.4), '#6fd8ff', t, 2.4);
+    kAkim(k2, Math.min(1, H.cik/2), '#ffb52e', t, 2.4 + 1.2*Math.min(1, H.cik/2));
+    txt('GİTAR', G[0] + gs*0.8, P1[1] + P1[3]*0.34 - gs*0.75, C.ink2, 10, 'center', SANS, 700);
+    kRozet(MANS[S.bMan].ad + ' · ' + vTxt(A), (G[0] + Pd.gir[0])/2, Pd.gir[1] + 58*K.fs, C.cos, 9.5);
+    kRozet((S.bAcik ? (kir ? 'kırpılmış · ' : '') : 'bypass · ') + vTxt(H.cik), (Pd.cik[0] + Am[0])/2, Am[1] - 18*K.fs, kir ? C.arc : C.sin, 9.5);
+    /* P2 : osiloskop */
+    frame(P2[0], P2[1], P2[2], P2[3]);
+    baslikP(dar ? 'OSİLOSKOP' : 'OSİLOSKOP  ·  gitar ve amfi girişi, aynı ölçek', P2[0], P2[1], dar);
+    ekranCifti(P2, A, T, function(v){ return S.bAcik ? tabOku(T, v)*H.vol : v; }, dar, t, { cikTepe:H.cik, kirp:kir, girAd:'GİTAR', cikAd:'AMFİYE GİDEN' });
+    /* P3 : pedalın içi */
+    devrePanel(P3, DEV, D, { gir:A, cik:S.bAcik ? H.cik : A, kirp:kir ? Math.min(Math.abs(H.K2.cikUst), Math.abs(H.K2.cikAlt))*H.vol : null, boo:{ acik:S.bAcik, vol:S.bVol } }, dar,
+      dar ? 'PEDALIN İÇİ' : 'PEDALIN İÇİ  ·  aynı yükselteç + çıkışta volume');
+    /* P4 */
+    var kh = Math.min(P4[3]*(dar ? 0.6 : 0.56), 140*K.fs);
+    kKartlar(P4[0], P4[1], P4[2], kh, [
+      ['GİTAR', vTxt(A), C.cos, MANS[S.bMan].ad], ['AMFİYE', vTxt(H.cik), C.sin, 'volume sonrası'],
+      ['FARK', S.bAcik ? dbTxt(H.db) : '0 dB', C.sin, 'seviye'], ['DURUM', !S.bAcik ? 'bypass' : kir ? 'kırpılıyor' : 'temiz', kir ? C.arc : C.ink, kir ? 'overdrive' : '']
+    ], true);
+    kCumle(!S.bAcik ? 'Bypass: gitar doğrudan amfiye gidiyor, pedalın devresi devre dışı.' : kir ? 'Güçlü giriş: çıkış tavana ve tabana çarpıyor, ses kırpılıyor. Overdrive’ın en basit hâli bu.' :
+      'Temiz booster: aynı ses, daha yüksek. Ne kadar yüksek olacağını volume düğmesi belirliyor.', P4[0] + 4*K.fs, P4[1] + kh + 20*K.fs, P4[2] - 8*K.fs, C.ink2, dar ? 11.5 : 12);
   }
   /* ================= SES: devreden geçen akor =================
      Tel koparma sentezi (Karplus–Strong) ile bir Mi majör akoru; tepe değeri seçilen giriş seviyesine
@@ -1589,7 +2150,9 @@
 
   /* canlandırma: yalnız düğmeyle; dalgalar yavaşça kayar */
   var aRaf = 0, aSon = 0;
-  function animAcik(){ return S.fCalis; }
+  var sahneGor = true, azHareket = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (window.IntersectionObserver) new IntersectionObserver(function(es){ sahneGor = es[0].isIntersecting; animBasla(); }, { rootMargin:'60px' }).observe(board);
+  function animAcik(){ return S.fCalis && sahneGor && !azHareket.matches; }
   function tik(ts){
     aRaf = 0; if (!animAcik() || document.hidden) return;
     var dt = aSon ? Math.min(0.05, (ts - aSon)/1000) : 0; aSon = ts; S.anim += dt; render();
@@ -1609,7 +2172,7 @@
     if (S.mode === 'fik'){
       X = tabloAl(DEV); cik = (tabOku(X.T, -S.fGir) - tabOku(X.T, S.fGir))/2;
       ro.innerHTML = cell('giriş', vTxt(S.fGir), 'v-cos') + cell('çıkış', vTxt(cik), 'v-sin') + cell('kazanç', '× ' + kis(cik/S.fGir, 0), '');
-      fFG.value = Math.round(S.fGir*1000); yaz('v-fgir', vTxt(S.fGir) + ' tepe'); dugme('b-fcalis', S.fCalis, 'Durdur', 'Canlandır');
+      fFG.value = Math.round(S.fGir*1000); yaz('v-fgir', vTxt(S.fGir) + ' tepe'); dugme('b-fcalis', !S.fCalis, 'Canlandır', 'Dondur');
       yaz('f-note', 'Çıkış girişin tersi: taban yükselirken kolektör iner. Kulak bu ters dönmeyi duymaz.');
     } else if (S.mode === 'nok'){
       var d = { r1:DEV.r1, r2:S.nR2, rc:DEV.rc, re:DEV.re }; X = tabloAl(d); K2 = kirpDurum(X.T, X.D, S.nGir);
@@ -1706,13 +2269,13 @@
   /* ================= DERS ADIMLARI ================= */
   var STEPS = [
     { t:'Transistör ortada',
-      b:'<b>Yükseltme fikri</b> sahnesinde <b>Canlandır</b>’a basın. Transistör ne kapalı ne tam açık: taban <b>0,73 V</b>’ta, kolektör ' +
+      b:'<b>Yükseltme fikri</b> sahnesindeki su benzetmesine bakın: kapak ne kapalı ne tam açık, <b>yarı açık</b> bekliyor. Devrede de öyle: taban <b>0,73 V</b>’ta, kolektör ' +
         '<b>4,47 V</b>’ta, yani 9 V’un yaklaşık yarısında duruyor. Bir önceki atölyede kaçındığımız “yarı açık” bölge, yükseltecin çalıştığı yer.',
       ap:{ mode:'fik', fGir:0.1, fCalis:true } },
     { t:'Küçük oynama, büyük oynama',
       b:'Gitardan gelen <b>100 mV</b>’luk sinyal tabanı biraz yukarı biraz aşağı oynatıyor. Taban yükselince kolektör akımı artar; bu akım Rc’den ' +
-        'geçerken Rc’nin üstünde daha çok gerilim düşer ve kolektör <b>iner</b>. Alttaki grafikte ikisi aynı ölçekte: taban neredeyse düz, kolektör ' +
-        '<b>2,2 V</b> oynuyor.',
+        'geçerken Rc’nin üstünde daha çok gerilim düşer ve kolektör <b>iner</b>. <b>Osiloskopta</b> iki ekran aynı ölçekte: giriş neredeyse düz, çıkış ' +
+        '<b>2,2 V</b> oynuyor. Su benzetmesinde ince borudaki küçük salınım kapağı oynatıyor; büyük borudaki akış çok daha fazla değişiyor.',
       ap:{ mode:'fik', fGir:0.1, fCalis:true } },
     { t:'Kazanç: × 22',
       b:'2,2 V ÷ 0,1 V = <b>22 kat</b>, yani <b>27 dB</b> (Desibel atölyesi: ×10 = +20 dB). Çıkış girişin tersi: taban tepedeyken kolektör dipte. ' +
@@ -1724,11 +2287,11 @@
       ap:{ mode:'fik', fGir:0.02, fCalis:true } },
     { t:'Çalışma noktası: R2',
       b:'<b>Çalışma noktası</b> sahnesi. R1 ve R2 bir gerilim bölücü: tabanı sabit bir gerilimde tutuyor. R2 <b>43 kΩ</b>’ken kolektör 4,47 V’ta: ' +
-        'yukarıya 4,5 V, aşağıya 4,1 V pay var. Sağdaki gösterge kolektörün dinlenme noktası ve sinyalin salındığı aralık.',
+        'yukarıya 4,5 V, aşağıya 4,1 V pay var. <b>Kolektörün odası</b> onun yaşadığı yer: tavan 9 V, taban emetörün hemen üstü. Turuncu kesikli çizgi dinlenme noktası; dalga onun iki yanına salınıyor.',
       ap:{ mode:'nok', nR2:43e3, nGir:0.1 } },
     { t:'Çok yukarıda: üstten kırpılır',
       b:'R2’yi <b>30 kΩ</b>’a indirin. Taban 0,57 V’a düştü, transistör neredeyse kapalı: kolektör <b>7,7 V</b>’ta. Yukarıya yalnızca 1,3 V pay kaldı; ' +
-        'tepeler 9 V’luk tavana çarpıp <b>düzleşiyor</b>. Sinyalin o yarısında transistör tamamen kapanıyor.',
+        'tepeler 9 V’luk tavana çarpıp <b>düzleşiyor</b>; odada çarpan yerler kırmızı yanıyor. Sinyalin o yarısında transistör tamamen kapanıyor.',
       ap:{ mode:'nok', nR2:30e3, nGir:0.1 } },
     { t:'Çok aşağıda: alttan kırpılır',
       b:'R2’yi <b>55 kΩ</b>’a çıkarın. Kolektör <b>1,8 V</b>’a indi; aşağıya yalnızca 1,4 V pay var ve dipler düzleşiyor: transistör o anlarda tam açık ' +
@@ -1740,7 +2303,7 @@
       ap:{ mode:'nok', nR2:43e3, nGir:0.1 } },
     { t:'Kazanç: Rc ÷ Re',
       b:'<b>Kazanç</b> sahnesi. Kolektör direnci Rc 10 kΩ, emetör direnci Re <b>390 Ω</b>: kazanç kabaca 10 000 ÷ 390 ≈ 26; transistörün kendi küçük ' +
-        'iç direnci (re ≈ 57 Ω) da eklenince <b>× 22</b>. Kazancı dirençler belirliyor, transistörün β’sı değil.',
+        'iç direnci (re ≈ 57 Ω) da eklenince <b>× 22</b>. Kazancı dirençler belirliyor, transistörün β’sı değil. <b>Dört Re</b> panelindeki kutular dört Re’yi aynı girişle yan yana gösteriyor.',
       ap:{ mode:'kaz', kRe:390, kGir:0.1 } },
     { t:'Büyük Re, küçük kazanç',
       b:'Re’yi <b>1 kΩ</b> yapın: kazanç <b>× 9</b>. 100 mV’luk giriş 0,9 V oluyor; temiz kalabilecek en büyük giriş 370 mV’a çıktı. Az kazanç, çok pay.',
@@ -1751,7 +2314,7 @@
       ap:{ mode:'kaz', kRe:150, kGir:0.1 } },
     { t:'Booster pedalı',
       b:'<b>Booster pedalı</b> sahnesi: aynı devre, girişte ve çıkışta birer kapasitör (sesi geçirir, 4,5 V’luk doğru gerilimi içeride tutar) ve ' +
-        'çıkışta bir volume potu. Tek bobinli bir gitarla (100 mV), volume 7’de çıkış <b>0,57 V</b>: <b>+15 dB</b>.',
+        'çıkışta bir volume potu. Tek bobinli bir gitarla (100 mV), volume 7’de çıkış <b>0,57 V</b>: <b>+15 dB</b>. Osiloskopta gitar ile amfiye giden sinyal aynı ölçekte.',
       ap:{ mode:'boo', bAcik:true, bMan:'tek', bVol:0.7 } },
     { t:'Açık ve bypass',
       b:'<b>Dinle</b>’ye basın ve <b>Pedal: açık / bypass</b> ile karşılaştırın. Bypass’ta gitar doğrudan amfiye gidiyor; ses belirgin biçimde kısık. ' +
