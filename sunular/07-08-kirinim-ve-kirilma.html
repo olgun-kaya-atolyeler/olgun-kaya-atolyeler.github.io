@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kırınım ve Kırılma — Bölüm 7–8 Semineri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --u:10px;
+  --bg:#ebe9e3; --stage:#fbfaf6; --panel:#ffffff;
+  --ink:#1b1c20; --ink2:#44464d; --ink3:#83858c; --rule:#d5d2c8; --grid:#edebe4;
+  --c1:#1f4e8c; --c2:#b3412b; --c3:#9c6a0c; --c4:#1f6e66; --c5:#664a90;
+  --hl:rgba(31,78,140,.075); --lw:1;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0f1114; --stage:#171a1e; --panel:#1d2025;
+  --ink:#e9e7e0; --ink2:#b9b8b1; --ink3:#7f8186; --rule:#363a41; --grid:#262a30;
+  --c1:#82a9e2; --c2:#ea8d74; --c3:#e0b254; --c4:#5fc3b5; --c5:#b59ce2;
+  --hl:rgba(130,169,226,.10); --lw:1; color-scheme:dark;
+}
+html[data-theme="proj"]{
+  --bg:#d9d9d9; --stage:#ffffff; --panel:#ffffff;
+  --ink:#000000; --ink2:#1c1c1c; --ink3:#4f4f4f; --rule:#9a9a9a; --grid:#dedede;
+  --c1:#0034a8; --c2:#c41a00; --c3:#8a5a00; --c4:#00675a; --c5:#55249e;
+  --hl:rgba(0,52,168,.08); --lw:1.55; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#deck{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:calc(var(--u)*160);height:calc(var(--u)*90);background:var(--stage);
+  box-shadow:0 0 0 1px var(--rule),0 calc(var(--u)*1.2) calc(var(--u)*5) rgba(0,0,0,.08);overflow:hidden;overflow:clip}
+#progress{position:absolute;left:0;bottom:0;height:calc(var(--u)*.35);background:var(--c1);width:0;transition:width .5s ease;z-index:5}
+
+.slide{position:absolute;inset:0;padding:calc(var(--u)*4.6) calc(var(--u)*7) calc(var(--u)*6.2);display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(calc(var(--u)*1.2));
+  transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s}
+.kicker{font:600 calc(var(--u)*1.3)/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--c2);display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.kicker::after{content:"";flex:1;height:1px;background:var(--rule)}
+.kicker .num{font-family:var(--serif);letter-spacing:.04em;color:var(--ink3);font-weight:400}
+h2.title{font:600 calc(var(--u)*3.9)/1.12 var(--serif);margin:calc(var(--u)*1.2) 0 calc(var(--u)*2.2);letter-spacing:-.006em;color:var(--ink)}
+h2.title em{font-style:italic;font-weight:400;color:var(--ink2)}
+.body{flex:1;min-height:0;display:grid;gap:calc(var(--u)*3.4);align-content:start}
+.c2{grid-template-columns:1fr 1fr}.ca{grid-template-columns:1.45fr 1fr}.cb{grid-template-columns:1fr 1.45fr}
+.cw{grid-template-columns:1.9fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+.col{display:flex;flex-direction:column;gap:calc(var(--u)*1.5);min-width:0;min-height:0}
+p,li{font-size:calc(var(--u)*1.95);line-height:1.46;margin:0;color:var(--ink)}
+.sm{font-size:calc(var(--u)*1.6);line-height:1.45;color:var(--ink2)}
+.xs{font-size:max(11px,calc(var(--u)*1.35));line-height:1.4;color:var(--ink2)}
+ul.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.1)}
+ul.pts>li{padding-left:calc(var(--u)*2.2);position:relative}
+ul.pts>li::before{content:"";position:absolute;left:calc(var(--u)*.3);top:.62em;width:calc(var(--u)*.75);height:calc(var(--u)*.75);border:1.5px solid var(--c1);transform:rotate(45deg)}
+.serif{font-family:var(--serif)}
+b,strong{font-weight:600}
+.mono,.ro{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ro{font-size:calc(var(--u)*1.45);color:var(--ink)}
+.ro .k{color:var(--ink3)}
+.fig{background:var(--panel);border:1px solid var(--rule);position:relative;height:calc(var(--u)*var(--h,40));min-height:0}
+.fig canvas{display:block;width:100%;height:100%}
+.fig svg{display:block;width:100%;height:100%}
+.cap{font-size:max(11px,calc(var(--u)*1.32));color:var(--ink2);line-height:1.38;margin-top:calc(var(--u)*-.6)}
+.cap b{color:var(--ink);font-weight:600}
+.ext{color:var(--c3);font-size:.82em;margin-right:.25em}
+.box{border-left:calc(var(--u)*.3) solid var(--c1);background:var(--hl);padding:calc(var(--u)*1.2) calc(var(--u)*1.6)}
+.box.warm{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 8%,transparent)}
+.box.red{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 7%,transparent)}
+.quote{font:italic 400 calc(var(--u)*2.15)/1.42 var(--serif);border-left:2px solid var(--c2);padding:calc(var(--u)*.4) 0 calc(var(--u)*.4) calc(var(--u)*2);color:var(--ink)}
+.quote cite{display:block;font:normal 400 calc(var(--u)*1.35)/1.3 var(--sans);color:var(--ink3);margin-top:calc(var(--u)*.8)}
+
+/* matematik */
+.eq{font-family:var(--serif);font-size:calc(var(--u)*2.15);line-height:1.6;color:var(--ink);white-space:nowrap}
+.eq.l{font-size:calc(var(--u)*2.6)}
+.eq.s{font-size:calc(var(--u)*1.75)}
+.eq i{font-style:italic}
+.eq .op{margin:0 .22em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.12}
+.frac>span{font-size:.86em;padding:0 .18em}
+.frac>span:first-child{border-bottom:1px solid currentColor}
+.rt{border-top:1px solid currentColor;padding:0 .08em 0 .05em;margin-left:-.05em}
+.eqbox{display:flex;flex-direction:column;gap:calc(var(--u)*.5);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);border:1px solid var(--rule);background:var(--panel)}
+.eqbox .lab{font:600 max(10.5px,calc(var(--u)*1.15))/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+
+/* denetimler */
+.ctl{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1) calc(var(--u)*2.2);align-items:center;font-size:max(12px,calc(var(--u)*1.42));color:var(--ink2)}
+.rng{display:inline-flex;align-items:center;gap:calc(var(--u)*.9);white-space:nowrap}
+.rng .ro{min-width:5.2em;display:inline-block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:calc(var(--u)*15);height:calc(var(--u)*2.2);background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);min-width:14px;min-height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--c1);margin-top:calc(var(--u)*-.65)}
+input[type=range]::-moz-range-thumb{width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border-radius:50%;background:var(--panel);border:2px solid var(--c1)}
+.btn{font:500 max(12px,calc(var(--u)*1.38))/1 var(--sans);padding:calc(var(--u)*.72) calc(var(--u)*1.25);border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+  border-radius:calc(var(--u)*.35);cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.btn:hover{border-color:var(--ink3)}
+.btn.on{border-color:var(--c1);color:var(--c1);background:var(--hl)}
+.btn.play::before{content:"";display:inline-block;width:0;height:0;border-left:.62em solid currentColor;border-top:.38em solid transparent;border-bottom:.38em solid transparent;margin-right:.55em;vertical-align:-.05em}
+.btn.play.playing{color:var(--c2);border-color:var(--c2)}
+.btn.play.playing::before{border:0;width:.6em;height:.6em;background:currentColor}
+.seg{display:inline-flex}
+.seg .btn{border-radius:0;margin-left:-1px}
+.seg .btn:first-child{border-radius:calc(var(--u)*.35) 0 0 calc(var(--u)*.35);margin-left:0}
+.seg .btn:last-child{border-radius:0 calc(var(--u)*.35) calc(var(--u)*.35) 0}
+.seg .btn.on{position:relative;z-index:1}
+
+/* tablo */
+table.t{border-collapse:collapse;width:100%;font-size:calc(var(--u)*1.5)}
+table.t th{font:600 max(10.5px,calc(var(--u)*1.15))/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:calc(var(--u)*.6) calc(var(--u)*.8);border-bottom:1px solid var(--ink3)}
+table.t td{padding:calc(var(--u)*.55) calc(var(--u)*.8);border-bottom:1px solid var(--rule);color:var(--ink);font-variant-numeric:tabular-nums}
+table.t td.n{font-family:var(--mono);font-size:.94em;text-align:right}
+table.t tr.hi td{background:var(--hl)}
+table.t.nocap th{text-transform:none;letter-spacing:.02em;font-size:max(11px,calc(var(--u)*1.3))}
+
+.foot{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*7);bottom:calc(var(--u)*2.3);display:flex;justify-content:space-between;gap:2em;
+  font:400 max(10.5px,calc(var(--u)*1.18))/1.2 var(--sans);color:var(--ink3);border-top:1px solid var(--rule);padding-top:calc(var(--u)*.9)}
+.foot .pg{font-family:var(--serif);font-variant-numeric:tabular-nums}
+
+.frag{opacity:0;transform:translateY(calc(var(--u)*.7));transition:opacity .5s ease,transform .5s ease}
+.frag.on{opacity:1;transform:none}
+
+/* kapak */
+.cover{padding:calc(var(--u)*11) calc(var(--u)*9)}
+.cover .kicker{max-width:calc(var(--u)*100)}
+.cover .kicker{color:var(--c1)}
+.cover h1{font:600 calc(var(--u)*8.4)/1.02 var(--serif);margin:calc(var(--u)*3) 0 calc(var(--u)*1.6);letter-spacing:-.015em}
+.cover .sub{font:italic 400 calc(var(--u)*2.7)/1.3 var(--serif);color:var(--ink2);max-width:calc(var(--u)*95)}
+.cover .meta{margin-top:calc(var(--u)*3.4);font-size:calc(var(--u)*1.6);line-height:1.6;color:var(--ink2)}
+.cover .meta b{color:var(--ink)}
+.cover .hint{position:absolute;right:calc(var(--u)*9);top:calc(var(--u)*10.2);font-size:max(11px,calc(var(--u)*1.25));color:var(--ink3);text-align:right;line-height:1.6}
+.cover .hint kbd,.kbd{font-family:var(--mono);font-size:.92em;border:1px solid var(--rule);border-radius:3px;padding:0 .35em;background:var(--panel)}
+.cover .band{position:absolute;left:0;right:0;bottom:calc(var(--u)*5.5);height:calc(var(--u)*38)}
+.cover .band canvas{width:100%;height:100%;display:block}
+.cover .inst{position:absolute;left:calc(var(--u)*9);bottom:calc(var(--u)*2.6);font-size:max(11px,calc(var(--u)*1.3));color:var(--ink3);letter-spacing:.06em}
+
+/* akış */
+.plan{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:calc(var(--u)*1.2) calc(var(--u)*5);margin:0;padding:0;list-style:none;counter-reset:p}
+.plan li{display:grid;grid-template-columns:calc(var(--u)*6) 1fr auto;align-items:baseline;border-bottom:1px solid var(--rule);padding:calc(var(--u)*2.9) 0;font-size:calc(var(--u)*2.5)}
+.plan li .r{font:italic 400 calc(var(--u)*3)/1 var(--serif);color:var(--c2)}
+.plan li .p{font-size:calc(var(--u)*1.35);color:var(--ink3);font-family:var(--mono)}
+.plan li .d{display:block;font-size:calc(var(--u)*1.65);color:var(--ink2);margin-top:calc(var(--u)*.5)}
+.slide.active .plan li{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(calc(var(--u)*1.4))}to{opacity:1;transform:none}}
+
+/* özet */
+ol.sum{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:calc(var(--u)*1.8) calc(var(--u)*4.4)}
+ol.sum li{counter-increment:s;display:grid;grid-template-columns:calc(var(--u)*5) 1fr;font-size:calc(var(--u)*2.2);line-height:1.45;padding:calc(var(--u)*2) 0;border-bottom:1px solid var(--rule)}
+ol.sum li::before{content:counter(s);font:italic 400 calc(var(--u)*3.6)/1 var(--serif);color:var(--c1)}
+.slide.active ol.sum li{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*110ms + 150ms)}
+.refs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+.qs>li{font-size:calc(var(--u)*2.1)}
+.qs{gap:calc(var(--u)*2.2) !important}
+.refs li{font-size:calc(var(--u)*1.75);line-height:1.42;padding-left:calc(var(--u)*3);text-indent:calc(var(--u)*-3);color:var(--ink2)}
+.refs li i{color:var(--ink)}
+
+/* analog tablosu */
+table.an{border-collapse:collapse;width:100%}
+table.an th{font:600 max(10.5px,calc(var(--u)*1.15))/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:0 0 calc(var(--u)*.8);text-align:center}
+table.an td{text-align:center;padding:calc(var(--u)*.5) calc(var(--u)*.6);border-top:1px solid var(--rule);vertical-align:middle}
+table.an td svg{width:calc(var(--u)*15);height:calc(var(--u)*6.2);display:block;margin:0 auto}
+table.an td{padding:calc(var(--u)*1) calc(var(--u)*.6) !important}
+table.an td .nm{font-size:calc(var(--u)*1.4);color:var(--ink);display:block;margin-top:calc(var(--u)*.2)}
+table.an td .sy{font:italic 400 calc(var(--u)*1.5)/1 var(--serif);color:var(--c1)}
+.sym path,.sym line,.sym rect,.sym circle,.sym polyline{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sym .f{fill:var(--ink);stroke:none}
+.sym .h{stroke:var(--ink3);stroke-width:1}
+
+/* eşleme diyagramı */
+.map text{font-family:var(--sans);fill:var(--ink)}
+.map .hd{font-size:13px;font-weight:600;letter-spacing:.14em;fill:var(--ink3)}
+.map .nd{font-size:21px;font-family:var(--serif)}
+.map .lb{font-size:13px;fill:var(--ink2)}
+.map .lbx{font-size:13px;fill:var(--c2);font-style:italic}
+.map rect.n{fill:var(--panel);stroke:var(--ink3);stroke-width:1.2}
+.map rect.n.p{stroke:var(--c1)}
+.map rect.n.q{stroke:var(--c2)}
+.map .ar{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.map .ax{fill:none;stroke:var(--c2);stroke-width:1.5;stroke-dasharray:5 5}
+.map .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.3s ease}
+.map .ax.draw{stroke-dasharray:5 5}
+.on .map .draw,.map .on .draw,.map g.on .draw{stroke-dashoffset:0}
+.map .fadein{opacity:0;transition:opacity .8s ease .5s}
+.map g.on .fadein{opacity:1}
+.map .hd2{font-size:13px;fill:var(--ink3)}
+
+/* gezinti çubuğu */
+#bar{position:fixed;right:14px;bottom:12px;display:flex;align-items:center;gap:10px;z-index:20;background:color-mix(in srgb,var(--stage) 88%,transparent);
+  border:1px solid var(--rule);border-radius:6px;padding:6px 8px;font:500 12px/1 var(--sans);color:var(--ink2);transition:opacity .4s;backdrop-filter:blur(6px)}
+#bar.idle{opacity:0}
+#bar:hover{opacity:1}
+#bar .btn{font-size:12px;padding:6px 9px}
+#bar .seg .btn{padding:6px 8px}
+#bar .count{font-family:var(--serif);font-size:13px;min-width:4.2em;text-align:center;color:var(--ink)}
+#bar input[type=range]{width:80px;height:18px}
+#bar .vl{display:flex;align-items:center;gap:6px}
+#bar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* telefon / dar ekran: dikey akış */
+body.flow{overflow:auto}
+body.flow #deck{position:static;display:block}
+body.flow #stage{width:auto;height:auto;box-shadow:none;background:var(--stage);overflow:visible}
+body.flow #progress{display:none}
+body.flow .slide{position:relative;opacity:1;visibility:visible;transform:none;padding:30px 16px 22px;border-bottom:1px solid var(--rule);transition:none}
+body.flow .body{grid-template-columns:1fr !important;gap:18px}
+body.flow .fig{height:calc(var(--u)*var(--hm,var(--h,40)))}
+body.flow .foot{position:static;margin-top:18px}
+body.flow .frag{opacity:1;transform:none}
+body.flow .cover{padding:34px 16px 26px;min-height:0}
+body.flow .cover .hint{display:none}
+body.flow .cover .band{position:relative;bottom:auto;height:150px;margin:20px -16px 0}
+body.flow .cover .inst{position:static;margin-top:14px}
+body.flow .plan,body.flow ol.sum{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+body.flow .eq{white-space:normal}
+body.flow h2.title{font-size:calc(var(--u)*3.6)}
+body.flow #bar{position:sticky;top:0;right:auto;bottom:auto;width:100%;justify-content:center;border-radius:0;border-width:0 0 1px 0;opacity:1 !important}
+body.flow #bar .nav{display:none}
+body.flow .slide.active .plan li,body.flow .slide.active ol.sum li{animation:none}
+body.flow input[type=range]{width:min(46vw,190px)}
+body.flow .rng{white-space:normal;flex-wrap:wrap}
+body.flow table.an td svg{width:72px;height:30px}
+@media print{#bar{display:none}}
+.plan.p3{grid-template-rows:repeat(3,auto)}
+.plan.p3 li{padding:calc(var(--u)*4.2) 0}
+ol.sum li{padding:calc(var(--u)*2.8) 0}
+body.flow .plan.p3 li,body.flow ol.sum li{padding:14px 0}
+body.flow .plan.p3{grid-template-rows:none}
+.hp{font:600 max(10px,calc(var(--u)*1.02))/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c5);border:1px solid currentColor;border-radius:calc(var(--u)*.3);padding:calc(var(--u)*.45) calc(var(--u)*.65);white-space:nowrap}
+.refs.dense{gap:calc(var(--u)*.7)}
+.refs.dense li{font-size:calc(var(--u)*1.38);line-height:1.34}
+.qs.dense>li{font-size:calc(var(--u)*1.85)}
+.plan.p3 li{padding:calc(var(--u)*3.6) 0}
+body.flow .seg{flex-wrap:wrap}
+body.flow .seg .btn{margin-bottom:-1px}
+body.flow .rng input[type=range]{width:min(46vw,190px) !important}
+</style>
+</head>
+<body>
+<style>
+.fig canvas.gl,.band canvas.gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig canvas.ov,.band canvas.ov{position:relative;z-index:1}
+.cover .band{overflow:hidden}
+</style>
+<div id="bar">
+  <a class="btn" href="../#sunular" aria-label="Ana sayfa" title="Ana sayfa: tüm sunular" style="text-decoration:none;display:inline-block;line-height:1">⌂</a>
+  <span class="nav"><button class="btn" data-nav="prev" aria-label="Önceki">‹</button></span>
+  <span class="count nav" id="count">1 / 19</span>
+  <span class="nav"><button class="btn" data-nav="next" aria-label="Sonraki">›</button></span>
+  <span class="seg"><button class="btn" data-theme="light">Açık</button><button class="btn" data-theme="dark">Koyu</button><button class="btn" data-theme="proj">Projeksiyon</button></span>
+  <span class="vl" title="Ses düzeyi"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11.5 5.5c1 1.4 1 3.6 0 5"/></svg><input type="range" id="vol" min="0" max="1" step="0.01" value="0.6" aria-label="Ses düzeyi"></span>
+  <span class="nav"><button class="btn" data-nav="fs" aria-label="Tam ekran">⤢</button></span>
+</div>
+<div id="deck"><div id="stage">
+
+<!-- 1 KAPAK -->
+<section class="slide cover" data-scene="cover">
+  <div class="kicker">Lisansüstü seminer · Akustiğin temelleri</div>
+  <h1>Kırınım ve Kırılma</h1>
+  <div class="sub">Sesin doğrusal yoldan sapması: engeller, açıklıklar, gradyanlar — <span style="font-style:normal">Master Handbook of Acoustics</span>’ın yedinci ve sekizinci bölümleri üzerine</div>
+  <div class="meta"><b>F. Alton Everest &amp; Ken C. Pohlmann</b> · <i>Master Handbook of Acoustics</i>, 5. baskı · McGraw-Hill, 2009<br>Bölüm 7, “Diffraction”, s. 107–115 · Bölüm 8, “Refraction”, s. 117–123</div>
+  <div class="hint">ilerle <kbd>→</kbd> <kbd>boşluk</kbd> · geri <kbd>←</kbd><br>tam ekran <kbd>F</kbd> · tema <kbd>T</kbd><br>dalga alanları GPU’da hesaplanır</div>
+  <div class="band"><canvas class="ov"></canvas></div>
+  <div class="inst">İnönü Üniversitesi · Müzik Teknolojisi</div>
+</section>
+
+<!-- 2 AKIŞ -->
+<section class="slide" data-scene="plan">
+  <div class="kicker">Akış</div>
+  <h2 class="title">Altı durak: köşeden okyanusa</h2>
+  <ol class="plan p3">
+    <li style="--i:0"><span class="r">I</span><span>Kırınım ve akustik boyut<span class="d">Huygens ilkesi, dalga boyu, engeller</span></span><span class="p">s. 107–109</span></li>
+    <li style="--i:1"><span class="r">II</span><span>Perdeler, açıklıklar, yarıklar<span class="d">Gürültü perdesi, açıklık, Pohl deneyi, bölge plakası</span></span><span class="p">s. 109–113</span></li>
+    <li style="--i:2"><span class="r">III</span><span>Gündelik kırınım<span class="d">Baş, hoparlör kabini, ölçüm aletleri, çatlaklar</span></span><span class="p">s. 113–115</span></li>
+    <li style="--i:3"><span class="r">IV</span><span>Kırılma ve ortam<span class="d">Rayleigh’in bilmecesi, Snell yasası, katılarda ses hızı</span></span><span class="p">s. 117–119</span></li>
+    <li style="--i:4"><span class="r">V</span><span>Atmosferde kırılma<span class="d">Sıcaklık ve rüzgâr gradyanları, gölge bölgeleri</span></span><span class="p">s. 119–122</span></li>
+    <li style="--i:5"><span class="r">VI</span><span>Kapalı mekân ve okyanus<span class="d">Spor salonu, derin ses kanalı (SOFAR)</span></span><span class="p">s. 122–123</span></li>
+  </ol>
+  <p class="xs" style="margin-top:calc(var(--u)*2.6)"><span class="ext">◆</span> işaretli kutu, denklem ve şekiller kitabın ötesine geçen eklerdir. Dalga alanı şekilleri Huygens–Kirchhoff toplamıyla her pikselde ekran kartında yeniden hesaplanır; ışın şekilleri gerçek ses hızı profillerinde sayısal ışın izlemedir. Sesler tarayıcıda sentezlenir; düzeyler kalibre değildir.</p>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · İçindekiler, s. viii–ix</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 HUYGENS -->
+<section class="slide" data-scene="huygens">
+  <div class="kicker"><span class="num">I</span>Kırınım ve akustik boyut</div>
+  <h2 class="title">Köşeden dönen ses: Huygens ilkesi</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:50.1;--hm:54"><canvas class="ov"></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Frekans</span> <input type="range" data-k="f" min="0" max="1" step="0.001" value="0.5"><span class="ro" data-o="f"></span></label>
+        <label class="rng"><span>◆ Huygens kaynağı sayısı</span> <input type="range" data-k="n" min="6" max="200" step="1" value="200"><span class="ro" data-o="n" style="min-width:9em"></span></label>
+      </div>
+      <div class="ctl">
+        <span class="seg" data-g="dp"><button class="btn on" data-v="0">Anlık basınç</button><button class="btn" data-v="1">Genlik (dB)</button></span>
+        <span class="seg" data-g="rm"><button class="btn on" data-v="0">Odada</button><button class="btn" data-v="1">Koridorun sonunda</button></span>
+        <button class="btn play" data-a="play">Çal</button>
+      </div>
+      <div class="cap"><b>Şekil ◆ canlı.</b> Soldan gelen düzlem dalga bir duvarın kenarını geçer. Duvarın üstündeki dalga cephesi, noktalarla gösterilen kaynaklardan oluşan bir dizi gibi davranır; sağdaki alan onların toplamıdır. Kaynak aralığı λ/2’yi aşınca toplam bozulur.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Bir odada çalan müzik koridorda ve öbür odalarda da duyulur, ama tınısı değişir: baslar öne çıkar. Bunun bir nedeni, uzun dalga boylarının engellerin ve köşelerin çevresinden daha kolay dolanmasıdır. Normalde doğrusal yayılan sesin bir engel yüzünden yön değiştirmesine <b>kırınım</b> denir (Latince <i>diffringere</i>: parçalara ayırmak).</p>
+      <p class="sm">Newton ışığın doğrusal yayıldığını görüp tanecik kuramını seçmişti; sonradan ışığın da kırınıma uğradığı gösterildi. Ses dahil bütün dalga hareketleri kırınıma uğrar; olayın kaynağı faz girişimidir.</p>
+      <div class="box"><p class="xs"><b>Huygens ilkesi</b> (kitaptaki biçimiyle): bir açıklıktan geçen ya da bir kenarı aşan dalga cephesinin her noktası, gölge bölgesine enerji yayan bir nokta kaynaktır. Gölgedeki herhangi bir noktadaki ses, bu kaynakların katkılarının toplamıdır.</p></div>
+      <div class="box warm"><p class="xs"><span class="ext">◆</span>Şekil bu toplamı tam olarak yapar (Kirchhoff yaklaşımı, iki boyut): <i>p</i>(P) = Σ <i>w<sub>j</sub></i> · e<sup><i>ikr</i></sup>/√(<i>kr</i>) · (1 + cos θ)/2. Kaynaklar seyrekleşince ızgara gibi davranıp sahte demetler üretirler. Örnekleme kuramındaki aynı λ/2 koşulu burada da geçerlidir.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 107 · ◆ Born &amp; Wolf (1999), böl. 8</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 ENGELLER -->
+<section class="slide" data-scene="obstacle">
+  <div class="kicker"><span class="num">I</span>Kırınım ve akustik boyut</div>
+  <h2 class="title">Akustik boyut: engelin gölgesi</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:52.4;--hm:54"><canvas class="ov"></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Frekans</span> <input type="range" data-k="f" min="0" max="1" step="0.001" value="0.55"><span class="ro" data-o="f"></span></label>
+        <span class="seg" data-g="sz"><button class="btn" data-v="0.03048">0,1 ft</button><button class="btn on" data-v="0.3048">1 ft</button><button class="btn" data-v="0.9144">3 ft</button></span>
+      </div>
+      <div class="ctl">
+        <span class="seg" data-g="dp"><button class="btn on" data-v="0">Anlık basınç</button><button class="btn" data-v="1">Genlik (dB)</button></span>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil 7-1 ve 7-2 ◆ canlı.</b> Düzlem dalga bir şeride çarpar. Engelin arkasındaki alan ◆ Babinet ilkesiyle hesaplanır: gelen dalga eksi aynı boyuttaki açıklıktan geçen dalga. Yansıma gösterilmemiştir.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Alçak frekanslar (uzun dalga boyları) yüksek frekanslardan daha fazla kırınıma uğrar. Işıkta kırınım daha az fark edilir, çünkü dalga boyu çok kısadır: koridorun ucundaki odanın ışığını göremeyebilirsiniz ama müziğini rahatça duyarsınız.</p>
+      <p class="sm">Bir engelin sesi ne kadar kırdığını <b>akustik boyutu</b>, yani dalga boyu cinsinden büyüklüğü belirler. Dalga boyundan küçük ya da ona eşit bir engel sesi neredeyse hiç bozmaz. Birkaç dalga boyu genişliğindeki engel ise arkasına bir gölge düşürür; engeli geçen her dalga cephesi, gölgeye ses yayan yeni nokta kaynaklar dizisi olur. Engeller böylece frekansa bağlı yansıtıcılar gibi davranır.</p>
+      <div class="eqbox"><span class="lab">Kitaptaki örnek</span>
+        <span class="eq s">0,1 ft @ 1000 Hz ≡ 1 ft @ 100 Hz : &nbsp; <i>d</i>/λ = 0,1/1,13 = 1/11,3 = 0,088</span>
+        <span class="xs">Her iki engel de aynı biçimde kırar: belirleyici olan oran <i>d</i>/λ’dır, mutlak boyut değil.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 107–109, Şekil 7-1, 7-2 · ◆ Babinet ilkesi</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 GÜRÜLTÜ PERDESİ -->
+<section class="slide" data-scene="barrier">
+  <div class="kicker"><span class="num">II</span>Perdeler, açıklıklar, yarıklar</div>
+  <h2 class="title">Trafik gürültüsü perdesi</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:53.3;--hm:62"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Perde yüksekliği</span> <input type="range" data-k="h" min="4" max="30" step="0.5" value="20"><span class="ro" data-o="h"></span></label>
+        <label class="rng"><span>Dinleyicinin uzaklığı</span> <input type="range" data-k="r" min="5" max="200" step="1" value="30"><span class="ro" data-o="r"></span></label>
+      </div>
+      <div class="ctl">
+        <button class="btn play" data-a="no">Çal: perde yok</button><button class="btn play" data-a="yes">Çal: perdenin arkasında</button>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil 7-4 ◆ hesaplanmış.</b> Yolun ortası perdeden 30 ft uzakta, kaynak ve dinleyici yer düzeyinde. Eğriler Fresnel sayısına dayalı Kurze–Anderson bağıntısıdır; noktalar kitabın 20 ft için verdiği değerlerdir. Ses demosu trafik gürültüsünü aynı kayıpla süzer.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Yol kenarındaki gürültü perdeleri evleri trafik sesinden korumak için yapılır. Yüksek frekanslarda perde akustik olarak büyüktür ve öbür taraftaki dinleyiciyi iyi korur. Alçak frekanslarda perde akustik olarak küçülür; baslar perdenin üstünden kırınıp duyulur. Dinleyici bas ağırlıklı bir trafik gürültüsü işitir.</p>
+      <p class="sm">Perdenin tepesini geçen dalga cepheleri, gölgeye ses yayan nokta kaynak dizileri gibi düşünülebilir. Duvardan yansıyan ses ise duvarın öbür yüzündeki bir imge kaynaktan geliyormuş gibidir. Kitaptaki 20 ft’lik perde 1 kHz’te ≈ 25 dB, 100 Hz’te yalnız ≈ 15 dB kayıp sağlar. Etkili olmak için perde hem yeterince yüksek hem de uçlarından dolanmayı önleyecek kadar uzun olmalıdır.</p>
+      <div class="eqbox"><span class="lab">◆ Fresnel sayısı ve perde kaybı</span>
+        <span class="eq s"><i>N</i> = <span class="frac"><span>2δ</span><span>λ</span></span> , &nbsp; δ = <i>A</i> + <i>B</i> − <i>d</i> , &nbsp; Δ<i>L</i> ≈ 5 + 20 log <span class="frac"><span><span class="rt">2π<i>N</i></span></span><span>tanh <span class="rt">2π<i>N</i></span></span></span></span>
+        <span class="xs">δ: kaynaktan perde tepesine (<i>A</i>) ve oradan dinleyiciye (<i>B</i>) giden yolun doğrudan yoldan (<i>d</i>) fazlası. Uygulamada atmosferdeki saçılma kaybı ≈ 20–25 dB ile sınırlar.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 109–110, Şekil 7-3, 7-4 (Rettinger) · ◆ Maekawa (1968); Kurze &amp; Anderson (1971)</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 AÇIKLIKLAR -->
+<section class="slide" data-scene="aperture">
+  <div class="kicker"><span class="num">II</span>Perdeler, açıklıklar, yarıklar</div>
+  <h2 class="title">Açıklıklardan geçen ses</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:55.1;--hm:54"><canvas class="ov"></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Frekans</span> <input type="range" data-k="f" min="0" max="1" step="0.001" value="0.55"><span class="ro" data-o="f"></span></label>
+        <label class="rng"><span>Açıklık</span> <input type="range" data-k="a" min="0" max="1" step="0.001" value="0.7"><span class="ro" data-o="a"></span></label>
+      </div>
+      <div class="ctl">
+        <span class="seg" data-g="dp"><button class="btn on" data-v="0">Anlık basınç</button><button class="btn" data-v="1">Genlik (dB)</button></span>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil 7-5 ◆ canlı.</b> Düzlem dalga duvardaki bir açıklıktan geçer. Sağ üstteki küçük kutupsal grafik uzak alandaki yönlülüktür, |sin <i>u</i>/<i>u</i>|, <i>u</i> = π<i>a</i> sin θ/λ.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Açıklıktan kırınım da açıklığın boyutuna ve dalga boyuna bağlıdır. Açıklık küçüldükçe geçen sesin içinde kırınan sesin payı artar; frekans düştükçe kırınım artar. Bu yüzden bir açıklık alçak frekanslarda akustik olarak daha geçirgendir.</p>
+      <p class="sm">Dalga boyunun birçok katı genişliğindeki açıklıkta (Şekil 7-5A) dalga cepheleri pek bozulmadan geçer; açıklıktan geçen her cephe gölgeye ses yayan bir nokta kaynak dizisidir. Açıklık dalga boyuna göre küçükse (7-5B) enerjinin çoğu duvardan yansır; açıklığa giren küçük cephenin noktaları birbirine o kadar yakındır ki ışımaları bir yarım küre oluşturur ve ses hızla ıraksar. Küçük bir açıklık bile, özellikle alçak frekanslarda, görece büyük enerji geçirebilir.</p>
+      <div class="box red"><p class="xs"><span class="ext">◆</span><b>Terim düzeltmesi.</b> Kitap bu paragrafta (ve kabin kenarı paragrafında) enerjinin gölgeye “diffusion” ile aktarıldığını yazar. Söz konusu olan <b>kırınımdır</b> (diffraction). Yayınım (diffusion) Bölüm 9’un konusudur.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 111, Şekil 7-5</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 POHL DENEYİ -->
+<section class="slide" data-scene="slit">
+  <div class="kicker"><span class="num">II</span>Perdeler, açıklıklar, yarıklar</div>
+  <h2 class="title">Pohl’un yarık deneyi</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:53.8;--hm:58"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Yarık genişliği</span> <input type="range" data-k="a" min="2" max="40" step="0.1" value="11.5"><span class="ro" data-o="a"></span></label>
+        <label class="rng"><span>Frekans</span> <input type="range" data-k="f" min="5" max="60" step="0.1" value="23.7"><span class="ro" data-o="f"></span></label>
+        <button class="btn" data-a="bk">Kitaptaki düzen</button>
+      </div>
+      <div class="cap"><b>Şekil 7-6B ◆ hesaplanmış.</b> Fraunhofer kırınım deseni, tepeye göre yüzde (şiddet). Kesikli eğri kitaptaki düzendir (11,5 cm, 23,7 kHz); dolu eğri seçilen yarıktır. Taralı bant ışın modelinin öngördüğü geometrik demettir (X).</div>
+    </div>
+    <div class="col">
+      <p class="sm">Şekil 7-6, ilk kez Pohl’un yaptığı ve Wood’un aktardığı klasik bir deneyi gösterir. Kaynak–yarık düzeni yarığın merkezi çevresinde döndürülür; ölçüm aleti 8 m uzaktadır. Yarık 11,5 cm genişliğindedir, ses 23,7 kHz’tir (λ = 1,45 cm).</p>
+      <p class="sm">Şekil şiddetin sapma açısına göre değişimini verir. X boyutu ışının geometrik sınırlarını gösterir; X’ten daha geniş her yanıt yarıktaki kırınımın sonucudur. Daha dar bir yarık daha fazla kırınım, yani daha geniş bir demet verir. Deneyin çarpıcı yanı bu genişlemedir.</p>
+      <div class="eqbox"><span class="lab">◆ Fraunhofer kırınımı</span>
+        <span class="eq s"><i>I</i>(θ) = <i>I</i><sub>0</sub> <span class="frac"><span>sin² <i>u</i></span><span><i>u</i>²</span></span> , &nbsp; <i>u</i> = <span class="frac"><span>π<i>a</i> sin θ</span><span>λ</span></span> , &nbsp; ilk sıfır: sin θ<sub>1</sub> = λ/<i>a</i></span>
+        <span class="xs">Kitaptaki düzende sin θ<sub>1</sub> = 1,45/11,5 → θ<sub>1</sub> ≈ 7,2°; şekildeki ana lobun genişliğiyle uyumludur. Yan loblar ana lobun yalnız %4,7’si kadardır.</span></div>
+      <p class="ro" data-o="v"></p>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 111–112, Şekil 7-6 (Wood) · ◆ Born &amp; Wolf (1999), böl. 8.5</span><span class="pg"></span></div>
+</section>
+
+<!-- 8 BÖLGE PLAKASI -->
+<section class="slide" data-scene="zone">
+  <div class="kicker"><span class="num">II</span>Perdeler, açıklıklar, yarıklar</div>
+  <h2 class="title">Bölge plakası: akustik mercek</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:48.4;--hm:54"><canvas class="ov"></canvas></div>
+      <div class="ctl">
+        <span class="seg" data-g="zp"><button class="btn" data-v="0">Kitaptaki yarıklar</button><button class="btn on" data-v="1">◆ Fresnel bölge plakası</button><button class="btn" data-v="2">Plaka yok</button></span>
+      </div>
+      <div class="ctl">
+        <label class="rng"><span>Frekans</span> <input type="range" data-k="f" min="2000" max="5500" step="10" value="3432"><span class="ro" data-o="f"></span></label>
+        <span class="seg" data-g="dp"><button class="btn" data-v="0">Anlık basınç</button><button class="btn on" data-v="1">Genlik (dB)</button></span>
+      </div>
+      <div class="cap"><b>Şekil 7-7 ◆ canlı</b> (iki boyutlu, çizgisel plaka). Plaka 3432 Hz (λ = 10 cm) ve <i>r</i> = 1 m odak uzaklığı için tasarlanmıştır. Alttaki eğri eksen boyunca genlik; sağ üstte odaktaki düzey, plakasız duruma göre.</div>
+      <p class="ro" data-o="v"></p>
+    </div>
+    <div class="col">
+      <p class="sm">Bölge plakası bir akustik mercek gibi düşünülebilir: belirli yarıçaplarda eş merkezli halka yarıklar açılmış dairesel bir plakadır. Kitaba göre odak plakadan <i>r</i> uzaklıktaysa bir sonraki yol <i>r</i> + λ/2, ardından <i>r</i> + λ, <i>r</i> + 3λ/2, <i>r</i> + 2λ olmalıdır; bütün yarıklardan geçen ses odağa aynı fazda varır ve orada güçlenir.</p>
+      <div class="box red"><p class="xs"><span class="ext">◆</span><b>Düzeltme.</b> Yol farkı λ/2 olan iki dalga <b>zıt fazda</b> varır ve birbirini söndürür. Kitaptaki gibi her λ/2 yolda bir dar yarık açılırsa katkılar sırayla işaret değiştirir; odak zayıf kalır. Fresnel bölge plakasında sınırlar <i>r</i> + <i>n</i>λ/2’dedir ama bölgeler <b>bir açık, bir kapalı</b> dizilir: açık bölgelerin hepsi aynı işaretli katkı verir. Halkaların yarıçapı ρ<sub><i>n</i></sub> ≈ √(<i>n</i>λ<i>r</i>).</p></div>
+      <div class="box warm"><p class="xs"><span class="ext">◆</span>Plaka yalnız tasarım frekansında odaklar: frekansı değiştirin, odak kayar ve bulanıklaşır. Bu güçlü “renk sapması” bölge plakalarını dar bantlı uygulamalara (ultrason, sonar) uygun kılar.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 113, Şekil 7-7 (Olson) · ◆ Born &amp; Wolf (1999), böl. 8.6</span><span class="pg"></span></div>
+</section>
+
+<!-- 9 BAŞ -->
+<section class="slide" data-scene="head">
+  <div class="kicker"><span class="num">III</span>Gündelik kırınım</div>
+  <h2 class="title">Baş çevresinde kırınım</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:57.8;--hm:66"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>◆ Frekans</span> <input type="range" data-k="f" min="0" max="1" step="0.001" value="0.75"><span class="ro" data-o="f"></span></label>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil 7-8 ◆ hesaplanmış.</b> Yarıçapı 8,75 cm olan katı küre üzerindeki basınç, gelen dalgaya göre (dB). Kutupsal grafikte 0° dalganın geldiği yöndür; 1 ve 6 kHz kitaptaki eğrilerdir. Sağda üç noktadaki düzeyin frekansla değişimi.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Şekil 7-8, insan başı büyüklüğündeki bir kürenin yol açtığı kırınımı gösterir. Bu kırınım, omuzlardan ve gövdenin üst bölümünden gelen yansıma ve kırınımlarla birlikte sesi nasıl algıladığımızı etkiler.</p>
+      <p class="sm">Önden gelen 1–6 kHz’lik seste kafa kırınımı öndeki basıncı artırma, arkadakini azaltma eğilimindedir. Beklendiği gibi frekans düştükçe yönlülük deseni daireye yaklaşır.</p>
+      <div class="eqbox"><span class="lab">◆ Düzlem dalga, katı küre (Rayleigh)</span>
+        <span class="eq s"><i>p</i>(<i>a</i>, θ) = <span class="frac"><span><i>p</i><sub>0</sub></span><span>(<i>ka</i>)²</span></span> Σ<sub><i>n</i></sub> <span class="frac"><span>(2<i>n</i>+1) <i>i<sup>n</sup></i> <i>P<sub>n</sub></i>(cos θ)</span><span><i>h<sub>n</sub></i>′(<i>ka</i>)</span></span></span>
+        <span class="xs">Yüksek frekansta öndeki nokta +6 dB’ye (basıncın iki katına) yaklaşır; tam arkada küre çevresinden dolanan dalgalar eş fazlı buluşup “parlak nokta” oluşturur. İki kulak arasındaki düzey farkının fiziksel kaynağı budur.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 113–114, Şekil 7-8 (Muller, Black &amp; Davis; Olson) · ◆ Morse &amp; Ingard (1968)</span><span class="pg"></span></div>
+</section>
+
+<!-- 10 KABİN -->
+<section class="slide" data-scene="cabinet">
+  <div class="kicker"><span class="num">III</span>Gündelik kırınım</div>
+  <h2 class="title">Hoparlör kabininin kenarları</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:49.5;--hm:62"><canvas></canvas></div>
+      <div class="ctl">
+        <span class="seg" data-g="ps"><button class="btn on" data-v="0">Kitap: üstte ortada</button><button class="btn" data-v="1">Ön yüzün ortası</button><button class="btn" data-v="2">◆ Asimetrik</button><button class="btn" data-v="3">Duvara gömülü</button></span>
+      </div>
+      <div class="ctl">
+        <button class="btn play" data-a="flat">Çal: düz yanıt</button><button class="btn play" data-a="edge">Çal: kenar kırınımlı</button>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil 7-9 ve 7-10 ◆ hesaplanmış.</b> 15,7 × 25,2 in (40 × 64 cm) ön yüz, eksen üzerinde uzak dinleme. Her kenar parçası −½ katsayılı ikincil kaynaktır (basit kenar modeli). 0 dB, sonsuz bölmeye gömülü hoparlördür.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Hoparlör kabinleri kırınım etkileriyle ünlüdür. Duvara yakın ama duvardan öteye yönelmiş bir hoparlör bile kabin köşelerinden kırınan sesle duvarı aydınlatır; bu sesin yansımaları dinleme noktasındaki sesi değiştirir.</p>
+      <p class="sm">Vanderkooy ve Kessel, ön yüzü 15,7 × 25,2 in, derinliği 12,6 in olan bir kabinde, ön yüzün üstüne simetrik yerleştirilmiş nokta kaynak için kenar kırınımını hesapladı. Gözlem noktasına doğrudan ses ile kenar kırınımı birlikte varır; yanıttaki dalgalanma ±5 dB’ye yaklaştı. Bu, sistemin toplam frekans yanıtında önemli bir değişikliktir.</p>
+      <p class="sm">Etki, hoparlörü çok daha büyük bir yüzeye gömerek, kabin kenarlarını yuvarlatarak ve ön yüzün çevresine köpük gibi soğurucu malzeme koyarak azaltılabilir.</p>
+      <div class="box warm"><p class="xs"><span class="ext">◆</span>Alçak frekansta kaynak 4π yerine 2π’ye ışırken birden tam uzaya geçer: “bölme basamağı” ≈ 6 dB. Kaynağın bütün kenarlara eşit uzaklıkta olması gecikmeleri üst üste bindirir ve dalgalanmayı büyütür; asimetrik yerleşim onları dağıtır.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 113–115, Şekil 7-9, 7-10 (Vanderkooy &amp; Kessel) · ◆ Vanderkooy (1991)</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 ÇEŞİTLİ NESNELER -->
+<section class="slide" data-scene="leak">
+  <div class="kicker"><span class="num">III</span>Gündelik kırınım</div>
+  <h2 class="title">Ölçüm aletleri, soğurucular ve çatlaklar</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:50.4;--hm:56"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Duvarın yüzey kütlesi</span> <input type="range" data-k="m" min="5" max="200" step="1" value="40"><span class="ro" data-o="m"></span></label>
+        <label class="rng"><span>Açıklık oranı</span> <input type="range" data-k="r" min="0" max="1" step="0.001" value="0.6"><span class="ro" data-o="r"></span></label>
+      </div>
+      <div class="ctl">
+        <button class="btn play" data-a="w">Çal: sızdırmaz duvar</button><button class="btn play" data-a="g">Çal: aralıklı duvar</button>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil ◆</b> Kütle yasasına uyan bir duvarın ses iletim kaybı ve aynı duvarda küçük bir açıklık bulunduğunda bileşik iletim kaybı. Sesler aynı gürültünün iki duvardan geçmiş hâlidir (eşit ek kazançla).</div>
+    </div>
+    <div class="col">
+      <p class="sm">İlk ses düzeyi ölçerler mikrofonlu kutulardı; kutunun kenar ve köşelerindeki kırınım yüksek frekanslarda ölçümü ciddi biçimde bozuyordu. Bugünkü ölçerlerin gövdesi özenle yuvarlatılmıştır ve mikrofon ince, yuvarlak bir sapın ucunda gövdeden uzaktadır. Stüdyo mikrofonunun gövdesindeki kırınım da düz yanıttan sapmalara yol açar.</p>
+      <p class="sm">Yankılanma odasında ölçülecek malzeme döşemedeki 8 × 9 ft’lik bir çerçeveye konur. Çerçevenin kenarlarındaki kırınım örneği olduğundan büyük gösterir; soğurma katsayısı 1’i bile aşabilir. Aynı nedenle soğurucu paneller tek parça yerine aralıklı yerleştirildiğinde kenar kırınımıyla daha çok soğurur.</p>
+      <p class="sm">Gözetleme pencereleri çevresindeki küçük çatlaklar ya da duvarda sırt sırta konmuş mikrofon ve elektrik kutuları stüdyolar arasındaki yalıtımı yok edebilir: delikten geçen ses kırınımla her yöne yayılır. Yalıtımda her açıklık kapatılmalıdır.</p>
+      <div class="eqbox"><span class="lab">◆ Bileşik iletim kaybı</span>
+        <span class="eq s">TL = −10 log [(1 − <i>s</i>) · 10<sup>−TL<sub>d</sub>/10</sup> + <i>s</i>] , &nbsp; TL<sub>d</sub> ≈ 20 log(<i>m f</i>) − 47</span>
+        <span class="xs"><i>s</i>: açıklığın alana oranı. %0,1’lik bir aralık bile iletim kaybını 30 dB’ye sınırlar.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 115 · ◆ Bies &amp; Hansen (2009), böl. 7</span><span class="pg"></span></div>
+</section>
+
+<!-- 12 RAYLEIGH -->
+<section class="slide" data-scene="rayleigh">
+  <div class="kicker"><span class="num">IV</span>Kırılma ve ortam</div>
+  <h2 class="title">Rayleigh’in bilmecesi: ses neden çok uzağa gitmez?</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:53.0;--hm:58"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Akustik güç</span> <input type="range" data-k="w" min="0" max="6" step="0.01" value="5.65"><span class="ro" data-o="w" style="min-width:12em"></span></label>
+        <span class="seg" data-g="fq"><button class="btn" data-v="250">250 Hz</button><button class="btn on" data-v="500">500 Hz</button><button class="btn" data-v="1000">1 kHz</button><button class="btn" data-v="2000">2 kHz</button></span>
+      </div>
+      <div class="cap"><b>Şekil ◆</b> Yarım küre yayılımında ses düzeyinin uzaklıkla düşüşü: yalnız geometrik yayılma ve buna ◆ ISO 9613-1 hava soğurmasının eklenmesi (20 °C, %70 bağıl nem). Yatay kesikli çizgi seçilen frekanstaki işitme eşiğidir.</div>
+      <p class="ro" data-o="v"></p>
+    </div>
+    <div class="col">
+      <p class="sm">Yirminci yüzyılın başında Rayleigh, top atışı gibi güçlü seslerin kimi zaman yakından, kimi zaman çok uzaktan duyulmasını açıklayamıyordu. Hesabına göre 600 beygir gücüyle sürülen bir sirenin bütün gücü sese dönüşüp bir yarım küreye düzgün yayılsaydı ses 166 000 mil uzaktan, Dünya’nın çevresinin altı katından fazla bir uzaklıktan duyulabilirdi. Oysa birkaç millik menzil tipiktir.</p>
+      <p class="sm">Nedenler: atmosferdeki <b>kırılma</b> yayılımı derinden etkiler; ses kaynaklarının verimi düşüktür; dalga cepheleri pürüzlü yeryüzü üzerinde sürüklenirken enerji yitirir; atmosfer, özellikle yüksek frekansları soğurur.</p>
+      <div class="box"><p class="xs"><b>Kırılma ile kırınım farkı.</b> Kırılma, yayılma hızındaki farklar yüzünden sesin yön değiştirmesidir. Kırınım ise keskin kenarlar ve engeller yüzünden yön değiştirmesidir. Gerçek durumlarda ikisi aynı sesi birlikte etkileyebilir. Suya yarısı batırılmış çubuğun kırık görünmesi ışığın kırılmasıdır; ses de dalga olduğu için benzer biçimde kırılır.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 117–118, Şekil 8-1 · ◆ ISO 9613-1:1993</span><span class="pg"></span></div>
+</section>
+
+<!-- 13 SNELL -->
+<section class="slide" data-scene="snell">
+  <div class="kicker"><span class="num">IV</span>Kırılma ve ortam</div>
+  <h2 class="title">Ortam değişince: Snell yasası</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:48.8;--hm:58"><canvas></canvas></div>
+      <div class="ctl">
+        <span class="xs" style="min-width:4.5em">Üst ortam</span><span class="seg" data-g="m1"><button class="btn" data-v="0">Hava</button><button class="btn" data-v="1">Deniz suyu</button><button class="btn" data-v="2">Köknar</button><button class="btn on" data-v="3">Çelik</button></span>
+      </div>
+      <div class="ctl">
+        <span class="xs" style="min-width:4.5em">Alt ortam</span><span class="seg" data-g="m2"><button class="btn" data-v="0">Hava</button><button class="btn on" data-v="1">Deniz suyu</button><button class="btn" data-v="2">Köknar</button><button class="btn" data-v="3">Çelik</button></span>
+        <label class="rng"><span>Geliş açısı</span> <input type="range" data-k="a" min="0" max="85" step="0.5" value="30"><span class="ro" data-o="a"></span></label>
+      </div>
+      <div class="cap"><b>Şekil 8-2 ◆ canlı.</b> Dalga cepheleri (çizgiler) ve ışınlar (oklar). A–B cephesinin B ucu C’ye vardığında A ucu yeni ortamda D’ye varmıştır; cephe döner. ◆ Geçen güç oranı akışkan modeliyle hesaplanır.</div>
+      <p class="ro" data-o="v"></p>
+    </div>
+    <div class="col">
+      <p class="sm">Işınlar dalga cephelerine her zaman diktir. Bir ışın iki ortamın sınırına A’da vardığında öbürünün daha yolu vardır. Öbür ışın eski ortamda B’den C’ye giderken ilki yeni ortamda A’dan D’ye daha kısa bir yol alır. A–B ve D–C cepheleri artık paralel değildir: ışın kırılmıştır.</p>
+      <p class="sm">Kitaptaki benzetme: taralı alan asfalt, öbürü sürülmüş tarla olsun; A–B, düzgün sırayla yürüyen bir asker dizisidir. A tarlaya girince yavaşlar; B asfaltta C’ye varırken A ancak D’ye ulaşır ve dizi yeni bir yöne döner.</p>
+      <table class="t nocap">
+        <tr><th>Ortam</th><th>c (m/s), kitap</th><th>◆ ρ (kg/m³)</th></tr>
+        <tr><td>Hava</td><td class="n">344</td><td class="n">1,2</td></tr>
+        <tr><td>Deniz suyu</td><td class="n">1500</td><td class="n">1025</td></tr>
+        <tr><td>Köknar (lif yönünde)</td><td class="n">3800</td><td class="n">≈ 500</td></tr>
+        <tr><td>Çelik çubuk</td><td class="n">5050</td><td class="n">7850</td></tr>
+        <tr><td>Alçıpan</td><td class="n">6800 ◆?</td><td class="n">≈ 700</td></tr>
+      </table>
+      <div class="box red"><p class="xs"><span class="ext">◆</span>Kitap ses hızının “yoğun ortamda daha yüksek” olduğunu söyler; oysa <i>c</i> = √(<i>K</i>/ρ): hızı katılık belirler, yoğunluk tek başına hızı <i>düşürür</i> (kurşun 11 340 kg/m³, ≈ 1960 m/s). Tablo 8-1’deki alçıpan değeri de kuşkuludur: <i>E</i> ≈ 2–3 GPa, ρ ≈ 700 kg/m³ ile ≈ 2000 m/s beklenir. Snell: sin θ<sub>1</sub>/<i>c</i><sub>1</sub> = sin θ<sub>2</sub>/<i>c</i><sub>2</sub>.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 118–119, Şekil 8-2, Tablo 8-1 · ◆ Kinsler ve ark. (2000), böl. 6</span><span class="pg"></span></div>
+</section>
+
+<!-- 14 SICAKLIK GRADYANI -->
+<section class="slide" data-scene="atmosT">
+  <div class="kicker"><span class="num">V</span>Atmosferde kırılma</div>
+  <h2 class="title">Sıcaklık gradyanı: sesi yere eğen ve göğe kaçıran hava</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:53.3;--hm:58"><canvas></canvas></div>
+      <div class="ctl">
+        <span class="seg" data-g="pr"><button class="btn" data-v="-1.5">Güneşli gün</button><button class="btn" data-v="0">Düzgün</button><button class="btn on" data-v="2">Açık gece</button></span>
+        <label class="rng"><span>Sıcaklık gradyanı</span> <input type="range" data-k="g" min="-3" max="3" step="0.05" value="2"><span class="ro" data-o="g"></span></label>
+      </div>
+      <div class="ctl">
+        <label class="rng"><span>Kaynak yüksekliği</span> <input type="range" data-k="hs" min="1" max="30" step="0.5" value="3"><span class="ro" data-o="hs"></span></label>
+        <span class="ro" data-o="v"></span>
+      </div>
+      <div class="cap"><b>Şekil 8-3 ve 8-4 ◆ ışın izleme.</b> <i>c</i>(<i>z</i>) ≈ 331,3 + 0,606 <i>T</i>(<i>z</i>) profilinde, ±2 km boyunca −10° ile +20° arasında atılmış ışınlar; zemin yansıtır. Düşey ölçek abartılıdır. Kırmızı noktalar aynı anda yola çıkmış dalga cephesidir; kırmızı zemin şeritleri hiçbir ışının ulaşmadığı gölge bölgesidir.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Yeryüzünün atmosferi sesin yayılması için hiç de durağan ve düzgün bir ortam değildir. Kimi zaman yere yakın hava yüksektekinden sıcak, kimi zaman soğuktur; bu düşey katmanlaşmanın yanında yatay değişimler de olur.</p>
+      <p class="sm">Sıcaklık değişmiyorsa ışın düz gider (8-3A). Yerde serin, yukarıda ılık hava varsa (8-3B) ses sıcak havada daha hızlı gittiği için cephelerin üst kısmı öne geçer ve ışınlar <b>aşağı</b> eğilir: ses yeryüzünün eğriliğini izleyip çok uzaklarda duyulabilir. Gradyan tersse (8-3C) ışınlar <b>yukarı</b> eğilir, enerji üst atmosferde dağılır ve <b>akustik gölge</b> bölgeleri oluşur (8-4B). Doğrudan yukarı giden ışın gradyanı dik kestiği için hiç kırılmaz.</p>
+      <div class="eqbox"><span class="lab">◆ Doğrusal gradyanda ışınlar çember yayıdır</span>
+        <span class="eq s"><span class="frac"><span>cos θ</span><span><i>c</i>(<i>z</i>)</span></span> = sabit , &nbsp; <i>R</i> = <span class="frac"><span><i>c</i></span><span>|<i>dc</i>/<i>dz</i>| cos θ</span></span> , &nbsp; <i>x</i><sub>gölge</sub> ≈ <span class="rt">2<i>R</i></span> (<span class="rt"><i>h<sub>s</sub></i></span> + <span class="rt"><i>h<sub>r</sub></i></span>)</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 119–121, Şekil 8-3, 8-4 · ◆ Salomons (2001); Embleton (1996)</span><span class="pg"></span></div>
+</section>
+
+<!-- 15 RÜZGÂR -->
+<section class="slide" data-scene="atmosW">
+  <div class="kicker"><span class="num">V</span>Atmosferde kırılma</div>
+  <h2 class="title">Rüzgâr: rüzgâr altında duyulur, üstünde gölge</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:54.1;--hm:58"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Rüzgâr (10 m’de)</span> <input type="range" data-k="u" min="0" max="12" step="0.1" value="6"><span class="ro" data-o="u"></span></label>
+        <label class="rng"><span>Sıcaklık gradyanı</span> <input type="range" data-k="g" min="-3" max="3" step="0.05" value="0"><span class="ro" data-o="g"></span></label>
+      </div>
+      <div class="ctl"><span class="ro" data-o="v"></span></div>
+      <div class="cap"><b>Şekil 8-5 ◆ ışın izleme.</b> Rüzgâr soldan sağa eser; hız zeminde sıfır, yükseklikle logaritmik artar (<i>z</i><sub>0</sub> = 0,1 m). Etkin ses hızı <i>c</i><sub>T</sub>(<i>z</i>) ± <i>u</i>(<i>z</i>). Kaynak 3 m yükseklikte.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Rüzgâr da yayılımı belirgin biçimde etkiler: ses rüzgâr altında, rüzgâr üstünden daha iyi duyulur. Rüzgârlı bir günde trafik sesi normalde engelleyen bir perdenin üstünden aşabilir. Bunun nedeni rüzgârın sesi “taşıması” değil, rüzgâr hızının yerde yükseklerden daha düşük olmasıdır. Rüzgârla birlikte giden dalgalar yere eğilir, rüzgâra karşı gidenler yukarı kalkar: rüzgâr üstünde bir gölge oluşur. Bu gerçek bir kırılma değildir ama etkisi aynıdır ve sıcaklık kırılması kadar güçlü olabilir.</p>
+      <p class="sm">Sıcaklık ve rüzgâr birlikte etkileyip birbirini büyütebilir ya da söndürebilir: bir deniz feneri sisi düdüğü yakından ve çok uzaktan duyulup aradaki noktalarda duyulmayabilir. 1862’de Iuka (Mississippi) muharebesinde iki Birlik tümeninin rüzgârın yarattığı akustik gölge yüzünden, altı mil rüzgâr altındaki çarpışmayı duymadığı için savaşa girmediği düşünülür.</p>
+      <div class="box red"><p class="xs"><span class="ext">◆</span><b>Düzeltme.</b> Kitap 15 ft/s’lik rüzgârda ses hızının yere göre “rüzgâr üstünde ≈ %1 arttığını, rüzgâr altında azaldığını” yazar. Tersidir: rüzgâr altında ses hızı <i>c</i> + <i>u</i>, rüzgâr üstünde <i>c</i> − <i>u</i> olur (≈ ±%1,3).</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 120–122, Şekil 8-5 · ◆ Salomons (2001)</span><span class="pg"></span></div>
+</section>
+
+<!-- 16 KAPALI MEKÂN -->
+<section class="slide" data-scene="gym">
+  <div class="kicker"><span class="num">VI</span>Kapalı mekân ve okyanus</div>
+  <h2 class="title">Kapalı mekânda kırılma: ısıtılan spor salonu</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:54.4;--hm:52"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Tavan ile döşeme arasındaki sıcaklık farkı</span> <input type="range" data-k="dt" min="0" max="20" step="0.5" value="10"><span class="ro" data-o="dt"></span></label>
+      </div>
+      <div class="ctl"><span class="ro" data-o="v"></span></div>
+      <div class="cap"><b>Şekil ◆ ışın izleme.</b> 36 × 10 m’lik bir salonun kesiti; hoparlör bir uçta, 8 m yükseklikte. Kesikli çizgiler düzgün sıcaklıkta, dolu çizgiler tavana doğru doğrusal ısınan havada ışınlardır. Ölçek gerçektir.</div>
+    </div>
+    <div class="col">
+      <p class="sm">Kırılma açık havada ve uzun mesafelerde önemlidir; kapalı mekânda rolü çok daha küçüktür. Hem spor salonu hem konferans salonu olarak kullanılan bir mekânda iyi bir iklimlendirme büyük yatay ya da düşey sıcaklık gradyanlarından kaçınır. Sıcaklık düzgünse ve rahatsız edici hava akımları yoksa kırılma etkileri önemsizleşir.</p>
+      <p class="sm">Aynı salonda tavana asılı büyük bir ısıtıcı olsun: tavanda sıcak hava birikir, ısı aşağıya yavaş konveksiyonla iner. Bu durumun ses sistemine ve salonun akustiğine küçük bir etkisi olabilir: geri besleme noktası kayabilir, boyuna ve enine yollar eğrildiği için duran dalgalar biraz değişebilir, çarpıntı yankısı yolları kayabilir. Salonun bir ucuna yükseğe asılmış bir ses sisteminde ışınlar aşağı eğilir; bu, yönlülüğe bağlı olarak dinleyici kapsamasını iyileştirebilir bile.</p>
+      <div class="box warm"><p class="xs"><span class="ext">◆</span><b>Ne kadar?</b> 10 m’de 10 °C fark → <i>dc</i>/<i>dz</i> ≈ 0,6 s⁻¹, <i>R</i> = <i>c</i>/(<i>dc</i>/<i>dz</i>) ≈ 570 m. 30 m’de sapma ≈ <i>x</i>²/2<i>R</i> ≈ 0,8 m: hissedilir ama küçük. Açık havadaki kilometrelerin yanında önemsizdir.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 122</span><span class="pg"></span></div>
+</section>
+
+<!-- 17 OKYANUS -->
+<section class="slide" data-scene="ocean">
+  <div class="kicker"><span class="num">VI</span>Kapalı mekân ve okyanus</div>
+  <h2 class="title">Okyanustaki ses kanalı</h2>
+  <div class="body ca">
+    <div class="col">
+      <div class="fig" style="--h:54.1;--hm:58"><canvas></canvas></div>
+      <div class="ctl">
+        <label class="rng"><span>Kaynak derinliği</span> <input type="range" data-k="z" min="50" max="4500" step="10" value="1300"><span class="ro" data-o="z"></span></label>
+        <label class="rng"><span>Işın açısı sınırı</span> <input type="range" data-k="a" min="2" max="20" step="0.5" value="12"><span class="ro" data-o="a"></span></label>
+      </div>
+      <div class="ctl"><span class="ro" data-o="v"></span></div>
+      <div class="cap"><b>Şekil 8-6 ◆ ışın izleme.</b> Solda ◆ Munk’un kanonik ses hızı profili, sağda 250 km boyunca ışınlar. Kanalda kalan ışınlar mavi, yüzeye ya da tabana çarpanlar soluk çizilmiştir. Kanal ekseni ≈ 1300 m (≈ 700 kulaç).</div>
+    </div>
+    <div class="col">
+      <p class="sm">1960’ta Heaney’in yönettiği bir ekip, Avustralya’nın Perth açıklarında çeşitli derinliklerde 600 lb’lik patlayıcılar ateşledi; sesler 12 000 milden uzaktaki Bermuda yakınlarında algılandı. Ses deniz suyunda havadakinden 4,3 kat hızlı gider, yine de yolculuk 3,71 saat sürdü.</p>
+      <p class="sm">Okyanusun üst katmanlarında sıcaklık derinlikle düştüğü için ses hızı azalır; derinlerde basınç etkisi baskın gelir ve hız yeniden artar. Bu V biçimli profil ≈ 700 kulaç (4200 ft) derinlikte bir <b>ses kanalı</b> yaratır: yukarı giden ışın aşağı, aşağı giden ışın yukarı kırılır. Kanalda ses, küresel yerine iki boyutlu yayılır ve az kayıpla çok uzağa gider.</p>
+      <div class="box warm"><p class="xs"><span class="ext">◆</span>Kitaptaki sayılar tutarlıdır: ≈ 19 300 km / 3,71 h ≈ 1446 m/s, kanalın ortalama hızına yakın. Kitabın sözünü ettiği iklim izleme fikri 1990’larda Munk ve arkadaşlarının okyanus akustik tomografisi ve ATOC deneyleriyle uygulandı: yol boyunca geçiş süresindeki milisaniyelik değişimler ortalama okyanus sıcaklığını verir.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · s. 122–123, Şekil 8-6 · ◆ Munk (1974); Munk, Worcester &amp; Wunsch (1995)</span><span class="pg"></span></div>
+</section>
+
+<!-- 18 ÇIKARIMLAR -->
+<section class="slide" data-scene="summary">
+  <div class="kicker">Çıkarımlar</div>
+  <h2 class="title">Bölüm 7 ve 8’den yanımıza aldıklarımız</h2>
+  <ol class="sum">
+    <li style="--i:0"><span>Kırınım, engel ve kenarlarda dalga cephesinin yeni kaynaklar gibi davranmasıdır; ölçüt akustik boyuttur (<i>d</i>/λ), mutlak boyut değil.</span></li>
+    <li style="--i:1"><span>Gürültü perdeleri tizleri iyi, basları zayıf keser; kayıp Fresnel sayısıyla, yani yol farkının dalga boyuna oranıyla büyür.</span></li>
+    <li style="--i:2"><span>Küçük açıklıklar sesi yarım küre biçiminde yayar; çok küçük bir çatlak bile bir duvarın yalıtımını sınırlar.</span></li>
+    <li style="--i:3"><span>Yarık deseni sin θ = λ/<i>a</i>’da sıfırlanır; bölge plakası ancak alternatif Fresnel bölgeleri açıksa odaklar.</span></li>
+    <li style="--i:4"><span>Baş, hoparlör kabini ve ölçüm aleti gövdesi kırınımla frekans yanıtını birkaç desibel değiştirir.</span></li>
+    <li style="--i:5"><span>Kırılma, ses hızındaki uzaysal değişimden doğar; Snell yasası her sınırda geçerlidir.</span></li>
+    <li style="--i:6"><span>Atmosferde sıcaklık ve rüzgâr gradyanları sesi yere eğer ya da göğe kaçırır; gölge bölgeleri böyle oluşur.</span></li>
+    <li style="--i:7"><span>Okyanusta ses hızının derinlikle en küçük olduğu katman bir dalga kılavuzudur; ses binlerce kilometre taşınır.</span></li>
+  </ol>
+  <p class="sm" style="margin-top:calc(var(--u)*3);color:var(--ink3)">Sonraki: <b style="color:var(--ink)">Bölüm 9 — Yayınım (Diffusion).</b></p>
+  <div class="foot"><span>Everest &amp; Pohlmann (2009) · Bölüm 7–8, s. 107–123</span><span class="pg"></span></div>
+</section>
+
+<!-- 19 TARTIŞMA VE KAYNAKÇA -->
+<section class="slide" data-scene="refs">
+  <div class="kicker">Tartışma ve kaynakça</div>
+  <h2 class="title">Açık sorular</h2>
+  <div class="body cb">
+    <div class="col">
+      <ul class="pts qs">
+        <li>Bir stüdyo kapısındaki 2 mm’lik aralık hangi frekanslarda en çok sorun çıkarır? Alan oranı modeli bunu neden eksik anlatır?</li>
+        <li>Monitör hoparlörlerinde kenar kırınımını azaltmak için ön yüz geometrisi nasıl seçilmeli? Duvara gömme ne kazandırır?</li>
+        <li>Açık hava konserinde akşam sıcaklık terselmesi başladığında komşulara ulaşan ses nasıl değişir?</li>
+        <li>Huygens–Kirchhoff yaklaşımı hangi durumlarda yanılır? Tam çözüm (sınır elemanı) ne zaman gerekir?</li>
+      </ul>
+    </div>
+    <div class="col">
+      <ol class="refs dense">
+        <li>Everest, F. A. &amp; Pohlmann, K. C. (2009). <i>Master Handbook of Acoustics</i> (5. bs.). McGraw-Hill. Bölüm 7–8, s. 107–123.</li>
+        <li>Born, M. &amp; Wolf, E. (1999). <i>Principles of Optics</i> (7. bs.). Cambridge University Press.</li>
+        <li>Maekawa, Z. (1968). Noise reduction by screens. <i>Applied Acoustics</i>, 1(3), 157–173.</li>
+        <li>Kurze, U. J. &amp; Anderson, G. S. (1971). Sound attenuation by barriers. <i>Applied Acoustics</i>, 4(1), 35–53.</li>
+        <li>Vanderkooy, J. (1991). A simple theory of cabinet edge diffraction. <i>JAES</i>, 39(12), 923–933.</li>
+        <li>Morse, P. M. &amp; Ingard, K. U. (1968). <i>Theoretical Acoustics</i>. McGraw-Hill.</li>
+        <li>Bies, D. A. &amp; Hansen, C. H. (2009). <i>Engineering Noise Control</i> (4. bs.). Spon Press.</li>
+        <li>Kinsler, L. E., Frey, A. R., Coppens, A. B. &amp; Sanders, J. V. (2000). <i>Fundamentals of Acoustics</i> (4. bs.). Wiley.</li>
+        <li>ISO 9613-1:1993. <i>Acoustics — Attenuation of sound during propagation outdoors — Part 1</i>.</li>
+        <li>Embleton, T. F. W. (1996). Tutorial on sound propagation outdoors. <i>JASA</i>, 100(1), 31–48.</li>
+        <li>Salomons, E. M. (2001). <i>Computational Atmospheric Acoustics</i>. Kluwer.</li>
+        <li>Munk, W. H. (1974). Sound channel in an exponentially stratified ocean, with application to SOFAR. <i>JASA</i>, 55(2), 220–226.</li>
+        <li>Munk, W., Worcester, P. &amp; Wunsch, C. (1995). <i>Ocean Acoustic Tomography</i>. Cambridge University Press.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Kitabın dışındaki kaynaklar yalnız ◆ işaretli ekler içindir.</span><span class="pg"></span></div>
+</section>
+<div id="progress"></div>
+</div></div>
+<script>
+
+'use strict';
+/* ====================== temel yardımcılar ====================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ROOT = document.documentElement;
+const TAU = Math.PI * 2;
+const C0 = 343.2;                       // ses hızı, 20 °C
+const RHO = 1.204;                      // hava yoğunluğu, 20 °C
+let U = 10;                             // 1 birim (px)
+let COL = {};
+const FONT = {
+  sans: '"Source Sans 3","Source Sans Pro","Helvetica Neue",Arial,sans-serif',
+  serif: '"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif',
+  mono: '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace'
+};
+function readColors() {
+  const cs = getComputedStyle(ROOT);
+  for (const k of ['bg', 'stage', 'panel', 'ink', 'ink2', 'ink3', 'rule', 'grid', 'c1', 'c2', 'c3', 'c4', 'c5'])
+    COL[k] = cs.getPropertyValue('--' + k).trim();
+  COL.lw = parseFloat(cs.getPropertyValue('--lw')) || 1;
+  COL.dark = ROOT.dataset.theme === 'dark';
+}
+const fs = k => Math.max(10.5, k * U);
+const LW = k => Math.max(0.8, k * Math.max(U, 7) / 10 * COL.lw);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+const ease3 = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+function fmt(x, d = 1) {
+  if (!isFinite(x)) return '—';
+  let s = x.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+  const neg = s[0] === '-'; if (neg) s = s.slice(1);
+  if (Math.abs(x) >= 10000) { const p = s.split(','); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F'); s = p.join(','); }
+  return (neg && !/^0(,0*)?$/.test(s) ? '−' : '') + s;
+}
+function fmtHz(f) {
+  if (f >= 10000) return fmt(f / 1000, 1) + ' kHz';
+  if (f >= 1000) return fmt(f / 1000, 2) + ' kHz';
+  if (f >= 100) return fmt(f, 0) + ' Hz';
+  return fmt(f, 1) + ' Hz';
+}
+function fmtLen(m) {
+  const a = Math.abs(m);
+  if (a >= 1) return fmt(m, a >= 10 ? 1 : 2) + ' m';
+  if (a >= 0.01) return fmt(m * 100, a >= 0.1 ? 1 : 2) + ' cm';
+  if (a >= 1e-3) return fmt(m * 1000, 2) + ' mm';
+  if (a >= 1e-6) return fmt(m * 1e6, a >= 1e-5 ? 1 : 2) + ' µm';
+  if (a >= 1e-9) return fmt(m * 1e9, a >= 1e-8 ? 1 : 2) + ' nm';
+  return fmt(m * 1e12, 2) + ' pm';
+}
+function fmtSI(x, unit, d = 3) {        // anlamlı basamakla
+  if (x === 0) return '0 ' + unit;
+  const pre = [[1e-12, 'p'], [1e-9, 'n'], [1e-6, 'µ'], [1e-3, 'm'], [1, ''], [1e3, 'k']];
+  let p = pre[0];
+  for (const q of pre) if (Math.abs(x) >= q[0]) p = q;
+  const v = x / p[0];
+  const dd = Math.max(0, d - 1 - Math.floor(Math.log10(Math.abs(v) + 1e-30)));
+  return fmt(v, Math.min(dd, 3)) + ' ' + p[1] + unit;
+}
+// logaritmik kaydırıcı eşlemesi
+const logMap = (v, a, b) => a * Math.pow(b / a, v);
+const logInv = (x, a, b) => Math.log(x / a) / Math.log(b / a);
+
+/* ====================== tuval ====================== */
+class Fig {
+  constructor(cv) {
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.w = 0; this.h = 0; this.d = 1;
+    new ResizeObserver(() => this.resize()).observe(cv);
+    this.resize();
+  }
+  resize() {
+    const w = this.cv.clientWidth, h = this.cv.clientHeight;
+    if (!w || !h) return;
+    const d = Math.min(2.5, window.devicePixelRatio || 1);
+    if (w !== this.w || h !== this.h || d !== this.d) {
+      this.w = w; this.h = h; this.d = d;
+      this.cv.width = Math.round(w * d); this.cv.height = Math.round(h * d);
+    }
+  }
+  begin() {
+    const c = this.ctx;
+    c.setTransform(this.d, 0, 0, this.d, 0, 0);
+    c.clearRect(0, 0, this.w, this.h);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    return c;
+  }
+}
+function ln(c, x1, y1, x2, y2, col, w = 1, dash) {
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2);
+  c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]);
+}
+function tx(c, s, x, y, o = {}) {
+  const size = o.size || fs(1.3), f = sz => `${o.it ? 'italic ' : ''}${o.wt || 400} ${sz}px ${o.font || FONT.sans}`;
+  c.font = f(size); c.fillStyle = o.col || COL.ink2; c.textBaseline = o.bl || 'alphabetic';
+  if (s.indexOf('_') < 0 && s.indexOf('^{') < 0) { c.textAlign = o.al || 'left'; c.fillText(s, x, y); return; }
+  // "M_A" → M, alt simge A · "10^{4,1}" → üst simge
+  const segs = []; let last = 0; const re = /_([A-Za-z0-9]+)|\^\{([^}]*)\}/g; let m;
+  while ((m = re.exec(s))) { if (m.index > last) segs.push([s.slice(last, m.index), 0]); segs.push(m[1] != null ? [m[1], 1] : [m[2], 2]); last = re.lastIndex; }
+  if (last < s.length) segs.push([s.slice(last), 0]);
+  const ss = size * 0.7;
+  let W = 0; segs.forEach(g => { c.font = f(g[1] ? ss : size); g.w = c.measureText(g[0]).width; W += g.w; });
+  let X = o.al === 'center' ? x - W / 2 : o.al === 'right' ? x - W : x;
+  c.textAlign = 'left';
+  segs.forEach(g => { c.font = f(g[1] ? ss : size); c.fillText(g[0], X, y + (g[1] === 1 ? size * 0.26 : g[1] === 2 ? -size * 0.4 : 0)); X += g.w; });
+}
+function tw(c, s, o = {}) {
+  c.font = `${o.it ? 'italic ' : ''}${o.wt || 400} ${o.size || fs(1.3)}px ${o.font || FONT.sans}`;
+  return c.measureText(s).width;
+}
+function chip(c, s, x, y, o = {}) {   // zemini olan etiket
+  const size = o.size || fs(1.25), w = tw(c, s, o) + size * 0.7, h = size * 1.45;
+  let bx = o.al === 'center' ? x - w / 2 : o.al === 'right' ? x - w : x;
+  if (o.clampW) bx = clamp(bx, 2, o.clampW - w - 2);
+  c.fillStyle = o.bg || COL.panel; c.globalAlpha = o.alpha ?? 0.92; c.fillRect(bx, y - h / 2, w, h); c.globalAlpha = 1;
+  if (o.border) { c.strokeStyle = o.border; c.lineWidth = 1; c.strokeRect(bx + .5, y - h / 2 + .5, w - 1, h - 1); }
+  tx(c, s, bx + size * 0.35, y, { ...o, al: 'left', bl: 'middle', size });
+  return w;
+}
+function arrow(c, x1, y1, x2, y2, col, w = 1.4, hs) {
+  hs = hs || Math.max(6, U * 0.8);
+  const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+  if (L < 0.5) return;
+  const hh = Math.min(hs, L * 0.6);
+  c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2 - Math.cos(a) * hh * 0.6, y2 - Math.sin(a) * hh * 0.6);
+  c.strokeStyle = col; c.lineWidth = w; c.setLineDash([]); c.stroke();
+  c.beginPath(); c.moveTo(x2, y2);
+  c.lineTo(x2 - Math.cos(a - 0.42) * hh, y2 - Math.sin(a - 0.42) * hh);
+  c.lineTo(x2 - Math.cos(a + 0.42) * hh, y2 - Math.sin(a + 0.42) * hh);
+  c.closePath(); c.fillStyle = col; c.fill();
+}
+function dbl(c, x1, y1, x2, y2, col, w = 1.2) { arrow(c, (x1 + x2) / 2, (y1 + y2) / 2, x1, y1, col, w); arrow(c, (x1 + x2) / 2, (y1 + y2) / 2, x2, y2, col, w); }
+function dot(c, x, y, r, col, stroke) {
+  c.beginPath(); c.arc(x, y, r, 0, TAU);
+  if (stroke) { c.strokeStyle = col; c.lineWidth = stroke; c.stroke(); } else { c.fillStyle = col; c.fill(); }
+}
+function plot(c, x0, x1, n, fx, fy, col, w = 1.5, dash) {   // parametrik çizgi
+  c.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const t = x0 + (x1 - x0) * i / n, X = fx(t), Y = fy(t);
+    if (i) c.lineTo(X, Y); else c.moveTo(X, Y);
+  }
+  c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]);
+}
+function hatch(c, x, y, w, h, col, step = 6) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.strokeStyle = col; c.lineWidth = 1;
+  for (let k = -h; k < w + h; k += step) { c.beginPath(); c.moveTo(x + k, y + h); c.lineTo(x + k + h, y); c.stroke(); }
+  c.restore();
+}
+function alpha(col, a) {          // hex/rgb renge saydamlık
+  if (col.startsWith('#')) {
+    let h = col.slice(1); if (h.length === 3) h = h.split('').map(x => x + x).join('');
+    const n = parseInt(h, 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  }
+  return col;
+}
+// log eksen yardımcısı
+function logAxis(a, b, p0, p1) { const la = Math.log10(a), lb = Math.log10(b); return f => p0 + (Math.log10(f) - la) / (lb - la) * (p1 - p0); }
+const NICE = [1, 2, 5];
+function fmtTick(f) { if (f >= 1000) return (f / 1000) + 'k'; return '' + f; }
+
+/* ====================== ses motoru ====================== */
+const AU = {
+  ctx: null, master: null, an: null, vol: 0.6, cur: null, curBtn: null, noiseBuf: null,
+  ensure() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.gain.value = this.vol;
+      this.an = this.ctx.createAnalyser(); this.an.fftSize = 8192; this.an.smoothingTimeConstant = 0.5;
+      this.an.minDecibels = -110; this.an.maxDecibels = 0;
+      this.master.connect(this.ctx.destination); this.master.connect(this.an);
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  setVol(v) { this.vol = v; if (this.master) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03); },
+  get now() { return this.ctx ? this.ctx.currentTime : 0; },
+  stop(fade = 0.05) {
+    const v = this.cur;
+    if (v) {
+      const t = this.ctx.currentTime;
+      try { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.setTargetAtTime(0, t, fade / 3); } catch (e) { }
+      if (v.timer) clearTimeout(v.timer);
+      if (v.iv) clearInterval(v.iv);
+      if (v.onstop) v.onstop();
+      setTimeout(() => v.nodes.forEach(n => { try { n.stop && n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }), fade * 1000 + 250);
+      this.cur = null;
+    }
+    if (this.curBtn) { this.curBtn.classList.remove('playing'); this.curBtn = null; }
+  },
+  // build(ctx, out, v) sesi kurar; v.nodes'a eklenen düğümler durdurulur
+  start(build, o = {}) {
+    if (!this.ensure()) return null;
+    this.stop(0.03);
+    const ctx = this.ctx, g = ctx.createGain();
+    g.gain.value = 0; g.connect(this.master);
+    const v = { g, nodes: [g], t0: ctx.currentTime + 0.02, key: o.key };
+    build(ctx, g, v);
+    const lvl = o.level ?? 1;
+    if (!o.noEnv) g.gain.setTargetAtTime(lvl, ctx.currentTime, 0.008); else g.gain.value = lvl;
+    if (o.dur) {
+      g.gain.setTargetAtTime(0, ctx.currentTime + o.dur, 0.03);
+      v.timer = setTimeout(() => { if (this.cur === v) this.stop(); }, (o.dur + 0.25) * 1000);
+    }
+    this.cur = v;
+    if (o.btn) { o.btn.classList.add('playing'); this.curBtn = o.btn; }
+    return v;
+  },
+  isPlaying(btn) { return this.curBtn === btn && !!this.cur; },
+  toggle(btn, build, o = {}) {
+    if (this.isPlaying(btn)) { this.stop(); return null; }
+    return this.start(build, { ...o, btn });
+  },
+  // harmonik listesinden PeriodicWave (normalizasyonsuz)
+  wave(comps) {   // comps: [{n, a, ph}]  →  a·sin(nωt + ph)
+    const N = Math.max(2, ...comps.map(c => c.n)) + 1;
+    const re = new Float32Array(N), im = new Float32Array(N);
+    for (const c of comps) { re[c.n] += c.a * Math.sin(c.ph || 0); im[c.n] += c.a * Math.cos(c.ph || 0); }
+    return this.ctx.createPeriodicWave(re, im, { disableNormalization: true });
+  },
+  harm(f0, comps, scale) {        // tek osilatörlü harmonik ses
+    return (ctx, out, v) => {
+      const o = ctx.createOscillator(); o.frequency.value = f0;
+      o.setPeriodicWave(this.wave(comps));
+      const g = ctx.createGain(); g.gain.value = scale; o.connect(g); g.connect(out);
+      o.start(v.t0); v.nodes.push(o, g); v.osc = o; v.sg = g;
+      v.update = (cs, sc) => { o.setPeriodicWave(this.wave(cs)); if (sc != null) g.gain.setTargetAtTime(sc, ctx.currentTime, 0.02); };
+    };
+  },
+  sines(list, o = {}) {           // list: [{f, a, tau?}] — ayrı sinüsler (kısmi sesler)
+    return (ctx, out, v) => {
+      for (const p of list) {
+        const os = ctx.createOscillator(); os.frequency.value = p.f;
+        const g = ctx.createGain(); g.gain.value = 0;
+        os.connect(g); g.connect(out);
+        const t = v.t0 + (p.at || 0);
+        if (p.tau) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p.a, t + 0.004); g.gain.setTargetAtTime(0, t + 0.004, p.tau); }
+        else { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p.a, t + 0.02); if (p.len) { g.gain.setValueAtTime(p.a, t + p.len - 0.03); g.gain.linearRampToValueAtTime(0, t + p.len); } }
+        os.start(t); if (p.len) os.stop(t + p.len + 0.05);
+        v.nodes.push(os, g);
+      }
+    };
+  },
+  noise() {
+    if (!this.noiseBuf) {
+      const n = this.ctx.sampleRate * 4, b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      this.noiseBuf = b;
+    }
+    const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true;
+    return s;
+  }
+};
+
+/* ====================== sahneler ====================== */
+const SCENES = {};
+function scene(name, def) { SCENES[name] = def; }
+const live = new Map();           // slide → sahne örneği
+
+/* ====================== sunu motoru ====================== */
+const slides = $$('.slide');
+let idx = 0, flow = false;
+const stepOf = new Map();
+function maxStep(s) {
+  let m = +(s.dataset.steps || 0);
+  $$('[data-f]', s).forEach(e => m = Math.max(m, +e.dataset.f));
+  return m;
+}
+function applyStep(s, k) {
+  stepOf.set(s, k);
+  $$('[data-f]', s).forEach(e => e.classList.toggle('on', flow || +e.dataset.f <= k));
+  const sc = live.get(s); if (sc && sc.step) sc.step(flow ? maxStep(s) : k);
+}
+function go(i, step = 0) {
+  i = clamp(i, 0, slides.length - 1);
+  const old = slides[idx];
+  if (i !== idx) {
+    AU.stop();
+    const so = live.get(old); if (so && so.leave) so.leave();
+  }
+  slides.forEach((s, j) => s.classList.toggle('active', j === i));
+  const changed = i !== idx; idx = i;
+  const s = slides[i];
+  const k = step === 'max' ? maxStep(s) : step;
+  applyStep(s, k);
+  if (changed || !s._entered) { s._entered = true; const sc = live.get(s); if (sc && sc.enter) sc.enter(); }
+  $('#count').textContent = (i + 1) + ' / ' + slides.length;
+  $('#progress').style.width = (100 * i / (slides.length - 1)) + '%';
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { }
+}
+function next() { const s = slides[idx], k = stepOf.get(s) || 0; if (k < maxStep(s)) applyStep(s, k + 1); else if (idx < slides.length - 1) go(idx + 1, 0); }
+function prev() { const s = slides[idx], k = stepOf.get(s) || 0; if (k > 0) applyStep(s, k - 1); else if (idx > 0) go(idx - 1, 'max'); }
+
+function layout() {
+  const vw = innerWidth, vh = innerHeight;
+  const wantFlow = vw < 760 || (vw < 1000 && vh > vw * 1.15) || Math.min(vw, vh * 16 / 9) < 880;
+  if (wantFlow !== flow) {
+    flow = wantFlow; document.body.classList.toggle('flow', flow);
+    slides.forEach(s => applyStep(s, flow ? maxStep(s) : (s === slides[idx] ? (stepOf.get(s) || 0) : 0)));
+  }
+  if (flow) U = clamp(vw / 52, 7.2, 8.4);
+  else { const W = Math.min(vw, vh * 16 / 9); U = W / 160; }
+  ROOT.style.setProperty('--u', U + 'px');
+}
+
+function setTheme(t) {
+  ROOT.dataset.theme = t;
+  $$('#bar [data-theme]').forEach(b => b.classList.toggle('on', b.dataset.theme === t));
+  try { localStorage.setItem('mha78-tema', t); } catch (e) { }
+  readColors();
+}
+
+/* ortak denetim bağlayıcıları */
+function bindRange(root, key, fn) {
+  const el = $(`input[data-k="${key}"]`, root);
+  if (!el) return null;
+  const h = () => fn(parseFloat(el.value), el);
+  el.addEventListener('input', h);
+  return { el, get v() { return parseFloat(el.value); }, set(v) { el.value = v; h(); } };
+}
+function out(root, key, html) { const e = $(`[data-o="${key}"]`, root); if (e) e.innerHTML = html; }
+function segOn(btns, b) { btns.forEach(x => x.classList.toggle('on', x === b)); }
+
+/* görünürlük (akış kipinde) */
+const visible = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    visible.add(e.target);
+    if (flow && !e.target._fe) { e.target._fe = true; const sc = live.get(e.target); if (sc && sc.enter) sc.enter(); }
+  } else visible.delete(e.target);
+}), { rootMargin: '120px' });
+
+function boot() {
+  layout(); readColors();
+  let t = 'light';
+  try { t = localStorage.getItem('mha78-tema') || 'light'; } catch (e) { }
+  setTheme(t);
+  slides.forEach((s, i) => {
+    const pg = $('.pg', s); if (pg) pg.textContent = (i + 1) + ' / ' + slides.length;
+    const def = SCENES[s.dataset.scene];
+    if (def) {
+      try { const inst = def(s); if (inst) live.set(s, inst); } catch (e) { console.error('sahne', s.dataset.scene, e); }
+    }
+    io.observe(s);
+  });
+  addEventListener('resize', () => { layout(); });
+  const st = $('#stage'); st.addEventListener('scroll', () => { if (!flow) { st.scrollTop = 0; st.scrollLeft = 0; } });
+  addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toLowerCase(), isRange = e.target.type === 'range';
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (flow) { if (e.key === 't' || e.key === 'T') cycleTheme(); return; }
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': if (isRange) return; e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': if (isRange) return; e.preventDefault(); prev(); break;
+      case 'PageDown': case ' ': if (tag === 'button' && e.key === ' ') return; e.preventDefault(); next(); break;
+      case 'PageUp': e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End': e.preventDefault(); go(slides.length - 1, 'max'); break;
+      case 'f': case 'F': toggleFs(); break;
+      case 't': case 'T': cycleTheme(); break;
+      case 'Escape': AU.stop(); break;
+    }
+  });
+  // dokunmatik kaydırma
+  let tx0 = null, ty0 = null;
+  $('#stage').addEventListener('touchstart', e => { if (flow) return; const t = e.touches[0]; tx0 = t.clientX; ty0 = t.clientY; }, { passive: true });
+  $('#stage').addEventListener('touchend', e => {
+    if (flow || tx0 == null) return; const t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !(e.target.type === 'range')) { dx < 0 ? next() : prev(); }
+    tx0 = null;
+  });
+  $$('#bar [data-theme]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  $$('#bar [data-nav]').forEach(b => b.addEventListener('click', () => { const n = b.dataset.nav; if (n === 'next') next(); else if (n === 'prev') prev(); else toggleFs(); b.blur(); }));
+  $('#vol').addEventListener('input', e => AU.setVol(parseFloat(e.target.value)));
+  // gezinti çubuğu kendini gizler
+  let idleT; const bar = $('#bar');
+  const wake = () => { bar.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!flow) bar.classList.add('idle'); }, 2600); };
+  addEventListener('mousemove', wake); addEventListener('keydown', wake); wake();
+  // düğmeler odakta kalıp boşluk tuşunu yutmasın
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !flow) setTimeout(() => b.blur(), 0); });
+  const h = parseInt((location.hash || '').slice(1), 10);
+  idx = -1; go(isFinite(h) && h > 0 ? h - 1 : 0);
+  requestAnimationFrame(loop);
+}
+function cycleTheme() { const o = ['light', 'dark', 'proj'], i = o.indexOf(ROOT.dataset.theme); setTheme(o[(i + 1) % 3]); }
+function toggleFs() {
+  const d = document;
+  if (!d.fullscreenElement) { (ROOT.requestFullscreen || ROOT.webkitRequestFullscreen || (() => { })).call(ROOT); }
+  else { (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
+}
+
+let T0 = performance.now(), lastT = 0;
+const FRAME_STATS = { n: 0, ms: 0 };
+function loop(now) {
+  const t = (now - T0) / 1000, dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
+  const t1 = performance.now();
+  const run = s => { const sc = live.get(s); if (sc && sc.frame) { try { sc.frame(t, dt); } catch (e) { console.error(s.dataset.scene, e); sc.frame = null; } } };
+  if (flow) visible.forEach(run); else run(slides[idx]);
+  FRAME_STATS.n++; FRAME_STATS.ms += performance.now() - t1;
+  requestAnimationFrame(loop);
+}
+
+
+
+/* ====================== Bölüm 3 yardımcıları ====================== */
+const FT = 0.3048;
+let PINK = null;
+function pinkSource(ctx) {          // Paul Kellet pembe gürültüsü, 5 s döngü
+  if (!PINK) {
+    const n = ctx.sampleRate * 5, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < n; i++) {
+      const x = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + x * 0.0555179; b1 = 0.99332 * b1 + x * 0.0750759; b2 = 0.969 * b2 + x * 0.153852;
+      b3 = 0.8665 * b3 + x * 0.3104856; b4 = 0.55 * b4 + x * 0.5329522; b5 = -0.7616 * b5 - x * 0.016898;
+      d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + x * 0.5362) * 0.11; b6 = x * 0.115926;
+    }
+    PINK = b;
+  }
+  const s = ctx.createBufferSource(); s.buffer = PINK; s.loop = true; return s;
+}
+// dB listesindeki düzeylerde pembe gürültü patlamaları
+function burstSeq(levels, o = {}) {
+  const LEN = o.len || 0.44, STEP = o.step || 0.66, base = o.base || 0.9;
+  const fn = (ctx, out, v) => {
+    const src = pinkSource(ctx), g = ctx.createGain(); g.gain.value = 0;
+    src.connect(g); g.connect(out); src.start(v.t0); v.nodes.push(src, g);
+    const t00 = v.t0 + 0.05;
+    levels.forEach((L, i) => {
+      const t = t00 + i * STEP, a = base * Math.pow(10, L / 20);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.015);
+      g.gain.setValueAtTime(a, t + LEN - 0.02); g.gain.linearRampToValueAtTime(0, t + LEN);
+    });
+    v.seq = { t0: t00, STEP, LEN, n: levels.length };
+  };
+  fn.dur = 0.05 + levels.length * STEP + 0.05;
+  return fn;
+}
+function seqIndex(btn) {             // çalan basamağın sırası (yoksa −1)
+  const v = AU.cur; if (!v || !v.seq || AU.curBtn !== btn) return -1;
+  const q = AU.now - v.seq.t0, k = Math.floor(q / v.seq.STEP);
+  return (k >= 0 && k < v.seq.n && q - k * v.seq.STEP < v.seq.LEN) ? k : -1;
+}
+// kuru sinyal: dört koparma (Karplus–Strong) ve iki tık, 2,4 s döngü
+let DRY = null;
+function dryLoop(ctx) {
+  if (!DRY) {
+    const sr = ctx.sampleRate, n = Math.round(sr * 2.4), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+    const ev = [[0.0, 196], [0.3, 246.9], [0.6, 293.7], [0.9, 392], [1.55, 0], [1.85, 0]];
+    for (const [t, f] of ev) {
+      const i0 = Math.round(t * sr);
+      if (!f) { for (let i = 0; i < sr * 0.012; i++) d[i0 + i] += (Math.random() * 2 - 1) * 0.75 * Math.exp(-i / (sr * 0.0016)); continue; }
+      const P = Math.round(sr / f), buf = new Float32Array(P); for (let i = 0; i < P; i++) buf[i] = Math.random() * 2 - 1;
+      let k = 0; const L = Math.round(sr * 0.55);
+      for (let i = 0; i < L && i0 + i < n; i++) {
+        const a = buf[k], nb = buf[(k + 1) % P];
+        d[i0 + i] += a * 0.55 * Math.exp(-i / (sr * 0.22)) * Math.min(1, i / 24);
+        buf[k] = 0.996 * 0.5 * (a + nb); k = (k + 1) % P;
+      }
+    }
+    DRY = b;
+  }
+  const s = ctx.createBufferSource(); s.buffer = DRY; s.loop = true; return s;
+}
+// örnek yankı kuyruğu: üstel sönen gürültü, her kanalda enerji = 1
+let IRB = null;
+function roomIR(ctx, T60 = 1.4) {
+  if (!IRB) {
+    const sr = ctx.sampleRate, n = Math.round(sr * T60 * 1.1), b = ctx.createBuffer(2, n, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch); let E = 0, lp = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / sr, env = t < 0.012 ? 0 : Math.exp(-6.91 * t / T60) * Math.min(1, (t - 0.012) / 0.02);
+        const a = Math.min(0.9, 0.25 + t * 0.9); lp = lp * a + (Math.random() * 2 - 1) * (1 - a);   // zamanla kararan kuyruk
+        d[i] = lp * env; E += d[i] * d[i];
+      }
+      const k = 1 / Math.sqrt(E); for (let i = 0; i < n; i++) d[i] *= k;
+    }
+    IRB = b;
+  }
+  return IRB;
+}
+function roomMix(get) {              // get() → [doğrudan kazanç, yankı kazancı]
+  return (ctx, out, v) => {
+    const src = dryLoop(ctx), dg = ctx.createGain(), cv = ctx.createConvolver(), wg = ctx.createGain();
+    cv.normalize = false; cv.buffer = roomIR(ctx);
+    src.connect(dg); dg.connect(out); src.connect(cv); cv.connect(wg); wg.connect(out);
+    const [a, b] = get(); dg.gain.value = a; wg.gain.value = b;
+    v.set = () => { const [x, y] = get(), t = ctx.currentTime; dg.gain.setTargetAtTime(x, t, 0.06); wg.gain.setTargetAtTime(y, t, 0.06); };
+    src.start(v.t0); v.nodes.push(src, dg, cv, wg);
+  };
+}
+// ISO 9613-1 hava soğurması, dB/m
+function airAlpha(f, T = 20, RH = 70, pa = 101.325) {
+  const T0 = 293.15, T01 = 273.16, Tk = T + 273.15, pr = 101.325;
+  const C = -6.8346 * Math.pow(T01 / Tk, 1.261) + 4.6151, h = RH * Math.pow(10, C) * (pr / pa);
+  const frO = (pa / pr) * (24 + 4.04e4 * h * (0.02 + h) / (0.391 + h));
+  const frN = (pa / pr) * Math.pow(Tk / T0, -0.5) * (9 + 280 * h * Math.exp(-4.170 * (Math.pow(Tk / T0, -1 / 3) - 1)));
+  return 8.686 * f * f * (1.84e-11 * (pr / pa) * Math.sqrt(Tk / T0) + Math.pow(Tk / T0, -2.5) *
+    (0.01275 * Math.exp(-2239.1 / Tk) / (frO + f * f / frO) + 0.1068 * Math.exp(-3352.0 / Tk) / (frN + f * f / frN)));
+}
+// doğrusal fazlı FIR: frekans örnekleme + Hann penceresi
+function firFromMag(ctx, magFn, N = 1024) {
+  const sr = ctx.sampleRate, M = N / 2, h = new Float32Array(N), H = new Float64Array(M + 1);
+  for (let k = 0; k <= M; k++) H[k] = magFn(k * sr / N);
+  const cs = new Float64Array(N); for (let i = 0; i < N; i++) cs[i] = Math.cos(TAU * i / N);
+  for (let n = 0; n < N; n++) {
+    let s = H[0] + H[M] * ((n - M) % 2 ? -1 : 1);
+    for (let k = 1; k < M; k++) s += 2 * H[k] * cs[((k * (n - M)) % N + N) % N];
+    h[n] = s / N * (0.5 - 0.5 * Math.cos(TAU * n / N));
+  }
+  const b = ctx.createBuffer(1, N, sr); b.copyToChannel(h, 0); return b;
+}
+function ptitle(c, s, x, y, o = {}) { tx(c, s, x, y, { size: fs(0.95), wt: 600, col: COL.ink3, ...o }); }
+function ring(c, x, y, R, col, a, w = 1.4, a0 = 0, a1 = TAU) {
+  if (R <= 0) return; c.beginPath(); c.arc(x, y, R, a0, a1); c.strokeStyle = alpha(col, clamp(a, 0, 1)); c.lineWidth = LW(w); c.setLineDash([]); c.stroke();
+}
+function speaker(c, x, y, s, ang = 0, col) {  // küçük hoparlör simgesi, ağzı ang yönünde
+  c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = col || COL.ink2;
+  c.fillRect(-s * 1.2, -s * 0.55, s * 0.7, s * 1.1);
+  c.beginPath(); c.moveTo(-s * 0.5, -s * 0.45); c.lineTo(s * 0.35, -s * 1.0); c.lineTo(s * 0.35, s * 1.0); c.lineTo(-s * 0.5, s * 0.45); c.closePath(); c.fill();
+  c.restore();
+}
+function clipRect(c, x, y, w, h) { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); }
+function clipPoly(c, pts) { c.save(); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.clip(); }
+
+
+
+
+/* ====================== Bölüm 4 yardımcıları ====================== */
+// ISO 226:2003 eşit gürlük eğrileri (tablo değerleri; ara frekanslarda log-f doğrusal ara değer)
+const ISO = {
+  F: [20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500],
+  AF: [0.532, 0.506, 0.480, 0.455, 0.432, 0.409, 0.387, 0.367, 0.349, 0.330, 0.315, 0.301, 0.288, 0.276, 0.267, 0.259, 0.253, 0.250, 0.246, 0.244, 0.243, 0.243, 0.243, 0.242, 0.242, 0.245, 0.254, 0.271, 0.301],
+  LU: [-31.6, -27.2, -23.0, -19.1, -15.9, -13.0, -10.3, -8.1, -6.2, -4.5, -3.1, -2.0, -1.1, -0.4, 0.0, 0.3, 0.5, 0.0, -2.7, -4.1, -1.0, 1.7, 2.5, 1.2, -2.1, -7.1, -11.2, -10.7, -3.1],
+  TF: [78.5, 68.7, 59.5, 51.1, 44.0, 37.5, 31.5, 26.5, 22.1, 17.9, 14.4, 11.4, 8.6, 6.2, 4.4, 3.0, 2.2, 2.4, 3.5, 1.7, -1.3, -4.2, -6.0, -5.4, -1.5, 6.0, 12.6, 13.9, 12.3]
+};
+function isoPar(f) {
+  const F = ISO.F, lf = Math.log10(clamp(f, 20, 12500));
+  let i = 0; while (i < F.length - 2 && Math.log10(F[i + 1]) < lf) i++;
+  const t = (lf - Math.log10(F[i])) / (Math.log10(F[i + 1]) - Math.log10(F[i]));
+  const L = a => a[i] + (a[i + 1] - a[i]) * t;
+  return { af: L(ISO.AF), Lu: L(ISO.LU), Tf: L(ISO.TF) };
+}
+function isoSPL(P, f) {
+  const { af, Lu, Tf } = isoPar(f);
+  const Af = 4.47e-3 * (Math.pow(10, 0.025 * P) - 1.15) + Math.pow(0.4 * Math.pow(10, (Tf + Lu) / 10 - 9), af);
+  return 10 / af * Math.log10(Af) - Lu + 94;
+}
+const isoThr = f => isoPar(f).Tf;
+// Greenwood yer–frekans bağıntısı (x: tepeden göreli uzaklık, 0…1)
+const GW = { f: x => 165.4 * (Math.pow(10, 2.1 * x) - 0.88), x: f => Math.log10(f / 165.4 + 0.88) / 2.1 };
+// ilerleyen dalga: xb tabandan göreli konum, xc karakteristik yer (tabandan)
+function travel(xb, xc, ph) {
+  const d = xb - xc, A = d < 0 ? Math.exp(d / 0.16) : Math.exp(-Math.pow(d / 0.035, 2));
+  const phi = TAU * 4.5 * Math.pow(Math.max(0, xb) / Math.max(xc, 0.02), 2.2);
+  return { A, y: A * Math.cos(ph - phi) };
+}
+// FFT (yerinde, kök 2)
+function fft(re, im, inv) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const ur = re[i + k], ui = im[i + k], vr = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, vi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+        re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi;
+        const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t;
+      }
+    }
+  }
+}
+// genliği mag(f) olan, kesintisiz döngülenen gürültü tamponu; etkin değeri rms
+function shapedNoise(ctx, mag, rms = 0.1, N = 65536) {
+  const sr = ctx.sampleRate, re = new Float64Array(N), im = new Float64Array(N);
+  for (let k = 1; k < N / 2; k++) { const m = mag(k * sr / N); if (m <= 0) continue; const p = Math.random() * TAU; re[k] = m * Math.cos(p); im[k] = m * Math.sin(p); re[N - k] = re[k]; im[N - k] = -im[k]; }
+  fft(re, im, true);
+  let s = 0; for (let i = 0; i < N; i++) s += re[i] * re[i];
+  const g = s > 0 ? rms / Math.sqrt(s / N) : 0, b = ctx.createBuffer(1, N, sr), d = b.getChannelData(0);
+  for (let i = 0; i < N; i++) d[i] = re[i] * g;
+  return b;
+}
+function loopSrc(ctx, buf) { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; return s; }
+function stereoOut(ctx, out) { const m = ctx.createChannelMerger(2); m.connect(out); return m; }
+// ton patlaması: rampa süresi rp
+function burst(ctx, out, v, f, a, t, len, rp = 0.006, type) {
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; if (type) o.type = type;
+  g.gain.value = 0; o.connect(g); g.connect(out);
+  const r = Math.min(rp, len / 3);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + r); g.gain.setValueAtTime(a, t + len - r); g.gain.linearRampToValueAtTime(0, t + len);
+  o.start(t); o.stop(t + len + 0.02); v.nodes.push(o, g);
+}
+const sgn = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d);
+function legend(c, items, x, y, o = {}) {      // items: [col, dash, lw, label]
+  items.forEach(([col, dash, lw, lab], i) => { const yy = y + i * U * 1.8; ln(c, x, yy, x + U * 3, yy, col, lw, dash); tx(c, lab, x + U * 3.6, yy, { bl: 'middle', size: fs(o.size || 0.95), col: o.col || col, wt: 600 }); });
+}
+function fAxis(c, X, y0, y1, fs_, list) {     // log frekans ızgarası
+  (list || [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]).forEach(f => { if (X(f) < -1) return; ln(c, X(f), y0, X(f), y1, COL.grid, 1); tx(c, f >= 1000 ? f / 1000 + 'k' : '' + f, X(f), y0 + U * 1.6, { al: 'center', size: fs(fs_ || 0.9), col: COL.ink3 }); });
+}
+
+
+
+/* ====================== Bölüm 5–6 ortak yardımcıları ====================== */
+function interpLog(P, f) { if (f <= P[0][0]) return P[0][1]; for (let i = 0; i < P.length - 1; i++) if (f <= P[i + 1][0]) { const t = Math.log(f / P[i][0]) / Math.log(P[i + 1][0] / P[i][0]); return P[i][1] + t * (P[i + 1][1] - P[i][1]); } return P[P.length - 1][1]; }
+const lin = (P, x) => { if (x <= P[0][0]) return P[0][1]; for (let i = 0; i < P.length - 1; i++) if (x <= P[i + 1][0]) return P[i][1] + (x - P[i][0]) / (P[i + 1][0] - P[i][0]) * (P[i + 1][1] - P[i][1]); return P[P.length - 1][1]; };
+let CLICK = null;
+function clickLoop(ctx, period = 0.7) {
+  if (!CLICK) { const sr = ctx.sampleRate, n = Math.round(sr * period), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); const i0 = Math.round(sr * 0.02); for (let i = 0; i < sr * 0.006; i++) d[i0 + i] = (Math.random() * 2 - 1) * 0.9 * Math.exp(-i / (sr * 0.0012)); CLICK = b; }
+  return loopSrc(ctx, CLICK);
+}
+// öncü sol, geciken sağ (ya da doğrudan orta + yansıma sağ)
+function leadLag(getSrc, get, center) {
+  return (ctx, out, v) => {
+    const mg = stereoOut(ctx, out), src = getSrc(ctx), dl = ctx.createDelay(1), g1 = ctx.createGain(), g2 = ctx.createGain();
+    src.connect(g1); src.connect(dl); dl.connect(g2);
+    if (center) { g1.connect(mg, 0, 0); g1.connect(mg, 0, 1); } else g1.connect(mg, 0, 0);
+    g2.connect(mg, 0, 1);
+    const set = now => { const [base, del, lag] = get(), t = ctx.currentTime; if (now) { g1.gain.value = base; dl.delayTime.value = del; g2.gain.value = lag; } else { g1.gain.setTargetAtTime(base, t, 0.03); dl.delayTime.setTargetAtTime(del, t, 0.03); g2.gain.setTargetAtTime(lag, t, 0.03); } };
+    set(true); v.set = () => set(false);
+    src.start(v.t0); v.nodes.push(src, dl, g1, g2, mg);
+  };
+}
+// Gauss dağılımlı rastgele sayı (Box–Muller)
+function gauss() { let u = 0; while (u === 0) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * Math.random()); }
+// hazır örnek dizisinden tampon
+function bufOf(ctx, data, sr) { const b = ctx.createBuffer(1, data.length, sr); b.copyToChannel(data instanceof Float32Array ? data : Float32Array.from(data), 0); return b; }
+function playData(data, sr, o = {}) {
+  return (ctx, out, v) => { const s = ctx.createBufferSource(); s.buffer = bufOf(ctx, data, sr); s.loop = !!o.loop; s.connect(out); s.start(v.t0); v.nodes.push(s); v.st = v.t0; };
+}
+// RBJ ikinci derece süzgeç katsayıları (Web Audio tanımıyla aynı; Q doğrusal)
+function rbj(type, f0, Q, sr, G = 0) {
+  const w = TAU * f0 / sr, cs = Math.cos(w), sn = Math.sin(w), al = sn / (2 * Q), A = Math.pow(10, G / 40);
+  let b, a;
+  switch (type) {
+    case 'lowpass': b = [(1 - cs) / 2, 1 - cs, (1 - cs) / 2]; a = [1 + al, -2 * cs, 1 - al]; break;
+    case 'highpass': b = [(1 + cs) / 2, -(1 + cs), (1 + cs) / 2]; a = [1 + al, -2 * cs, 1 - al]; break;
+    case 'bandpass': b = [al, 0, -al]; a = [1 + al, -2 * cs, 1 - al]; break;
+    case 'notch': b = [1, -2 * cs, 1]; a = [1 + al, -2 * cs, 1 - al]; break;
+    case 'peaking': b = [1 + al * A, -2 * cs, 1 - al * A]; a = [1 + al / A, -2 * cs, 1 - al / A]; break;
+  }
+  return { b: b.map(x => x / a[0]), a: [1, a[1] / a[0], a[2] / a[0]] };
+}
+function bqMag(c, f, sr) {          // |H(e^jω)|
+  const w = TAU * f / sr, c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+  const nr = c.b[0] + c.b[1] * c1 + c.b[2] * c2, ni = -(c.b[1] * s1 + c.b[2] * s2);
+  const dr = 1 + c.a[1] * c1 + c.a[2] * c2, di = -(c.a[1] * s1 + c.a[2] * s2);
+  return Math.sqrt((nr * nr + ni * ni) / (dr * dr + di * di));
+}
+// Web Audio biquad düğümü; alçak/yüksek geçiren için Q dB olarak girilir
+function mkBq(ctx, type, f, Q, G = 0) {
+  const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f;
+  b.Q.value = (type === 'lowpass' || type === 'highpass') ? 20 * Math.log10(Q) : Q; b.gain.value = G; return b;
+}
+function setBq(b, f, Q, t) {
+  const ctx = b.context, q = (b.type === 'lowpass' || b.type === 'highpass') ? 20 * Math.log10(Q) : Q;
+  if (t) { b.frequency.setTargetAtTime(f, ctx.currentTime, t); b.Q.setTargetAtTime(q, ctx.currentTime, t); } else { b.frequency.value = f; b.Q.value = q; }
+}
+// Butterworth kademelerinin Q değerleri (çift derece)
+function bwQ(n) { const q = []; for (let k = 0; k < n / 2; k++) q.push(1 / (2 * Math.sin(Math.PI * (2 * k + 1) / (2 * n)))); return q; }
+// Klatt rezonatörü katsayıları
+function klattRes(F, B, sr) { const T = 1 / sr, C = -Math.exp(-2 * Math.PI * B * T), Bc = 2 * Math.exp(-Math.PI * B * T) * Math.cos(TAU * F * T); return { A: 1 - Bc - C, B: Bc, C }; }
+function klattMag(F, B, f, sr) {   // tek rezonatörün genlik yanıtı
+  const r = klattRes(F, B, sr), w = TAU * f / sr;
+  const dr = 1 - r.B * Math.cos(w) - r.C * Math.cos(2 * w), di = r.B * Math.sin(w) + r.C * Math.sin(2 * w);
+  return Math.abs(r.A) / Math.hypot(dr, di);
+}
+// biçimlendirici sentez (kademe): tr(t) → {f0, F:[], B:[], av, an, fn?}
+function formantSynth(sr, dur, tr, o = {}) {
+  const n = Math.round(sr * dur), y = new Float32Array(n);
+  let ph = 0, uPrev = 0; const st = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]];
+  const nst = [[0, 0], [0, 0]];
+  let p = tr(0), res = [];
+  for (let i = 0; i < n; i++) {
+    if (i % 64 === 0) { p = tr(i / sr); res = p.F.map((F, k) => klattRes(F, p.B[k], sr)); }
+    // Rosenberg akış darbesi, türevi (ağız ışıması)
+    ph += p.f0 * (1 + 0.004 * Math.sin(i / sr * 31)) / sr; if (ph >= 1) ph -= 1;
+    const u = ph < 0.4 ? 0.5 * (1 - Math.cos(Math.PI * ph / 0.4)) : ph < 0.56 ? Math.cos(Math.PI * (ph - 0.4) / 0.32) : 0;
+    let x = (u - uPrev) * p.av; uPrev = u;
+    let z = 0;
+    if (p.an) { z = gauss() * p.an * 0.12; }
+    // ünlü yolu: kademe
+    for (let k = 0; k < res.length; k++) { const r = res[k], s = st[k], yy = r.A * x + r.B * s[0] + r.C * s[1]; s[1] = s[0]; s[0] = yy; x = yy; }
+    // sürtünmeli yol: tek geniş rezonatör (ağız önü)
+    if (p.fn) { const r = klattRes(p.fn[0], p.fn[1], sr), s = nst[0], yy = r.A * z + r.B * s[0] + r.C * s[1]; s[1] = s[0]; s[0] = yy; const h1 = nst[1]; z = 0.5 * (yy - 2 * h1[0] + h1[1]); h1[1] = h1[0]; h1[0] = yy; }
+    y[i] = x + z;
+  }
+  let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(y[i]));
+  const g = (o.peak || 0.6) / (m || 1); for (let i = 0; i < n; i++) y[i] *= g;
+  return y;
+}
+// kısa zamanlı Fourier dönüşümü → dB matrisi
+function stft(x, sr, N, hop, fmax) {
+  const nf = Math.max(1, Math.floor((x.length - N) / hop) + 1), kmax = Math.min(N / 2, Math.ceil(fmax / sr * N));
+  const win = new Float64Array(N); let ws = 0; for (let i = 0; i < N; i++) { win[i] = 0.5 - 0.5 * Math.cos(TAU * i / N); ws += win[i]; }
+  const out = new Float32Array(nf * kmax), re = new Float64Array(N), im = new Float64Array(N);
+  for (let f = 0; f < nf; f++) {
+    const o = f * hop; for (let i = 0; i < N; i++) { re[i] = x[o + i] * win[i]; im[i] = 0; }
+    fft(re, im);
+    for (let k = 0; k < kmax; k++) out[f * kmax + k] = 10 * Math.log10((re[k] * re[k] + im[k] * im[k]) / (ws * ws / 4) + 1e-12);
+  }
+  return { nf, kmax, data: out, df: sr / N, dt: hop / sr };
+}
+// renk karışımı
+function hexRGB(h) { h = (h || '#000').trim(); if (h[0] !== '#') return [0, 0, 0]; h = h.slice(1); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+// spektrogram görüntüsü (ImageData) — zemin → mürekkep
+function specImage(S, lo, hi, cols) {
+  const [p, q] = cols.map(hexRGB), img = new ImageData(S.nf, S.kmax);
+  for (let f = 0; f < S.nf; f++) for (let k = 0; k < S.kmax; k++) {
+    const v = clamp((S.data[f * S.kmax + k] - lo) / (hi - lo), 0, 1), t = Math.pow(v, 1.15), j = ((S.kmax - 1 - k) * S.nf + f) * 4;
+    img.data[j] = p[0] + (q[0] - p[0]) * t; img.data[j + 1] = p[1] + (q[1] - p[1]) * t; img.data[j + 2] = p[2] + (q[2] - p[2]) * t; img.data[j + 3] = 255;
+  }
+  const cv = document.createElement('canvas'); cv.width = S.nf; cv.height = S.kmax; cv.getContext('2d').putImageData(img, 0, 0); return cv;
+}
+// dB ekseni ızgarası
+function dbGrid(c, Y, x0, x1, d0, d1, step, o = {}) {
+  for (let d = d0; d <= d1 + 1e-9; d += step) { ln(c, x0, Y(d), x1, Y(d), COL.grid, 1); if (!o.nolab) tx(c, o.sgn ? sgn(d, 0) : fmt(d, 0), x0 - U * 0.5, Y(d), { al: 'right', bl: 'middle', size: fs(0.88), col: COL.ink3 }); }
+}
+function poly(c, pts, col, w = 1.5, dash) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); }
+function stem(c, x, y0, y1, col, w = 1.6, r) { ln(c, x, y0, x, y1, col, w); dot(c, x, y1, r || Math.max(2.2, U * 0.32), col); }
+
+
+/* ====================== Bölüm 6 yardımcıları ====================== */
+function segBind(s, g, fn) { const bs = $$(`[data-g="${g}"] .btn`, s); bs.forEach(b => b.addEventListener('click', () => { segOn(bs, b); fn(b.dataset.v, b); })); return bs; }
+function liveSet(s, btn) { if (AU.cur && AU.curBtn === btn && AU.cur.set) AU.cur.set(); }
+function playhead(btn) { const v = AU.cur; if (!v || AU.curBtn !== btn || v.st == null) return -1; return AU.now - v.st; }
+// eşit ölçekli dünya → tuval eşlemesi
+function worldMap(w, h, x0, x1, y0, y1, pad) {
+  const p = pad || U * 2, s = Math.min((w - 2 * p) / (x1 - x0), (h - 2 * p) / (y1 - y0)), ox = (w - (x1 - x0) * s) / 2, oy = (h - (y1 - y0) * s) / 2;
+  return { s, X: x => ox + (x - x0) * s, Y: y => h - oy - (y - y0) * s };
+}
+function wall(c, x1, y1, x2, y2, side = 1) {   // taralı duvar
+  ln(c, x1, y1, x2, y2, COL.ink, LW(2.2));
+  const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy * side, ny = ux * side, st = Math.max(6, U * 0.9);
+  for (let q = st / 2; q < L; q += st) { const px = x1 + ux * q, py = y1 + uy * q; ln(c, px, py, px + (nx - ux) * U * 0.7, py + (ny - uy) * U * 0.7, COL.ink3, 1); }
+}
+// çoklu çizgi boyunca hareket eden noktalar
+function polyLen(P) { let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return L; }
+function polyAt(P, q) { for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (q <= l) { const u = l ? q / l : 0; return [lerp(P[i - 1][0], P[i][0], u), lerp(P[i - 1][1], P[i][1], u)]; } q -= l; } return P[P.length - 1]; }
+function hlegend(c, items, x, y, o = {}) { let xx = x; items.forEach(([col, dash, lw, lab]) => { ln(c, xx, y, xx + U * 2.6, y, col, lw, dash); tx(c, lab, xx + U * 3.1, y, { bl: 'middle', size: fs(o.size || 0.9), col: o.col || col, wt: 600 }); xx += U * 4.4 + tw(c, lab, { size: fs(o.size || 0.9), wt: 600 }); }); }
+function clapBuf(ctx, events, dur) {     // events: [t, a]
+  const sr = ctx.sampleRate, n = Math.round(sr * dur), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+  let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 * 2 - 1;
+  const K = Math.round(sr * 0.012), ker = new Float32Array(K); for (let i = 0; i < K; i++) ker[i] = rnd() * Math.exp(-i / (sr * 0.0018));
+  for (const [t, a] of events) { const i0 = Math.round(t * sr); if (i0 >= n) continue; for (let i = 0; i < K && i0 + i < n; i++) d[i0 + i] += a * ker[i]; }
+  let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(d[i])); if (m > 0.95) for (let i = 0; i < n; i++) d[i] *= 0.95 / m;
+  return b;
+}
+
+
+/* ====================== Bölüm 7–8 yardımcıları ====================== */
+const FT_M = 0.3048;
+/* ---------- WebGL dalga alanı: Huygens–Kirchhoff toplamı, piksel başına GPU’da ---------- */
+const WF_MAX = 200;
+const WF_VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const WF_FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec4 uBox; uniform float uK, uPh, uScreenX, uIncAmp, uGain; uniform int uN, uMode, uInc, uDisp;
+uniform vec2 uSrc; uniform vec4 uS[${WF_MAX}];
+uniform vec3 cNeg, cPos, cBg, cMag;
+void main(){
+  vec2 p = vec2(uBox.x + gl_FragCoord.x*uBox.z, uBox.y + gl_FragCoord.y*uBox.w);
+  vec2 inc;
+  if(uInc==0){ float a=uK*p.x; inc=vec2(cos(a),sin(a)); }
+  else { float r=max(distance(p,uSrc),0.004); float a=uK*r; inc=vec2(cos(a),sin(a))*uIncAmp/sqrt(uK*r); }
+  vec2 U;
+  if(uMode!=2 && p.x<uScreenX){ U=inc; }
+  else {
+    vec2 S=vec2(0.);
+    for(int i=0;i<${WF_MAX};i++){ if(i>=uN) break; vec4 s=uS[i]; vec2 d=p-s.xy; float r=max(length(d),0.003);
+      float a=uK*r-0.7853982; float m=0.5*(1.0+d.x/r)/sqrt(uK*r); vec2 e=vec2(cos(a),sin(a))*m;
+      S+=vec2(s.z*e.x-s.w*e.y, s.z*e.y+s.w*e.x); }
+    U = (uMode==1) ? inc-S : S;
+  }
+  vec3 col;
+  if(uDisp==0){ float v=(U.x*cos(uPh)+U.y*sin(uPh))*uGain; float t=clamp(abs(v),0.,1.); t=pow(t,0.8); col=mix(cBg, v>0.?cPos:cNeg, t); }
+  else { float m=length(U); float db=20.*log(max(m,1e-4))/2.302585; if(db<0.){ float t=clamp((db+30.)/30.,0.,1.); col=mix(cBg,cMag,t*t*0.6); } else { float t=clamp(db/9.,0.,1.); col=mix(mix(cBg,cMag,0.6),cPos,t); } }
+  gl_FragColor=vec4(col,1.);
+}`;
+class WaveField {
+  constructor(host, before) {
+    this.cv = document.createElement('canvas'); this.cv.className = 'gl'; host.insertBefore(this.cv, before);
+    this.S = new Float32Array(4 * WF_MAX); this.n = 0;
+    this.P = { k: 10, mode: 0, inc: 0, disp: 0, screenX: 0, src: [0, 0], incAmp: 1, gain: 1, box: [0, 0, 1, 1] };
+    this.dirty = true; this.w = 0; this.h = 0;
+    let gl = null; try { gl = this.cv.getContext('webgl', { antialias: false, premultipliedAlpha: false }) || this.cv.getContext('experimental-webgl'); } catch (e) { }
+    if (gl) {
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); return null; } return o; };
+      const vs = sh(gl.VERTEX_SHADER, WF_VS), fs_ = sh(gl.FRAGMENT_SHADER, WF_FS);
+      if (vs && fs_) {
+        const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs_); gl.linkProgram(pr);
+        if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+          gl.useProgram(pr); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          this.u = {}; ['uBox', 'uK', 'uPh', 'uScreenX', 'uIncAmp', 'uGain', 'uN', 'uMode', 'uInc', 'uDisp', 'uSrc', 'uS', 'cNeg', 'cPos', 'cBg', 'cMag'].forEach(k => this.u[k] = gl.getUniformLocation(pr, k));
+          this.gl = gl;
+        }
+      }
+    }
+    if (!this.gl) this.c2 = this.cv.getContext('2d');
+  }
+  resize() {
+    const w = this.cv.clientWidth, h = this.cv.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
+    if (!w || !h) return false;
+    if (w !== this.w || h !== this.h || d !== this.d) { this.w = w; this.h = h; this.d = d; this.cv.width = Math.round(w * (this.gl ? d : 1 / 3)); this.cv.height = Math.round(h * (this.gl ? d : 1 / 3)); this.dirty = true; }
+    return true;
+  }
+  // kaynaklar: [x, y, wr, wi]
+  setSources(list) { this.n = Math.min(WF_MAX, list.length); for (let i = 0; i < this.n; i++) this.S.set(list[i], 4 * i); this.dirty = true; }
+  set(o) { Object.assign(this.P, o); this.dirty = true; }
+  // dünya kutusu: x0, x1, yorta → yükseklik en–boy oranından
+  boxFor(x0, x1, yc) { const H = (x1 - x0) * this.h / this.w; return [x0, x1, yc - H / 2, yc + H / 2]; }
+  X(x) { const b = this.P.box; return (x - b[0]) / (b[1] - b[0]) * this.w; }
+  Y(y) { const b = this.P.box; return this.h - (y - b[2]) / (b[3] - b[2]) * this.h; }
+  get s() { const b = this.P.box; return this.w / (b[1] - b[0]); }
+  draw(ph) {
+    if (!this.resize()) return;
+    const P = this.P, b = P.box, rgb = h => hexRGB(h).map(v => v / 255);
+    if (this.gl) {
+      const gl = this.gl, u = this.u; gl.viewport(0, 0, this.cv.width, this.cv.height);
+      gl.uniform4f(u.uBox, b[0], b[2], (b[1] - b[0]) / this.cv.width, (b[3] - b[2]) / this.cv.height);
+      gl.uniform1f(u.uK, P.k); gl.uniform1f(u.uPh, ph); gl.uniform1f(u.uScreenX, P.screenX); gl.uniform1f(u.uIncAmp, P.incAmp); gl.uniform1f(u.uGain, P.gain);
+      gl.uniform1i(u.uN, this.n); gl.uniform1i(u.uMode, P.mode); gl.uniform1i(u.uInc, P.inc); gl.uniform1i(u.uDisp, P.disp); gl.uniform2f(u.uSrc, P.src[0], P.src[1]);
+      if (this.dirty) gl.uniform4fv(u.uS, this.S);
+      gl.uniform3fv(u.cNeg, rgb(COL.c1)); gl.uniform3fv(u.cPos, rgb(COL.c2)); gl.uniform3fv(u.cBg, rgb(COL.panel)); gl.uniform3fv(u.cMag, rgb(COL.dark ? COL.c3 : COL.c1));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); this.dirty = false; return;
+    }
+    // yazılım yedeği: düşük çözünürlüklü
+    const W = this.cv.width, H = this.cv.height;
+    if (this.dirty || !this.U) {
+      this.U = new Float32Array(W * H * 2);
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const x = b[0] + (i + 0.5) / W * (b[1] - b[0]), y = b[3] - (j + 0.5) / H * (b[3] - b[2]);
+        let ir, ii; if (P.inc === 0) { ir = Math.cos(P.k * x); ii = Math.sin(P.k * x); } else { const r = Math.max(Math.hypot(x - P.src[0], y - P.src[1]), 0.004), a = P.k * r, m = P.incAmp / Math.sqrt(P.k * r); ir = Math.cos(a) * m; ii = Math.sin(a) * m; }
+        let ur = ir, ui = ii;
+        if (!(P.mode !== 2 && x < P.screenX)) {
+          let sr = 0, si = 0; for (let q = 0; q < this.n; q++) { const dx = x - this.S[4 * q], dy = y - this.S[4 * q + 1], r = Math.max(Math.hypot(dx, dy), 0.003), a = P.k * r - 0.7853982, m = 0.5 * (1 + dx / r) / Math.sqrt(P.k * r), er = Math.cos(a) * m, ei = Math.sin(a) * m, wr = this.S[4 * q + 2], wi = this.S[4 * q + 3]; sr += wr * er - wi * ei; si += wr * ei + wi * er; }
+          if (P.mode === 1) { ur = ir - sr; ui = ii - si; } else { ur = sr; ui = si; }
+        }
+        this.U[2 * (j * W + i)] = ur; this.U[2 * (j * W + i) + 1] = ui;
+      }
+      this.img = this.c2.createImageData(W, H); this.dirty = false;
+    }
+    const bg = hexRGB(COL.panel), cp = hexRGB(COL.c2), cn = hexRGB(COL.c1), cm = hexRGB(COL.dark ? COL.c3 : COL.c1), D = this.img.data, cs = Math.cos(ph), sn = Math.sin(ph);
+    for (let q = 0; q < W * H; q++) {
+      let t, c; const ur = this.U[2 * q], ui = this.U[2 * q + 1];
+      if (P.disp === 0) { const v = (ur * cs + ui * sn) * P.gain; t = Math.pow(Math.min(1, Math.abs(v)), 0.8); c = v > 0 ? cp : cn; }
+      else { const db = 20 * Math.log10(Math.max(Math.hypot(ur, ui), 1e-4)); if (db < 0) { t = clamp((db + 30) / 30, 0, 1) ** 2 * 0.6; c = cm; } else { t = 0.6 + 0.4 * clamp(db / 9, 0, 1); c = db > 3 ? cp : cm; } }
+      D[4 * q] = bg[0] + (c[0] - bg[0]) * t; D[4 * q + 1] = bg[1] + (c[1] - bg[1]) * t; D[4 * q + 2] = bg[2] + (c[2] - bg[2]) * t; D[4 * q + 3] = 255;
+    }
+    this.c2.putImageData(this.img, 0, 0);
+  }
+}
+// açıklık parçalarından Huygens kaynakları; inc(x, y) → [re, im]; taper: parçanın uçlarında yumuşatma uzunluğu
+function huygens(segs, xs, k, inc, dyMax, o = {}) {
+  const out = [], K = k / Math.sqrt(TAU);
+  for (const [ya, yb, tA, tB] of segs) {
+    const L = yb - ya; if (L <= 0) continue;
+    const n = Math.max(1, Math.ceil(L / dyMax)), dy = L / n;
+    for (let i = 0; i < n; i++) {
+      const y = ya + (i + 0.5) * dy, [ir, ii] = inc(xs, y);
+      let wgt = 1; if (tA) wgt *= ease((y - ya) / tA); if (tB) wgt *= ease((yb - y) / tB);
+      out.push([xs, y, ir * dy * K * wgt, ii * dy * K * wgt]);
+    }
+  }
+  return out;
+}
+const planeInc = k => (x, y) => [Math.cos(k * x), Math.sin(k * x)];
+// gösterim kipi düğmeleri (anlık / genlik)
+function dispSeg(s, wf) { return segBind(s, 'dp', v => wf.set({ disp: +v })); }
+function fmtF(f) { return f >= 1000 ? fmt(f / 1000, f >= 10000 ? 1 : 2) + ' kHz' : fmt(f, 0) + ' Hz'; }
+
+/* ---------- katı küre: düzlem dalga, yüzeydeki basınç ---------- */
+function sphBes(N, x) {
+  const y = [-Math.cos(x) / x, -Math.cos(x) / (x * x) - Math.sin(x) / x]; for (let n = 1; n <= N; n++) y[n + 1] = (2 * n + 1) / x * y[n] - y[n - 1];
+  const M = N + 30 + Math.ceil(x); let jp = 0, jc = 1e-30; const j = new Array(N + 2).fill(0);
+  for (let n = M; n >= 1; n--) { const jm = (2 * n + 1) / x * jc - jp; if (n - 1 <= N + 1) j[n - 1] = jm; if (n <= N + 1) j[n] = jc; jp = jc; jc = jm; if (Math.abs(jc) > 1e250) { jp *= 1e-250; jc *= 1e-250; for (let q = 0; q <= N + 1; q++) j[q] *= 1e-250; } }
+  const sc = (Math.sin(x) / x) / j[0]; for (let n = 0; n <= N + 1; n++) j[n] *= sc;
+  return { j, y };
+}
+// φ: dalganın geldiği yönden ölçülen açı (0 = kaynağa bakan nokta); dönüş dB
+function sphereSurface(ka, phis) {
+  const N = Math.ceil(ka) + 20, { j, y } = sphBes(N, ka), hd = [];
+  for (let n = 0; n <= N; n++) hd.push(n === 0 ? [-j[1], -y[1]] : [j[n - 1] - (n + 1) / ka * j[n], y[n - 1] - (n + 1) / ka * y[n]]);
+  const ip = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  return phis.map(ph => {
+    const mu = Math.cos(Math.PI - ph); let P0 = 1, P1 = mu, re = 0, im = 0;
+    for (let n = 0; n <= N; n++) {
+      const P = n === 0 ? 1 : n === 1 ? mu : ((2 * n - 1) * mu * P1 - (n - 1) * P0) / n; if (n >= 2) { P0 = P1; P1 = P; }
+      const [hr, hi] = hd[n], d = hr * hr + hi * hi, k = (2 * n + 1) * P / d, [ar, ai] = ip[n % 4], qr = hr * k, qi = -hi * k;
+      re += ar * qr - ai * qi; im += ar * qi + ai * qr;
+    }
+    return 20 * Math.log10(Math.hypot(re, im) / (ka * ka) + 1e-9);
+  });
+}
+// Kurze–Anderson perde kaybı (N: Fresnel sayısı)
+function barrierIL(N) { if (N <= -0.2) return 0; if (N < 0) { const t = Math.sqrt(-TAU * N); return Math.max(0, 5 + 20 * Math.log10(t / Math.tan(t))); } const t = Math.sqrt(TAU * N); return t < 1e-6 ? 5 : 5 + 20 * Math.log10(t / Math.tanh(t)); }
+
+/* ====================== ortak: dalga alanı sahnesi ====================== */
+function waveSetup(host, ov) { const F = new Fig(ov), wf = new WaveField(host, ov); return { F, wf }; }
+function lambdaBar(c, wf, lam, x, y) {
+  const L = lam * wf.s; if (L < 4 || L > wf.w * 0.6) return;
+  ln(c, x, y, x + L, y, COL.ink, LW(2)); ln(c, x, y - U * 0.5, x, y + U * 0.5, COL.ink, 1); ln(c, x + L, y - U * 0.5, x + L, y + U * 0.5, COL.ink, 1);
+  chip(c, 'λ = ' + fmtLen(lam), x + L + U * 0.6, y, { size: fs(0.9), col: COL.ink, wt: 600 });
+}
+function wallV(c, x, y1, y2, side = 1) {   // düşey taralı duvar (piksel)
+  if (Math.abs(y2 - y1) < 1) return; const a = Math.min(y1, y2), b = Math.max(y1, y2);
+  c.fillStyle = COL.ink; c.fillRect(x - U * 0.3, a, U * 0.6, b - a);
+  hatch(c, side > 0 ? x - U * 1.5 : x + U * 0.3, a, U * 1.2, b - a, alpha(COL.ink3, 0.9), 5);
+}
+
+/* ====================== 1 · Kapak ====================== */
+scene('cover', s => {
+  const ov = $('.band canvas.ov', s), { F, wf } = waveSetup(ov.parentNode, ov); let T = 0, built = false;
+  const f = 1700, k = TAU * f / C0, a = 0.32;
+  return {
+    frame(t, dt) {
+      T += dt;
+      if (!wf.resize()) return false;
+      if (!built || wf._w !== wf.w) {
+        built = true; wf._w = wf.w; const box = wf.boxFor(-1.1, 5.2, 0);
+        wf.set({ k, mode: 0, inc: 0, screenX: 0, box, gain: 1.6, disp: 0 });
+        wf.setSources(huygens([[-a / 2, a / 2]], 0, k, planeInc(k), C0 / f / 8));
+      }
+      wf.draw(T * TAU * 0.45);
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, COL.stage); g.addColorStop(0.08, alpha(COL.stage, 0)); g.addColorStop(0.92, alpha(COL.stage, 0)); g.addColorStop(1, COL.stage);
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      const x = wf.X(0); wallV(c, x, 0, wf.Y(a / 2)); wallV(c, x, wf.Y(-a / 2), h);
+      tx(c, 'açıklıktan kırınım · Huygens–Kirchhoff, 1,7 kHz', w * 0.95, h - U * 1.2, { al: 'right', size: fs(0.9), col: COL.ink3, it: true });
+    }
+  };
+});
+
+/* ====================== 3 · Huygens ====================== */
+scene('huygens', s => {
+  const ov = $('canvas.ov', s), { F, wf } = waveSetup(ov.parentNode, ov); let fv = 0.5, N = 200, room = 0, T = 0, key = '';
+  const fq = () => logMap(fv, 200, 3000);
+  const pb = $('[data-a="play"]', s);
+  const rebuild = () => {
+    if (!wf.resize()) return false; const f = fq(), k = TAU * f / C0, box = wf.boxFor(-1.2, 3.0, 0.15), top = box[3] + 1.6;
+    wf.set({ k, mode: 0, inc: 0, screenX: 0, box, gain: 1 });
+    const L = top - 0; wf.setSources(huygens([[0, top, 0, 1.0]], 0, k, planeInc(k), L / N)); wf.dy = L / N;
+    out(s, 'f', fmtF(f) + ' · λ = ' + fmtLen(C0 / f)); out(s, 'n', N + ' · aralık ' + fmt(wf.dy / (C0 / f), 2) + ' λ');
+  };
+  bindRange(s, 'f', v => { fv = v; key = ''; }); bindRange(s, 'n', v => { N = v; key = ''; });
+  dispSeg(s, wf);
+  segBind(s, 'rm', v => { room = +v; liveSet(s, pb); });
+  pb.onclick = () => AU.toggle(pb, (ctx, o, v) => {
+    const src = dryLoop(ctx), gd = ctx.createGain(), g2 = ctx.createGain(), l1 = mkBq(ctx, 'lowpass', 380, 0.707), l2 = mkBq(ctx, 'lowpass', 380, 0.707);
+    src.connect(gd); gd.connect(o); src.connect(l1); l1.connect(l2); l2.connect(g2); g2.connect(o);
+    const set = now => { const a = room ? 0 : 0.9, b = room ? 1.1 : 0, t_ = ctx.currentTime; if (now) { gd.gain.value = a; g2.gain.value = b; } else { gd.gain.setTargetAtTime(a, t_, 0.08); g2.gain.setTargetAtTime(b, t_, 0.08); } };
+    set(true); v.set = () => set(false); src.start(v.t0); v.nodes.push(src, gd, g2, l1, l2);
+  });
+  return {
+    frame(t, dt) {
+      T += dt;
+      const k_ = fv + '_' + N + '_' + ov.clientWidth + '_' + ov.clientHeight; if (k_ !== key && rebuild() !== false) key = k_;
+      wf.draw(T * TAU * 0.5);
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const x0 = wf.X(0); wallV(c, x0, wf.Y(0), h);
+      dot(c, x0, wf.Y(0), U * 0.35, COL.ink);
+      if (N <= 200) for (let i = 0; i < wf.n; i++) { const y = wf.Y(wf.S[4 * i + 1]); if (y < 0) continue; dot(c, x0, y, Math.max(1.6, U * (N > 80 ? 0.18 : 0.32)), COL.c4); }
+      chip(c, 'gölge bölgesi', wf.X(2.0), wf.Y(-0.55), { al: 'center', size: fs(0.95), col: COL.ink, wt: 600 });
+      chip(c, 'Huygens kaynakları', x0 + U * 1, U * 1.6, { size: fs(0.9), col: COL.c4, wt: 600 });
+      chip(c, 'düzlem dalga →', wf.X(-1.1) + U * 0.5, U * 1.6, { size: fs(0.9), col: COL.ink2 });
+      lambdaBar(c, wf, C0 / fq(), wf.X(-1.1) + U * 0.5, h - U * 1.6);
+    }
+  };
+});
+
+/* ====================== 4 · Engel ====================== */
+scene('obstacle', s => {
+  const ov = $('canvas.ov', s), { F, wf } = waveSetup(ov.parentNode, ov); let fv = 0.55, d = 0.3048, T = 0, key = '';
+  const fq = () => logMap(fv, 100, 5000);
+  const rebuild = () => {
+    if (!wf.resize()) return false; const f = fq(), lam = C0 / f, k = TAU / lam, box = wf.boxFor(-1.5, 3.2, 0);
+    wf.set({ k, mode: 1, inc: 0, screenX: 0, box, gain: 1 });
+    wf.setSources(huygens([[-d / 2, d / 2]], 0, k, planeInc(k), Math.min(lam / 6, d / 8)));
+    out(s, 'f', fmtF(f)); out(s, 'v', `<span class="k">λ</span> ${fmtLen(lam)} · <span class="k">d/λ</span> ${fmt(d / lam, d / lam < 1 ? 3 : 1)}`);
+  };
+  bindRange(s, 'f', v => { fv = v; key = ''; }); segBind(s, 'sz', v => { d = +v; key = ''; }); dispSeg(s, wf);
+  return {
+    frame(t, dt) {
+      T += dt;
+      const k_ = fv + '_' + d + '_' + ov.clientWidth + '_' + ov.clientHeight; if (k_ !== key && rebuild() !== false) key = k_;
+      wf.draw(T * TAU * 0.5);
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const x0 = wf.X(0), ya = wf.Y(d / 2), yb = wf.Y(-d / 2);
+      c.fillStyle = COL.ink; c.fillRect(x0 - U * 0.35, ya, U * 0.7, Math.max(2, yb - ya));
+      chip(c, 'engel ' + (d < 0.1 ? '0,1 ft (3 cm)' : d < 0.5 ? '1 ft (30 cm)' : '3 ft (91 cm)'), x0 + U * 1, Math.max(U * 1.6, ya - U * 1.4), { size: fs(0.9), col: COL.ink, wt: 600 });
+      lambdaBar(c, wf, C0 / fq(), U * 1.5, h - U * 1.6);
+      tx(c, 'yansıma gösterilmiyor', U * 1.5, U * 1.8, { size: fs(0.85), col: COL.ink3, it: true });
+    }
+  };
+});
+
+/* ====================== 5 · Gürültü perdesi ====================== */
+scene('barrier', s => {
+  const F = new Fig($('canvas', s)); let h = 20, r = 30;
+  const dS = 30;   // ft
+  const delta = (H = h, R = r) => (Math.hypot(dS, H) + Math.hypot(R, H) - (dS + R)) * FT_M;   // m
+  const IL = (f, H = h, R = r) => barrierIL(2 * delta(H, R) * f / C0);
+  const upd = () => { out(s, 'h', fmt(h, 1) + ' ft (' + fmt(h * FT_M, 1) + ' m)'); out(s, 'r', r + ' ft (' + fmt(r * FT_M, 1) + ' m)'); out(s, 'v', `<span class="k">δ</span> ${fmt(delta(), 2)} m · <span class="k">100 Hz</span> ${fmt(IL(100), 1)} dB · <span class="k">1 kHz</span> ${fmt(IL(1000), 1)} dB`); if (AU.cur && (AU.curBtn === by)) AU.start(build(true), { btn: by }); };
+  const traffic = f => f < 30 || f > 12000 ? 0 : Math.pow(f / 1000, -0.45);
+  const bufs = {};
+  const build = beh => (ctx, o, v) => {
+    const key = beh ? 'b' + h + '_' + r : 'n'; if (!bufs[key]) {
+      let p0 = 0, p1 = 0; for (let i = 0; i <= 200; i++) { const f = 30 * Math.pow(400, i / 200), m = traffic(f) ** 2 * f; p0 += m; p1 += m * Math.pow(10, -IL(f) / 10); }
+      bufs[key] = shapedNoise(ctx, f => traffic(f) * (beh ? Math.pow(10, -IL(f) / 20) : 1), 0.16 * (beh ? Math.sqrt(p1 / p0) : 1), 131072);
+    }
+    const src = loopSrc(ctx, bufs[key]); src.connect(o); src.start(v.t0); v.nodes.push(src);
+  };
+  const bn = $('[data-a="no"]', s), by = $('[data-a="yes"]', s);
+  bn.onclick = () => AU.toggle(bn, build(false)); by.onclick = () => AU.toggle(by, build(true));
+  bindRange(s, 'h', v => { h = v; upd(); }); bindRange(s, 'r', v => { r = v; upd(); }); upd();
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, hh = F.h; if (!w) return;
+      // geometri şeridi
+      const gy = hh * 0.33, sx = U * 3, ex = w - U * 3, sc = Math.min((ex - sx) / (dS + 200), (gy - U * 2.5) / 32), X = ft => sx + (ft + dS) * sc, Z = ft => gy - ft * sc;
+      ln(c, U * 1.5, gy, w - U * 1.5, gy, COL.ink2, LW(1.4)); hatch(c, U * 1.5, gy, w - U * 3, U * 0.8, COL.ink3, 6);
+      c.fillStyle = COL.ink; c.fillRect(X(0) - U * 0.35, Z(h), U * 0.7, gy - Z(h));
+      speaker(c, X(-dS), gy - U * 0.8, U * 0.7, 0, COL.c2); tx(c, 'yol', X(-dS), gy + U * 1.9, { al: 'center', size: fs(0.85), col: COL.c2, wt: 600 });
+      dot(c, X(r), gy - U * 0.5, U * 0.55, COL.c1); tx(c, 'dinleyici', X(r), gy + U * 1.9, { al: 'center', size: fs(0.85), col: COL.c1, wt: 600 });
+      poly(c, [[X(-dS), gy - U * 0.6], [X(0), Z(h)], [X(r), gy - U * 0.5]], COL.c2, LW(1.4));
+      ln(c, X(-dS), gy - U * 0.6, X(r), gy - U * 0.5, alpha(COL.ink3, 0.7), 1, [4, 4]);
+      tx(c, 'A', (X(-dS) + X(0)) / 2 - U, (gy + Z(h)) / 2, { size: fs(1), col: COL.c2, font: FONT.serif, it: true });
+      tx(c, 'B', (X(r) + X(0)) / 2 + U * 0.5, (gy + Z(h)) / 2, { size: fs(1), col: COL.c2, font: FONT.serif, it: true });
+      tx(c, 'h = ' + fmt(h, 1) + ' ft', X(0) + U * 0.8, Z(h) + U * 0.6, { size: fs(0.9), col: COL.ink, wt: 600, bl: 'top' });
+      // grafik
+      const x0 = U * 5, x1 = w - U * 1.5, y0 = hh * 0.42, y1 = hh - U * 3.2, Xf = logAxis(50, 10000, x0, x1), Y = d => y1 - clamp(d, 0, 35) / 35 * (y1 - y0);
+      dbGrid(c, Y, x0, x1, 0, 35, 5); fAxis(c, Xf, y1, y0, 0.85, [50, 100, 200, 500, 1000, 2000, 5000, 10000]);
+      tx(c, 'perde kaybı (dB)', x0 + U * 0.5, y0 + U * 0.3, { size: fs(0.85), col: COL.ink2, bl: 'top' });
+      [10, 15, 20].forEach(H => plot(c, 0, 1, 160, q => Xf(50 * Math.pow(200, q)), q => Y(IL(50 * Math.pow(200, q), H, 30)), alpha(COL.ink3, 0.8), 1, [5, 4]));
+      [10, 15, 20].forEach(H => tx(c, 'h = ' + H + "'", Xf(8000), Y(IL(8000, H, 30)) - U * 0.6, { al: 'right', size: fs(0.8), col: COL.ink3 }));
+      plot(c, 0, 1, 200, q => Xf(50 * Math.pow(200, q)), q => Y(IL(50 * Math.pow(200, q))), COL.c1, LW(2.4));
+      [[100, 15], [1000, 25]].forEach(([f, d]) => { dot(c, Xf(f), Y(d), U * 0.6, COL.c2); tx(c, 'kitap: ' + d + ' dB', Xf(f) + U * 0.9, Y(d) + U * 1.5, { size: fs(0.82), col: COL.c2, wt: 600 }); });
+    }
+  };
+});
+
+/* ====================== 6 · Açıklık ====================== */
+scene('aperture', s => {
+  const ov = $('canvas.ov', s), { F, wf } = waveSetup(ov.parentNode, ov); let fv = 0.55, av = 0.7, T = 0, key = '';
+  const fq = () => logMap(fv, 100, 5000), ap = () => logMap(av, 0.05, 1.5);
+  const rebuild = () => {
+    if (!wf.resize()) return false; const f = fq(), lam = C0 / f, k = TAU / lam, a = ap(), box = wf.boxFor(-1.5, 3.2, 0);
+    const S = huygens([[-a / 2, a / 2]], 0, k, planeInc(k), Math.min(lam / 6, a / 8));
+    let sr = 0, si = 0; S.forEach(p => { const r = Math.hypot(1.2, p[1]), ph = k * r - 0.785, m = 0.5 * (1 + 1.2 / r) / Math.sqrt(k * r); sr += p[2] * Math.cos(ph) * m; si += p[2] * Math.sin(ph) * m; });
+    wf.set({ k, mode: 0, inc: 0, screenX: 0, box, gain: clamp(0.85 / Math.max(Math.hypot(sr, si), 0.05), 1, 6) }); wf.setSources(S);
+    out(s, 'f', fmtF(f)); out(s, 'a', fmtLen(a));
+    out(s, 'v', `<span class="k">a/λ</span> ${fmt(a / lam, a / lam < 1 ? 2 : 1)} · ${a > lam ? '<span class="k">ilk sıfır</span> ' + fmt(Math.asin(lam / a) * 180 / Math.PI, 1) + '°' : 'açıklık λ’dan küçük: yarım küre'}`);
+  };
+  bindRange(s, 'f', v => { fv = v; key = ''; }); bindRange(s, 'a', v => { av = v; key = ''; }); dispSeg(s, wf);
+  return {
+    frame(t, dt) {
+      T += dt;
+      const k_ = fv + '_' + av + '_' + ov.clientWidth + '_' + ov.clientHeight; if (k_ !== key && rebuild() !== false) key = k_;
+      wf.draw(T * TAU * 0.5);
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const a = ap(), x0 = wf.X(0); wallV(c, x0, 0, wf.Y(a / 2)); wallV(c, x0, wf.Y(-a / 2), h);
+      // uzak alan
+      const R = Math.min(U * 7, h * 0.24), cx = w - R - U * 2, cy = R + U * 2, lam = C0 / fq();
+      c.fillStyle = alpha(COL.panel, 0.92); c.beginPath(); c.moveTo(cx - U * 0.6, cy - R - U * 0.8); c.arc(cx - U * 0.6, cy, R + U * 0.8, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
+      ring(c, cx - U * 0.6, cy, R, COL.ink3, 0.6, 1, -Math.PI / 2, Math.PI / 2); ln(c, cx - U * 0.6, cy - R, cx - U * 0.6, cy + R, alpha(COL.ink3, 0.6), 1);
+      c.beginPath(); for (let i = 0; i <= 180; i++) { const th = (i / 180 - 0.5) * Math.PI, u = Math.PI * a * Math.sin(th) / lam, g = Math.abs(u) < 1e-6 ? 1 : Math.abs(Math.sin(u) / u), rr = g * R; const X = cx - U * 0.6 + Math.cos(th) * rr, Y = cy + Math.sin(th) * rr; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+      c.strokeStyle = COL.c2; c.lineWidth = LW(1.8); c.stroke();
+      tx(c, 'uzak alan', cx, cy + R + U * 2.2, { al: 'center', size: fs(0.8), col: COL.ink2 });
+      lambdaBar(c, wf, lam, U * 1.5, h - U * 1.6);
+    }
+  };
+});
+
+/* ====================== 7 · Pohl deneyi ====================== */
+scene('slit', s => {
+  const F = new Fig($('canvas', s)); let a = 11.5, f = 23.7;
+  const ra = bindRange(s, 'a', v => { a = v; upd(); }), rf = bindRange(s, 'f', v => { f = v; upd(); });
+  $('[data-a="bk"]', s).onclick = () => { a = 11.5; f = 23.7; ra.el.value = a; rf.el.value = f; upd(); };
+  const lam = () => C0 / (f * 1000) * 100;   // cm
+  const I = (th, A, L) => { const u = Math.PI * A * Math.sin(th) / L; return Math.abs(u) < 1e-9 ? 1 : (Math.sin(u) / u) ** 2; };
+  const upd = () => { out(s, 'a', fmt(a, 1) + ' cm'); out(s, 'f', fmt(f, 1) + ' kHz · λ = ' + fmt(lam(), 2) + ' cm'); const r = lam() / a; out(s, 'v', `<span class="k">a/λ</span> ${fmt(a / lam(), 1)} · <span class="k">ilk sıfır</span> ${r < 1 ? fmt(Math.asin(r) * 180 / Math.PI, 1) + '°' : 'yok (a < λ)'}`); };
+  upd();
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const x0 = U * 5, x1 = w - U * 1.5, y0 = U * 2.5, y1 = h - U * 3.4, X = d => (x0 + x1) / 2 + d / 20 * (x1 - x0) / 2, Y = p => y1 - p / 100 * (y1 - y0);
+      for (let d = -20; d <= 20; d += 5) { ln(c, X(d), y0, X(d), y1, d ? COL.grid : alpha(COL.ink3, 0.5), 1); tx(c, Math.abs(d) + '°', X(d), y1 + U * 1.5, { al: 'center', size: fs(0.85), col: COL.ink3 }); }
+      for (let p = 0; p <= 100; p += 20) { ln(c, x0, Y(p), x1, Y(p), COL.grid, 1); tx(c, '' + p, x0 - U * 0.5, Y(p), { al: 'right', bl: 'middle', size: fs(0.85), col: COL.ink3 }); }
+      tx(c, 'tepeye göre yüzde', x0 + U * 0.5, y0 - U * 0.6, { size: fs(0.85), col: COL.ink2 });
+      tx(c, 'sapma açısı', x1, y1 + U * 2.7, { al: 'right', size: fs(0.85), col: COL.ink2 });
+      const gw = Math.atan(a / 2 / 800) * 180 / Math.PI; c.fillStyle = alpha(COL.c3, 0.18); c.fillRect(X(-gw), y0, X(gw) - X(-gw), y1 - y0);
+      tx(c, 'X', X(0) + U * 0.6, y1 - U * 1.2, { size: fs(1.0), col: COL.c3, font: FONT.serif, it: true, wt: 600 });
+      plot(c, -20, 20, 600, d => X(d), d => Y(100 * I(d * Math.PI / 180, 11.5, 1.448)), alpha(COL.ink2, 0.8), LW(1.4), [6, 4]);
+      plot(c, -20, 20, 800, d => X(d), d => Y(100 * I(d * Math.PI / 180, a, lam())), COL.c1, LW(2.4));
+      const r = lam() / a; if (r < 1) { const th = Math.asin(r) * 180 / Math.PI; if (th < 20) [-1, 1].forEach(sg => { ln(c, X(sg * th), y1, X(sg * th), y0 + U * 3, alpha(COL.c2, 0.7), 1, [3, 3]); }); if (th < 20) tx(c, 'sin θ₁ = λ/a', X(th) + U * 0.5, y0 + U * 3.5, { size: fs(0.85), col: COL.c2, wt: 600 }); }
+      legend(c, [[COL.ink2, [6, 4], LW(1.4), 'kitap: 11,5 cm, 23,7 kHz'], [COL.c1, null, LW(2.4), 'seçilen']], x0 + U * 1, y0 + U * 1.5, { size: 0.85 });
+    }
+  };
+});
+
+/* ====================== 8 · Bölge plakası ====================== */
+scene('zone', s => {
+  const ov = $('canvas.ov', s), { F, wf } = waveSetup(ov.parentNode, ov); let zp = 1, f = 3432, T = 0, key = '', axial = null, foc = 0;
+  const LD = 0.1, R = 1.0, rho = n => Math.sqrt((R + n * LD / 2) ** 2 - R * R);
+  const segs = () => {
+    if (zp === 2) return null;
+    const out_ = [];
+    if (zp === 0) { const wdt = LD / 4; out_.push([-wdt / 2, wdt / 2]); for (let n = 1; n <= 8; n++) { const p = rho(n); out_.push([p - wdt / 2, p + wdt / 2], [-p - wdt / 2, -p + wdt / 2]); } }
+    else { out_.push([-rho(1), rho(1)]); for (let m = 1; m <= 4; m++) { const a = rho(2 * m), b = rho(2 * m + 1); out_.push([a, b], [-b, -a]); } }
+    return out_;
+  };
+  const field = (S, k, x, y) => { let sr = 0, si = 0; for (const p of S) { const dx = x - p[0], dy = y - p[1], r = Math.hypot(dx, dy), ph = k * r - 0.7853982, m = 0.5 * (1 + dx / r) / Math.sqrt(k * r); sr += p[2] * Math.cos(ph) * m - p[3] * Math.sin(ph) * m; si += p[2] * Math.sin(ph) * m + p[3] * Math.cos(ph) * m; } return Math.hypot(sr, si); };
+  const rebuild = () => {
+    if (!wf.resize()) return false; const lam = C0 / f, k = TAU / lam, box = wf.boxFor(-0.3, 2.4, 0), sg = segs();
+    if (!sg) { wf.set({ k, mode: 0, inc: 0, screenX: 1e6, box, gain: 0.6 }); wf.setSources([]); axial = null; foc = 1; }
+    else {
+      const S = huygens(sg, 0, k, planeInc(k), lam / 6); wf.set({ k, mode: 0, inc: 0, screenX: 0, box, gain: 0.45 }); wf.setSources(S);
+      axial = []; for (let i = 0; i <= 160; i++) { const x = 0.06 + i / 160 * 2.3; axial.push([x, field(S, k, x, 0)]); } foc = field(S, k, R, 0);
+    }
+    out(s, 'f', fmtF(f) + (Math.abs(f - 3432) < 15 ? ' (tasarım)' : ''));
+    out(s, 'v', `<span class="k">odakta (x = 1 m)</span> ${sgn(20 * Math.log10(foc + 1e-9), 1)} dB plakasız duruma göre`);
+  };
+  segBind(s, 'zp', v => { zp = +v; key = ''; }); bindRange(s, 'f', v => { f = v; key = ''; });
+  const dp = segBind(s, 'dp', v => wf.set({ disp: +v })); wf.set({ disp: 1 });
+  return {
+    frame(t, dt) {
+      T += dt;
+      const k_ = zp + '_' + f + '_' + ov.clientWidth + '_' + ov.clientHeight; if (k_ !== key && rebuild() !== false) key = k_;
+      wf.draw(T * TAU * 0.5);
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const sg = segs(), x0 = wf.X(0);
+      if (sg) { const ys = sg.map(q => q.slice(0, 2)).sort((a, b) => a[0] - b[0]); let prev = wf.P.box[2] - 1; c.fillStyle = COL.ink; ys.forEach(([a, b]) => { const ya = wf.Y(a), yb = wf.Y(prev); if (yb > ya) c.fillRect(x0 - U * 0.3, ya, U * 0.6, yb - ya); prev = b; }); const yt = wf.Y(prev); if (yt > 0) c.fillRect(x0 - U * 0.3, 0, U * 0.6, yt); }
+      ring(c, wf.X(R), wf.Y(0), U * 1.3, COL.ink, 0.9, 1.4); tx(c, 'odak (r = 1 m)', wf.X(R), wf.Y(0) - U * 2, { al: 'center', size: fs(0.85), col: COL.ink, wt: 600 });
+      if (axial) {
+        const by = h - U * 0.6, bh = h * 0.2, mx = Math.max(...axial.map(q => q[1]), 1.5);
+        c.fillStyle = alpha(COL.panel, 0.82); c.fillRect(0, by - bh - U * 1.4, w, bh + U * 1.6);
+        poly(c, axial.map(([x, v]) => [wf.X(x), by - v / mx * bh]), COL.c2, LW(1.8));
+        ln(c, wf.X(0.06), by - 1 / mx * bh, wf.X(2.36), by - 1 / mx * bh, alpha(COL.ink3, 0.8), 1, [4, 4]);
+        tx(c, 'eksen boyunca |p| · kesikli: plakasız', U * 1.2, by - bh - U * 0.4, { size: fs(0.8), col: COL.ink2 });
+      }
+    }
+  };
+});
+
+/* ====================== 9 · Baş ====================== */
+scene('head', s => {
+  const F = new Fig($('canvas', s)); let fv = 0.75;
+  const A = 0.0875, PH = Array.from({ length: 181 }, (_, i) => i / 180 * Math.PI);
+  const curve = f => sphereSurface(TAU * f * A / C0, PH);
+  const C1 = curve(1000), C6 = curve(6000); let CC = null;
+  const FR = []; for (let i = 0; i <= 90; i++) { const f = 100 * Math.pow(100, i / 90), d = sphereSurface(TAU * f * A / C0, [0, Math.PI / 2, Math.PI]); FR.push([f, ...d]); }
+  const fq = () => logMap(fv, 100, 10000);
+  const upd = () => { CC = curve(fq()); out(s, 'f', fmtF(fq())); out(s, 'v', `<span class="k">ka</span> ${fmt(TAU * fq() * A / C0, 2)} · <span class="k">ön</span> ${sgn(CC[0])} · <span class="k">yan</span> ${sgn(CC[90])} · <span class="k">arka</span> ${sgn(CC[180])} dB`); };
+  bindRange(s, 'f', v => { fv = v; upd(); }); upd();
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const narrow = w < 640, pw = narrow ? w : w * 0.52, cx = pw / 2, cy = narrow ? h * 0.27 : h * 0.5, R = Math.min(pw * 0.4, (narrow ? h * 0.25 : h * 0.42));
+      const D0 = -15, D1 = 10, rr = d => R * (clamp(d, D0, D1) - D0) / (D1 - D0), P = (ph, d) => [cx + Math.cos(ph) * rr(d), cy - Math.sin(ph) * rr(d)];
+      [-10, -5, 0, 5].forEach(d => { ring(c, cx, cy, rr(d), COL.ink3, d === 0 ? 0.8 : 0.35, d === 0 ? 1.3 : 0.8); tx(c, sgn(d, 0) + ' dB', cx + U * 0.3, cy - rr(d) - U * 0.3, { size: fs(0.78), col: COL.ink3 }); });
+      [[0, '0°'], [90, '+90°'], [180, '180°'], [270, '−90°']].forEach(([a, l]) => { const t = a * Math.PI / 180; tx(c, l, cx + Math.cos(t) * (rr(D1) + U * 1.8), cy - Math.sin(t) * (rr(D1) + U * 1.8), { al: 'center', bl: 'middle', size: fs(0.85), col: COL.ink3 }); });
+      const pc = (C, col, lw, dash) => { c.beginPath(); for (let i = 0; i <= 360; i++) { const ph = i * Math.PI / 180, j = i <= 180 ? i : 360 - i, p = P(ph, C[j]); i ? c.lineTo(...p) : c.moveTo(...p); } c.closePath(); c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); };
+      pc(C1, alpha(COL.c4, 0.8), LW(1.4), [5, 4]); pc(C6, alpha(COL.c3, 0.9), LW(1.4), [5, 4]); pc(CC, COL.c1, LW(2.4));
+      dot(c, cx, cy, Math.max(4, rr(D0 + 1.2)), COL.ink2); arrow(c, cx + R + U * 4.5, cy - R * 0.85, cx + R + U * 1.2, cy - R * 0.85, COL.ink2, 1.4); tx(c, 'gelen dalga', cx + R + U * 4.5, cy - R * 0.85 - U * 1, { al: 'right', size: fs(0.8), col: COL.ink2 });
+      legend(c, [[COL.c4, [5, 4], LW(1.4), '1 kHz'], [COL.c3, [5, 4], LW(1.4), '6 kHz'], [COL.c1, null, LW(2.4), fmtF(fq())]], U * 1.2, U * 1.8, { size: 0.85 });
+      // frekans yanıtı
+      const gx0 = narrow ? U * 5 : pw + U * 4, gx1 = w - U * 1.5, gy0 = narrow ? h * 0.58 : U * 3, gy1 = h - U * 3.2, X = logAxis(100, 10000, gx0, gx1), Y = d => gy1 - (clamp(d, -15, 10) + 15) / 25 * (gy1 - gy0);
+      ptitle(c, 'KÜRE YÜZEYİNDE DÜZEY (dB)', gx0, gy0 - U * 1);
+      dbGrid(c, Y, gx0, gx1, -15, 10, 5, { sgn: true }); fAxis(c, X, gy1, gy0, 0.82, [100, 200, 500, 1000, 2000, 5000, 10000]);
+      [[1, COL.c2, 'ön (0°)'], [2, COL.c4, 'yan (90°)'], [3, COL.c5, 'arka (180°)']].forEach(([j, col, l], q) => { poly(c, FR.map(r => [X(r[0]), Y(r[j])]), col, LW(2)); });
+      ln(c, X(fq()), gy0, X(fq()), gy1, COL.c1, 1, [3, 3]);
+      legend(c, [[COL.c2, null, LW(2), 'ön (0°)'], [COL.c4, null, LW(2), 'yan (90°)'], [COL.c5, null, LW(2), 'arka (180°)']], gx0 + U * 1, gy0 + U * 1, { size: 0.82 });
+    }
+  };
+});
+
+/* ====================== 10 · Kabin ====================== */
+scene('cabinet', s => {
+  const F = new Fig($('canvas', s)); let ps = 0;
+  const W = 0.40, H = 0.64, PS = [[0.20, 0.54], [0.20, 0.32], [0.155, 0.415], null];
+  const NPH = 720;
+  let resp = null, dists = null;
+  const calc = () => {
+    const p = PS[ps]; resp = []; if (!p) { for (let i = 0; i <= 300; i++) resp.push([20 * Math.pow(1000, i / 300), 1]); dists = null; return; }
+    dists = []; for (let i = 0; i < NPH; i++) { const ph = (i + 0.5) / NPH * TAU, dx = Math.cos(ph), dy = Math.sin(ph); const tx_ = dx > 0 ? (W - p[0]) / dx : dx < 0 ? -p[0] / dx : 1e9, ty = dy > 0 ? (H - p[1]) / dy : dy < 0 ? -p[1] / dy : 1e9; dists.push(Math.min(tx_, ty)); }
+    for (let i = 0; i <= 300; i++) { const f = 20 * Math.pow(1000, i / 300), k = TAU * f / C0; let re = 0, im = 0; for (const d of dists) { re += Math.cos(k * d); im -= Math.sin(k * d); } re /= NPH; im /= NPH; resp.push([f, Math.hypot(1 - 0.5 * re, -0.5 * im)]); }
+  };
+  const Hm = f => { if (!resp) return 1; const t = Math.log(f / 20) / Math.log(1000) * 300, i = clamp(Math.floor(t), 0, 299), u = clamp(t - i, 0, 1); return resp[i][1] * (1 - u) + resp[i + 1][1] * u; };
+  const upd = () => { calc(); let mn = 1e9, mx = -1e9; resp.forEach(([f, m]) => { if (f > 500) { const d = 20 * Math.log10(m); mn = Math.min(mn, d); mx = Math.max(mx, d); } }); out(s, 'v', ps === 3 ? 'sonsuz bölme: kenar yok' : `<span class="k">500 Hz üstü dalgalanma</span> ${fmt(mx - mn, 1)} dB · <span class="k">◆ bölme basamağı</span> ≈ 115/W = ${fmt(115 / W, 0)} Hz`); };
+  segBind(s, 'ps', v => { ps = +v; AU.stop(); upd(); }); upd();
+  const PNK = f => f < 18 || f > 20000 ? 0 : Math.pow(f / 1000, -0.5);
+  const bf = $('[data-a="flat"]', s), be = $('[data-a="edge"]', s); let bufF = null; const bufE = {};
+  bf.onclick = () => AU.toggle(bf, (ctx, o, v) => { if (!bufF) bufF = shapedNoise(ctx, PNK, 0.1, 131072); const x = loopSrc(ctx, bufF); x.connect(o); x.start(v.t0); v.nodes.push(x); });
+  be.onclick = () => AU.toggle(be, (ctx, o, v) => { if (!bufE[ps]) { let p0 = 0, p1 = 0; for (let i = 0; i <= 200; i++) { const f = 20 * Math.pow(1000, i / 200), m = PNK(f) ** 2 * f; p0 += m; p1 += m * Hm(f) ** 2; } bufE[ps] = shapedNoise(ctx, f => PNK(f) * Hm(f), 0.1 * Math.sqrt(p1 / p0), 131072); } const x = loopSrc(ctx, bufE[ps]); x.connect(o); x.start(v.t0); v.nodes.push(x); });
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const narrow = w < 640, bw = narrow ? w : w * 0.3, sc = Math.min((bw - U * 5) / W, ((narrow ? h * 0.42 : h) - U * 6) / H), bx = (bw - W * sc) / 2, by = U * 3, X = x => bx + x * sc, Y = y => by + (H - y) * sc;
+      ptitle(c, 'ÖN YÜZ 40 × 64 cm', bx, U * 1.8);
+      c.fillStyle = alpha(COL.ink3, 0.08); c.fillRect(X(0), Y(H), W * sc, H * sc); c.strokeStyle = COL.ink; c.lineWidth = LW(2); c.strokeRect(X(0), Y(H), W * sc, H * sc);
+      const p = PS[ps];
+      if (p && dists) {
+        for (let i = 0; i < NPH; i += 12) { const ph = (i + 0.5) / NPH * TAU, d = dists[i]; ln(c, X(p[0]), Y(p[1]), X(p[0] + Math.cos(ph) * d), Y(p[1] + Math.sin(ph) * d), alpha(COL.c2, 0.25), 1); dot(c, X(p[0] + Math.cos(ph) * d), Y(p[1] + Math.sin(ph) * d), Math.max(1.5, U * 0.2), COL.c2); }
+        dot(c, X(p[0]), Y(p[1]), U * 0.7, COL.c1); tx(c, 'kaynak', X(p[0]) + U * 1, Y(p[1]), { bl: 'middle', size: fs(0.85), col: COL.c1, wt: 600 });
+      } else tx(c, 'sonsuz bölmeye gömülü', X(W / 2), Y(H / 2), { al: 'center', bl: 'middle', size: fs(0.9), col: COL.ink2 });
+      // yanıt
+      const gx0 = narrow ? U * 5 : bw + U * 4, gx1 = w - U * 1.5, gy0 = narrow ? h * 0.5 : U * 3, gy1 = h - U * 3.2, Xf = logAxis(20, 20000, gx0, gx1), Yd = d => gy1 - (clamp(d, -12, 6) + 12) / 18 * (gy1 - gy0);
+      ptitle(c, 'EKSEN ÜZERİNDE YANIT, SONSUZ BÖLMEYE GÖRE (dB)', gx0, gy0 - U * 1);
+      dbGrid(c, Yd, gx0, gx1, -12, 6, 3, { sgn: true }); fAxis(c, Xf, gy1, gy0, 0.82);
+      ln(c, gx0, Yd(-6.02), gx1, Yd(-6.02), alpha(COL.ink3, 0.7), 1, [4, 4]); tx(c, '−6 dB: 2π → 4π', gx0 + U * 0.5, Yd(-6.02) + U * 1.4, { size: fs(0.8), col: COL.ink3 });
+      poly(c, resp.map(([f, m]) => [Xf(f), Yd(20 * Math.log10(m))]), COL.c1, LW(2.2));
+    }
+  };
+});
+
+/* ====================== 11 · Sızıntı ====================== */
+scene('leak', s => {
+  const F = new Fig($('canvas', s)); let m = 40, rv = 0.6;
+  const so = () => logMap(rv, 1e-5, 1e-2);
+  const TLw = f => Math.max(0, 20 * Math.log10(m * f) - 47);
+  const TLc = f => -10 * Math.log10((1 - so()) * Math.pow(10, -TLw(f) / 10) + so());
+  const PNK = f => f < 30 || f > 16000 ? 0 : Math.pow(f / 1000, -0.5);
+  const lvl = TL => { let p = 0; for (let i = 0; i <= 200; i++) { const f = 30 * Math.pow(500, i / 200); p += PNK(f) ** 2 * f * Math.pow(10, -TL(f) / 10); } return p; };
+  const upd = () => { out(s, 'm', m + ' kg/m²'); out(s, 'r', '%' + fmt(so() * 100, so() < 1e-4 ? 4 : 3)); out(s, 'v', `<span class="k">500 Hz</span> duvar ${fmt(TLw(500), 0)} dB → aralıklı ${fmt(TLc(500), 0)} dB · <span class="k">tavan</span> −10 log s = ${fmt(-10 * Math.log10(so()), 0)} dB`); if (AU.cur && (AU.curBtn === bw || AU.curBtn === bg)) AU.start(build(AU.curBtn === bg), { btn: AU.curBtn }); };
+  const bw = $('[data-a="w"]', s), bg = $('[data-a="g"]', s);
+  const build = gap => (ctx, o, v) => {
+    const pw = lvl(TLw), pg = lvl(TLc), ref = 0.05;
+    const buf = shapedNoise(ctx, f => PNK(f) * Math.pow(10, -(gap ? TLc(f) : TLw(f)) / 20), ref * (gap ? Math.sqrt(pg / pw) : 1), 131072);
+    const x = loopSrc(ctx, buf); x.connect(o); x.start(v.t0); v.nodes.push(x);
+  };
+  bw.onclick = () => AU.toggle(bw, build(false)); bg.onclick = () => AU.toggle(bg, build(true));
+  bindRange(s, 'm', v => { m = v; upd(); }); bindRange(s, 'r', v => { rv = v; upd(); }); upd();
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const x0 = U * 5, x1 = w - U * 1.5, y0 = U * 2.5, y1 = h - U * 3.2, X = logAxis(63, 8000, x0, x1), Y = d => y1 - clamp(d, 0, 80) / 80 * (y1 - y0);
+      dbGrid(c, Y, x0, x1, 0, 80, 10); fAxis(c, X, y1, y0, 0.85, [63, 125, 250, 500, 1000, 2000, 4000, 8000]);
+      tx(c, 'ses iletim kaybı (dB)', x0 + U * 0.5, y0 + U * 0.3, { size: fs(0.85), col: COL.ink2, bl: 'top' });
+      plot(c, 0, 1, 200, q => X(63 * Math.pow(8000 / 63, q)), q => Y(TLw(63 * Math.pow(8000 / 63, q))), COL.ink2, LW(1.6), [6, 4]);
+      plot(c, 0, 1, 200, q => X(63 * Math.pow(8000 / 63, q)), q => Y(TLc(63 * Math.pow(8000 / 63, q))), COL.c2, LW(2.6));
+      const cap = -10 * Math.log10(so()); ln(c, x0, Y(cap), x1, Y(cap), alpha(COL.c2, 0.5), 1, [2, 4]);
+      legend(c, [[COL.ink2, [6, 4], LW(1.6), 'sızdırmaz duvar (kütle yasası)'], [COL.c2, null, LW(2.6), 'aynı duvar + açıklık']], x0 + U * 1, y0 + U * 3, { size: 0.85 });
+    }
+  };
+});
+
+/* ====================== 12 · Rayleigh ====================== */
+scene('rayleigh', s => {
+  const F = new Fig($('canvas', s)); let wv = 5.65, fq = 500;
+  const Wt = () => Math.pow(10, wv), LW_ = () => 10 * Math.log10(Wt() / 1e-12), al = () => airAlpha(fq, 20, 70);
+  const Lg = r => LW_() - 10 * Math.log10(TAU * r * r), La = r => Lg(r) - al() * r;
+  const rG = () => Math.sqrt(Math.pow(10, LW_() / 10) / TAU), rA = () => { let lo = 1, hi = rG(); for (let i = 0; i < 80; i++) { const m = Math.sqrt(lo * hi); if (La(m) > 0) lo = m; else hi = m; } return lo; };
+  const km = r => r >= 1e5 ? fmt(r / 1000, 0) + ' km' : r >= 1000 ? fmt(r / 1000, 1) + ' km' : fmt(r, 0) + ' m', mi = r => fmt(r / 1609.34, r / 1609 > 100 ? 0 : 1) + ' mil';
+  const upd = () => { const W = Wt(); out(s, 'w', (W >= 1000 ? fmt(W / 1000, 0) + ' kW' : fmt(W, 1) + ' W') + ' ≈ ' + fmt(W / 745.7, W / 745.7 < 10 ? 2 : 0) + ' hp'); out(s, 'v', `<span class="k">L<sub>W</sub></span> ${fmt(LW_(), 1)} dB · <span class="k">yalnız yayılma</span> ${km(rG())} (${mi(rG())}) · <span class="k">+ hava soğurması</span> ${km(rA())} (${mi(rA())})`); };
+  bindRange(s, 'w', v => { wv = v; upd(); }); segBind(s, 'fq', v => { fq = +v; upd(); }); upd();
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const x0 = U * 5, x1 = w - U * 1.5, y0 = U * 2.5, y1 = h - U * 3.4, X = logAxis(10, 1e9, x0, x1), Y = d => y1 - clamp(d, -10, 180) / 190 * (y1 - y0);
+      [0, 40, 80, 120, 160].forEach(d => { ln(c, x0, Y(d), x1, Y(d), COL.grid, 1); tx(c, '' + d, x0 - U * 0.5, Y(d), { al: 'right', bl: 'middle', size: fs(0.82), col: COL.ink3 }); });
+      [[10, '10 m'], [1000, '1 km'], [1e5, '100 km'], [1e7, '10⁴ km'], [1e9, '10⁶ km']].forEach(([r, l]) => { ln(c, X(r), y0, X(r), y1, COL.grid, 1); tx(c, l, X(r), y1 + U * 1.5, { al: r === 1e9 ? 'right' : 'center', size: fs(0.82), col: COL.ink3 }); });
+      tx(c, 'ses basıncı düzeyi (dB)', x0 + U * 0.5, y0 + U * 0.3, { size: fs(0.85), col: COL.ink2, bl: 'top' });
+      const Rc = 6.371e6 * TAU; ln(c, X(Rc), y0, X(Rc), y1, alpha(COL.c3, 0.7), 1, [4, 4]); tx(c, 'Dünya’nın çevresi', X(Rc) - U * 0.5, y0 + U * 2.4, { al: 'right', size: fs(0.8), col: COL.c3 });
+      ln(c, x0, Y(0), x1, Y(0), COL.ink2, 1, [6, 4]); tx(c, '0 dB (kitabın varsayımı)', x1, Y(0) - U * 0.6, { al: 'right', size: fs(0.8), col: COL.ink2 });
+      plot(c, 0, 1, 200, q => X(10 * Math.pow(1e8, q)), q => Y(Lg(10 * Math.pow(1e8, q))), COL.c1, LW(2.2));
+      c.save(); clipRect(c, x0, y0, x1 - x0, Y(-10) - y0); plot(c, 0, 1, 400, q => X(10 * Math.pow(1e8, q)), q => Y(Math.max(-15, La(10 * Math.pow(1e8, q)))), COL.c2, LW(2.2)); c.restore(); c.restore();
+      dot(c, X(rG()), Y(0), U * 0.6, COL.c1); dot(c, X(rA()), Y(0), U * 0.6, COL.c2);
+      legend(c, [[COL.c1, null, LW(2.2), 'yalnız yarım küre yayılması'], [COL.c2, null, LW(2.2), '+ hava soğurması, ' + fmtF(fq)]], x1 - U * 26, y0 + U * 3, { size: 0.85 });
+    }
+  };
+});
+
+/* ====================== 13 · Snell ====================== */
+scene('snell', s => {
+  const F = new Fig($('canvas', s)); let m1 = 3, m2 = 1, th = 30, T = 0;
+  const MC = [344, 1500, 3800, 5050], MR = [1.21, 1025, 500, 7850], MN = ['hava', 'deniz suyu', 'köknar', 'çelik'];
+  const calc = () => { const c1 = MC[m1], c2 = MC[m2], t1 = th * Math.PI / 180, sn = Math.sin(t1) * c2 / c1, tir = sn > 1; const t2 = tir ? null : Math.asin(sn); let Tp = 0; if (!tir) { const Z1 = MR[m1] * c1, Z2 = MR[m2] * c2, a = Math.cos(t1), b = Math.cos(t2); Tp = 4 * Z1 * Z2 * a * b / (Z2 * a + Z1 * b) ** 2; } return { c1, c2, t1, t2, tir, Tp, crit: c2 > c1 ? Math.asin(c1 / c2) : null }; };
+  const upd = () => { const q = calc(); out(s, 'a', fmt(th, 1) + '°'); out(s, 'v', `<span class="k">θ₂</span> ${q.tir ? 'tam iç yansıma' : fmt(q.t2 * 180 / Math.PI, 1) + '°'} · <span class="k">kritik açı</span> ${q.crit ? fmt(q.crit * 180 / Math.PI, 1) + '°' : 'yok'} · <span class="k">◆ geçen güç</span> ${q.tir ? '0' : '%' + fmt(q.Tp * 100, q.Tp < 0.01 ? 3 : 1) + ' (' + sgn(10 * Math.log10(q.Tp + 1e-12), 1) + ' dB)'}`); };
+  segBind(s, 'm1', v => { m1 = +v; upd(); }); segBind(s, 'm2', v => { m2 = +v; upd(); }); bindRange(s, 'a', v => { th = v; upd(); }); upd();
+  return {
+    frame(t, dt) {
+      T += dt;
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const q = calc(), cy = h * 0.5, ox = w * 0.5, L1 = U * 5.2, L2 = L1 * q.c2 / q.c1, ph = (T * 0.5) % 1;
+      c.fillStyle = alpha(COL.c1, 0.06); c.fillRect(0, 0, w, cy); c.fillStyle = alpha(COL.c3, 0.07); c.fillRect(0, cy, w, h - cy);
+      ln(c, 0, cy, w, cy, COL.ink, LW(1.6));
+      tx(c, MN[m1] + ' · c = ' + q.c1 + ' m/s', U * 1.2, U * 1.8, { size: fs(0.95), col: COL.ink, wt: 600 });
+      tx(c, MN[m2] + ' · c = ' + q.c2 + ' m/s', U * 1.2, h - U * 1.2, { size: fs(0.95), col: COL.ink, wt: 600 });
+      const d1 = [Math.sin(q.t1), Math.cos(q.t1)];   // aşağı doğru (y aşağı pozitif)
+      // gelen dalga cepheleri (üst yarı)
+      const fronts = (d, lam, y0c, y1c, col, a) => {
+        c.save(); clipRect(c, 0, y0c, w, y1c - y0c);
+        const nx = -d[1], ny = d[0], R = Math.hypot(w, h);
+        for (let j = -60; j <= 60; j++) { const off = (j + ph) * lam, px = ox + d[0] * off, py = cy + d[1] * off; if (lam < 2.5 && j % Math.ceil(2.5 / lam)) continue; ln(c, px - nx * R, py - ny * R, px + nx * R, py + ny * R, alpha(col, a), LW(1.2)); }
+        c.restore();
+      };
+      fronts(d1, L1, 0, cy, COL.c1, 0.55);
+      const dr = [d1[0], -d1[1]]; fronts(dr, L1, 0, cy, COL.c1, 0.14);
+      if (!q.tir) { const d2 = [Math.sin(q.t2), Math.cos(q.t2)]; fronts(d2, L2, cy, h, COL.c2, 0.55); }
+      else { const g = c.createLinearGradient(0, cy, 0, cy + U * 4); g.addColorStop(0, alpha(COL.c2, 0.3)); g.addColorStop(1, alpha(COL.c2, 0)); c.fillStyle = g; c.fillRect(0, cy, w, U * 4); }
+      // ışınlar ve A-B-C-D
+      const Lr = Math.min(h * 0.42, w * 0.38);
+      ln(c, ox, cy - U * 9, ox, cy + U * 9, alpha(COL.ink3, 0.7), 1, [3, 3]);
+      arrow(c, ox - d1[0] * Lr, cy - d1[1] * Lr, ox, cy, COL.c1, LW(2.2));
+      if (!q.tir) { const d2 = [Math.sin(q.t2), Math.cos(q.t2)]; arrow(c, ox, cy, ox + d2[0] * Lr, cy + d2[1] * Lr, COL.c2, LW(2.2));
+        // ikinci ışın: A–B cephesi
+        const sep = U * 7, nx = d1[1], ny = -d1[0], B = [ox + nx * sep, cy + ny * sep], tB = (cy - B[1]) / d1[1], C = [B[0] + d1[0] * tB, cy], D = [ox + d2[0] * tB * q.c2 / q.c1, cy + d2[1] * tB * q.c2 / q.c1];
+        if (tB > 0 && C[0] < w - U * 2) {
+          ln(c, B[0] - d1[0] * U * 4, B[1] - d1[1] * U * 4, C[0], C[1], alpha(COL.c1, 0.9), LW(1.4)); ln(c, C[0], C[1], C[0] + d2[0] * U * 6, C[1] + d2[1] * U * 6, alpha(COL.c2, 0.9), LW(1.4));
+          ln(c, ox, cy, B[0], B[1], COL.ink, LW(1.6)); ln(c, D[0], D[1], C[0], C[1], COL.ink, LW(1.6));
+          [[ox, cy, 'A', -1.2, -0.6], [B[0], B[1], 'B', 0.6, -0.6], [C[0], C[1], 'C', 0.6, -0.6], [D[0], D[1], 'D', -1.4, 1.6]].forEach(([x, y, l, dx, dy]) => { dot(c, x, y, U * 0.35, COL.ink); tx(c, l, x + U * dx, y + U * dy, { size: fs(1.05), col: COL.ink, font: FONT.serif, it: true, wt: 600 }); });
+        } }
+      tx(c, 'θ₁ = ' + fmt(th, 0) + '°', ox - U * 6, cy - U * 1.2, { al: 'right', size: fs(0.95), col: COL.c1, wt: 600 });
+      if (!q.tir) tx(c, 'θ₂ = ' + fmt(q.t2 * 180 / Math.PI, 1) + '°', ox + U * 1.2, cy + U * 7.5, { size: fs(0.95), col: COL.c2, wt: 600 });
+      else chip(c, 'tam iç yansıma', ox + U * 1.2, cy + U * 2.5, { size: fs(0.95), col: COL.c2, wt: 600, border: COL.c2 });
+    }
+  };
+});
+
+/* ====================== 14–15 · Atmosfer ====================== */
+function atmosScene(withWind) {
+  return s => {
+    const F = new Fig($('canvas', s)); let g = withWind ? 0 : 2, u10 = withWind ? 6 : 0, hs = 3, T = 0, rays = null, shadow = null, key = '';
+    const z0 = 0.1, XM = 2000, ZT = 250;
+    const cT = z => 331.3 + 0.606 * (15 + g * z / 100), uz = z => z <= z0 ? 0 : u10 * Math.log(z / z0) / Math.log(10 / z0);
+    const ce = (z, dir) => cT(z) + dir * uz(z), dce = (z, dir) => 0.606 * g / 100 + (z <= z0 ? 0 : dir * u10 / (z * Math.log(10 / z0)));
+    const trace = () => {
+      rays = []; shadow = { '-1': new Uint8Array(100), '1': new Uint8Array(100) };
+      for (const dir of [-1, 1]) for (let a = -10; a <= 20.001; a += 0.5) {
+        let x = 0, z = hs, th = a * Math.PI / 180; const pts = [[0, z]], ds = 2;
+        for (let st = 0; st < 3000; st++) {
+          const c = ce(z, dir); th += -Math.cos(th) / c * dce(Math.max(z, 0.2), dir) * ds;
+          x += Math.cos(th) * ds; z += Math.sin(th) * ds;
+          if (z < 0) { z = -z; th = -th; }
+          if (st % 5 === 4) pts.push([dir * x, z]);
+          if (z < 4) { const b = Math.floor(x / 20); if (b < 100) shadow[dir][b] = 1; }
+          if (x > XM || z > ZT * 1.2) break;
+        }
+        pts.push([dir * x, z]); rays.push({ dir, a, pts, L: pts.length });
+      }
+    };
+    const upd = () => {
+      out(s, 'g', sgn(g, 2) + ' °C/100 m'); if (withWind) out(s, 'u', fmt(u10, 1) + ' m/s'); else out(s, 'hs', fmt(hs, 1) + ' m');
+      trace();
+      const sh = dir => { for (let b = 3; b < 100; b++) if (!shadow[dir][b]) return b * 20; return null; };
+      const R = Math.abs(g) > 0.01 ? cT(0) / (0.606 * Math.abs(g) / 100) : null;
+      const left = sh(-1), right = sh(1), lab = withWind ? ['rüzgâr üstü', 'rüzgâr altı'] : ['sol', 'sağ'];
+      out(s, 'v', (R && !withWind ? `<span class="k">R</span> ${fmt(R / 1000, 1)} km · ${g < 0 ? '<span class="k">◆ x<sub>gölge</sub></span> ≈ ' + fmt(Math.sqrt(2 * R) * (Math.sqrt(hs) + Math.sqrt(1.5)), 0) + ' m · ' : ''}` : '') + `<span class="k">gölge (${lab[0]})</span> ${left ? '≥ ' + left + ' m' : 'yok'} · <span class="k">(${lab[1]})</span> ${right ? '≥ ' + right + ' m' : 'yok'}`);
+    };
+    const pr = $$('[data-g="pr"] .btn', s);
+    const rg = bindRange(s, 'g', v => { g = v; segOn(pr, null); upd(); });
+    pr.forEach(b => b.addEventListener('click', () => { g = +b.dataset.v; rg.el.value = g; segOn(pr, b); upd(); }));
+    if (withWind) bindRange(s, 'u', v => { u10 = v; upd(); }); else bindRange(s, 'hs', v => { hs = v; upd(); });
+    upd();
+    return {
+      frame(t, dt) {
+        T += dt;
+        const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+        const x0 = U * 1.5, x1 = w - U * 1.5, y0 = U * 2.4, y1 = h - U * 3.4, X = x => (x0 + x1) / 2 + x / XM * (x1 - x0) / 2, Z = z => y1 - z / ZT * (y1 - y0);
+        const sky = c.createLinearGradient(0, y0, 0, y1); const warmTop = g > 0; sky.addColorStop(0, alpha(warmTop ? COL.c2 : COL.c1, 0.09)); sky.addColorStop(1, alpha(warmTop ? COL.c1 : COL.c2, 0.09)); c.fillStyle = sky; c.fillRect(x0, y0, x1 - x0, y1 - y0);
+        c.save(); clipRect(c, x0, y0, x1 - x0, y1 - y0);
+        rays.forEach(r => poly(c, r.pts.map(([x, z]) => [X(x), Z(z)]), alpha(COL.c1, 0.32), 1));
+        // dalga cephesi: her ışın boyunca aynı yol uzunluğunda nokta
+        const sP = (T * 260) % 2600;
+        rays.forEach(r => { const i = Math.floor(sP / 10); if (i < r.pts.length) { const [x, z] = r.pts[i]; dot(c, X(x), Z(z), Math.max(1.6, U * 0.24), COL.c2); } });
+        c.restore();
+        ln(c, x0, y1, x1, y1, COL.ink, LW(1.6)); hatch(c, x0, y1, x1 - x0, U * 0.7, COL.ink3, 6);
+        for (const dir of [-1, 1]) for (let b = 3; b < 100; b++) if (!shadow[dir][b]) { const xa = X(dir * b * 20), xb = X(dir * (b + 1) * 20); c.fillStyle = alpha(COL.c2, 0.85); c.fillRect(Math.min(xa, xb), y1 - U * 0.5, Math.abs(xb - xa) + 0.5, U * 0.5); }
+        speaker(c, X(0), Z(hs), U * 0.6, -Math.PI / 2, COL.ink); tx(c, 'S', X(0) + U * 0.8, Z(hs) - U * 0.8, { size: fs(1.0), col: COL.ink, font: FONT.serif, it: true, wt: 600 });
+        [-2000, -1000, 0, 1000, 2000].forEach(x => tx(c, fmt(Math.abs(x) / 1000, 0) + ' km', X(x), y1 + U * 1.8, { al: x === -2000 ? 'left' : x === 2000 ? 'right' : 'center', size: fs(0.82), col: COL.ink3 }));
+        [0, 100, 200].forEach(z => { if (z) { ln(c, x0, Z(z), x0 + U * 0.6, Z(z), COL.ink3, 1); tx(c, z + ' m', x0 + U * 0.9, Z(z), { bl: 'middle', size: fs(0.8), col: COL.ink3 }); } });
+        // profil kutusu
+        const px = x1 - U * 12, pw = U * 10.5, py0 = y0 + U * 0.6, py1 = y0 + U * 9.5;
+        c.fillStyle = alpha(COL.panel, 0.9); c.fillRect(px - U * 0.6, py0 - U * 0.4, pw + U * 1.2, py1 - py0 + U * 2.2); c.strokeStyle = COL.rule; c.lineWidth = 1; c.strokeRect(px - U * 0.6, py0 - U * 0.4, pw + U * 1.2, py1 - py0 + U * 2.2);
+        const cmn = 330, cmx = 360, PX = cc => px + (cc - cmn) / (cmx - cmn) * pw, PZ = z => py1 - z / ZT * (py1 - py0);
+        plot(c, 0, ZT, 60, z => PX(ce(z, -1)), z => PZ(z), COL.c4, LW(1.6)); if (withWind && u10 > 0) plot(c, 0, ZT, 60, z => PX(ce(z, 1)), z => PZ(z), COL.c5, LW(1.6));
+        tx(c, withWind && u10 > 0 ? 'c_etkin(z): üst / alt' : 'c(z)', px, py1 + U * 1.3, { size: fs(0.8), col: COL.ink2 });
+        tx(c, cmn + '–' + cmx + ' m/s', px + pw, py1 + U * 1.3, { al: 'right', size: fs(0.75), col: COL.ink3 });
+        if (withWind && u10 > 0) { arrow(c, X(-700), y0 + U * 1.5, X(-300), y0 + U * 1.5, COL.ink2, LW(1.6)); tx(c, 'rüzgâr', X(-720), y0 + U * 1.5, { al: 'right', bl: 'middle', size: fs(0.9), col: COL.ink2, wt: 600 }); tx(c, 'rüzgâr üstü', X(-1950), y0 + U * 1.5, { bl: 'middle', size: fs(0.9), col: COL.c4, wt: 600 }); tx(c, 'rüzgâr altı', X(450), y0 + U * 1.5, { bl: 'middle', size: fs(0.9), col: COL.c5, wt: 600 }); }
+        tx(c, 'düşey ölçek ≈ ' + fmt((x1 - x0) / (2 * XM) / ((y1 - y0) / ZT), 0) + '× abartılı', x0 + U * 0.5, y0 + U * 1.5, { bl: 'middle', size: fs(0.8), col: COL.ink3, it: true });
+      }
+    };
+  };
+}
+scene('atmosT', atmosScene(false));
+scene('atmosW', atmosScene(true));
+
+/* ====================== 16 · Spor salonu ====================== */
+scene('gym', s => {
+  const F = new Fig($('canvas', s)); let dT = 10, rays = null, rays0 = null;
+  const LX = 36, LZ = 10, S0 = [0.4, 8];
+  const trace = d => { const out_ = []; for (let a = -42; a <= 6; a += 3) { let x = S0[0], z = S0[1], th = a * Math.PI / 180; const pts = [[x, z]]; for (let i = 0; i < 4000; i++) { const c = 331.3 + 0.606 * (18 + d * z / LZ), dc = 0.606 * d / LZ; th += -Math.cos(th) / c * dc * 0.02; x += Math.cos(th) * 0.02; z += Math.sin(th) * 0.02; if (i % 10 === 0) pts.push([x, z]); if (x >= LX || z <= 0 || z >= LZ) break; } pts.push([Math.min(x, LX), clamp(z, 0, LZ)]); out_.push(pts); } return out_; };
+  const upd = () => { rays = trace(dT); rays0 = rays0 || trace(0); out(s, 'dt', fmt(dT, 1) + ' °C'); const R = dT > 0 ? (331.3 + 0.606 * 18) / (0.606 * dT / LZ) : null; out(s, 'v', R ? `<span class="k">R</span> ${fmt(R, 0)} m · <span class="k">30 m’de sapma</span> ≈ ${fmt(900 / (2 * R), 2)} m` : 'düzgün sıcaklık: düz ışınlar'); };
+  bindRange(s, 'dt', v => { dT = v; upd(); }); upd();
+  return {
+    frame() {
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const M = worldMap(w, h, -0.5, LX + 0.5, -0.8, LZ + 0.5, U * 1.5), X = M.X, Y = M.Y;
+      const g = c.createLinearGradient(0, Y(LZ), 0, Y(0)); g.addColorStop(0, alpha(COL.c2, 0.04 + 0.012 * dT)); g.addColorStop(1, alpha(COL.c1, 0.06)); c.fillStyle = g; c.fillRect(X(0), Y(LZ), LX * M.s, LZ * M.s);
+      c.strokeStyle = COL.ink; c.lineWidth = LW(2); c.strokeRect(X(0), Y(LZ), LX * M.s, LZ * M.s);
+      rays0.forEach(p => poly(c, p.map(([x, z]) => [X(x), Y(z)]), alpha(COL.ink3, 0.6), 1, [4, 4]));
+      rays.forEach(p => poly(c, p.map(([x, z]) => [X(x), Y(z)]), COL.c1, LW(1.3)));
+      speaker(c, X(S0[0]), Y(S0[1]), U * 0.7, 0.3, COL.ink);
+      c.fillStyle = COL.c2; c.fillRect(X(LX / 2 - 1.2), Y(LZ) , 2.4 * M.s, U * 0.8); tx(c, 'ısıtıcı', X(LX / 2), Y(LZ) + U * 2.1, { al: 'center', size: fs(0.85), col: COL.c2, wt: 600 });
+      [0, 10, 20, 30].forEach(x => tx(c, x + ' m', X(x), Y(0) + U * 1.5, { al: 'center', size: fs(0.8), col: COL.ink3 }));
+      ln(c, X(30), Y(0), X(30), Y(LZ), alpha(COL.ink3, 0.5), 1, [2, 4]);
+    }
+  };
+});
+
+/* ====================== 17 · Okyanus ====================== */
+scene('ocean', s => {
+  const F = new Fig($('canvas', s)); let zs = 1300, am = 12, T = 0, rays = null;
+  const ZB = 5000, XR = 250000, eps = 0.00737, z1 = 1300, B = 1300;
+  const cz = z => { const e = 2 * (z - z1) / B; return 1500 * (1 + eps * (e + Math.exp(-e) - 1)); }, dcz = z => { const e = 2 * (z - z1) / B; return 1500 * eps * (2 / B) * (1 - Math.exp(-e)); };
+  const trace = () => {
+    rays = [];
+    for (let i = -10; i <= 10; i++) {
+      const a = am * i / 10; let x = 0, z = zs, th = a * Math.PI / 180, hit = false, cyc = null, sgn0 = Math.sign(th) || 1; const pts = [[0, z]], ds = 200;
+      for (let st = 0; st < 1400; st++) {
+        th += -Math.cos(th) / cz(z) * dcz(z) * ds; const zp = z; x += Math.cos(th) * ds; z += Math.sin(th) * ds;
+        if (z < 0) { z = -z; th = -th; hit = true; } if (z > ZB) { z = 2 * ZB - z; th = -th; hit = true; }
+        if (cyc === null && st > 5 && (zp - zs) * (z - zs) <= 0 && Math.sign(th) === sgn0) cyc = x;
+        if (st % 2 === 0) pts.push([x, z]); if (x > XR) break;
+      }
+      rays.push({ pts, hit, a, cyc });
+    }
+  };
+  const upd = () => { trace(); out(s, 'z', fmt(zs, 0) + ' m'); out(s, 'a', '±' + fmt(am, 1) + '°'); const tr = rays.filter(r => !r.hit), cy = tr.filter(r => r.cyc).map(r => r.cyc); out(s, 'v', `<span class="k">c(z<sub>s</sub>)</span> ${fmt(cz(zs), 1)} m/s · <span class="k">kanalda kalan</span> ${tr.length}/${rays.length} ışın · <span class="k">çevrim</span> ${cy.length ? fmt(Math.min(...cy) / 1000, 0) + '–' + fmt(Math.max(...cy) / 1000, 0) + ' km' : '—'}`); };
+  bindRange(s, 'z', v => { zs = v; upd(); }); bindRange(s, 'a', v => { am = v; upd(); }); upd();
+  return {
+    frame(t, dt) {
+      T += dt;
+      const c = F.begin(), w = F.w, h = F.h; if (!w) return;
+      const px0 = U * 1.5, pw = Math.max(U * 9, w * 0.13), x0 = px0 + pw + U * 2.5, x1 = w - U * 1.5, y0 = U * 2.6, y1 = h - U * 3.2, X = x => x0 + x / XR * (x1 - x0), Zp = z => y0 + z / ZB * (y1 - y0);
+      // profil
+      const C0_ = 1480, C1_ = 1560, PX = cc => px0 + (cc - C0_) / (C1_ - C0_) * pw;
+      ln(c, px0, y0, px0, y1, COL.ink3, 1); ptitle(c, 'SES HIZI', px0, y0 - U * 0.9);
+      plot(c, 0, ZB, 200, z => PX(cz(z)), z => Zp(z), COL.c4, LW(2));
+      ln(c, px0, Zp(z1), x1, Zp(z1), alpha(COL.c4, 0.5), 1, [5, 4]); tx(c, 'kanal ekseni', x1 - U * 0.4, Zp(z1) - U * 0.6, { al: 'right', size: fs(0.82), col: COL.c4, wt: 600 });
+      [1480, 1520, 1560].forEach(v => tx(c, '' + v, PX(v), y1 + U * 1.4, { al: 'center', size: fs(0.75), col: COL.ink3 }));
+      [0, 1000, 2000, 3000, 4000, 5000].forEach(z => tx(c, fmt(z / 1000, 0) + ' km', x0 - U * 0.6, Zp(z), { al: 'right', bl: 'middle', size: fs(0.78), col: COL.ink3 }));
+      c.fillStyle = alpha(COL.c1, 0.05); c.fillRect(x0, y0, x1 - x0, y1 - y0);
+      ln(c, x0, y0, x1, y0, COL.c1, LW(1.4)); c.fillStyle = alpha(COL.ink3, 0.25); c.fillRect(x0, y1, x1 - x0, U * 0.6);
+      c.save(); clipRect(c, x0, y0, x1 - x0, y1 - y0);
+      rays.forEach(r => poly(c, r.pts.map(([x, z]) => [X(x), Zp(z)]), r.hit ? alpha(COL.ink3, 0.35) : alpha(COL.c1, 0.7), r.hit ? 1 : LW(1.2)));
+      const sP = (T * 22000) % XR; rays.forEach(r => { let best = null; for (const p of r.pts) { if (p[0] >= sP) { best = p; break; } } if (best && !r.hit) dot(c, X(best[0]), Zp(best[1]), Math.max(1.6, U * 0.25), COL.c2); });
+      c.restore();
+      speaker(c, X(0) + U * 0.4, Zp(zs), U * 0.6, 0, COL.ink);
+      [0, 50, 100, 150, 200, 250].forEach(x => tx(c, x + ' km', X(x * 1000), y1 + U * 1.9, { al: x === 250 ? 'right' : x === 0 ? 'left' : 'center', size: fs(0.8), col: COL.ink3 }));
+    }
+  };
+});
+
+boot();
+</script>
+</body>
+</html>

@@ -319,7 +319,7 @@ body.flow .rng input[type=range]{width:min(46vw,190px) !important}
         <button class="btn play" data-a="play">Çal: el çırpma</button>
         <span class="ro" data-o="v"></span>
       </div>
-      <div class="cap"><b>Şekil 6-3 ◆ canlı.</b> Kaynak iki paralel duvarın ortasında, dinleyici kaynağın yanında. Üstte imge kaynaklar (ilk üç derece adlandırılmıştır), altta dinleyiciye varışlar: yükseklik 1/<i>r</i> ve her yansımada √(1 − α) ile azalır.</div>
+      <div class="cap"><b>Şekil 6-3 ◆ canlı.</b> Kaynak duvarlar arasındaki aralığın dörtte birinde (sol duvara yakın), dinleyici kaynağın 1 m sağında. Üstte imge kaynaklar (ilk üç derece adlandırılmıştır), altta dinleyiciye varışlar: yükseklik 1/<i>r</i> ve her yansımada √(1 − α) ile azalır.</div>
     </div>
     <div class="col">
       <p class="sm">Ses birden çok yüzeye çarparsa imgelerin de imgeleri oluşur. Kaynak sol duvardan <i>I<sub>L</sub></i>, sağ duvardan <i>I<sub>R</sub></i> birinci derece imgeleri, sol–sağ–sol yolundan <i>I<sub>LRL</sub></i> üçüncü derece imgesini doğurur. Kitaptaki örnekte duvarlar 15 birim aralıklıdır: birinci derece imgeler 30, ikinciler 60, üçüncüler 90 birim aralıklıdır. Böylece duvarlar unutulup ses, gecikmeleri uzaklıklarıyla belirlenen çok sayıda sanal kaynaktan geliyormuş gibi düşünülebilir.</p>
@@ -1478,8 +1478,8 @@ scene('specular', s => {
 /* ====================== 4 · Paralel duvarlar ====================== */
 scene('flutter', s => {
   const F = new Fig($('canvas', s)); let D = 15, al = 0.1;
-  const xr = 1.0;     // dinleyici kaynağın 1 m sağında
-  const imgs = () => { const r = []; for (let n = -60; n <= 60; n++) { const x = n * D; const dist = Math.abs(x - xr), o = Math.abs(n); if (dist / C0 > 2.2) continue; r.push({ n, x, o, t: dist / C0, a: Math.pow(Math.sqrt(1 - al), o) / Math.max(dist, 0.3) }); } return r.sort((a, b) => a.t - b.t); };
+  const xsf = () => -D / 4, xrf = () => -D / 4 + 1.0;     // kaynak aralığın dörtte birinde (sol duvara yakın), dinleyici kaynağın 1 m sağında
+  const imgs = () => { const r = [], xs = xsf(), xr = xrf(); for (let n = -60; n <= 60; n++) { const x = n * D + (n % 2 ? -xs : xs); const dist = Math.abs(x - xr), o = Math.abs(n); if (dist / C0 > 2.2) continue; r.push({ n, x, o, t: dist / C0, a: Math.pow(Math.sqrt(1 - al), o) / Math.max(dist, 0.3) }); } return r.sort((a, b) => a.t - b.t); };
   const NM = n => { if (!n) return 'kaynak'; let s_ = ''; const k = Math.abs(n); for (let i = 0; i < k; i++) s_ = ((n < 0) === (i % 2 === 0) ? 'L' : 'R') + s_; return 'I_' + s_; };
   const pb = $('[data-a="play"]', s);
   const upd = () => { out(s, 'D', fmt(D, 1) + ' m'); out(s, 'a', fmt(al, 2)); out(s, 'v', `<span class="k">periyot 2D/c</span> ${fmt(2 * D / C0 * 1000, 1)} ms · <span class="k">perde c/2D</span> ${fmt(C0 / (2 * D), 1)} Hz`); };
@@ -1496,8 +1496,8 @@ scene('flutter', s => {
       c.fillStyle = alpha(COL.c1, 0.05); c.fillRect(X(-D / 2), ay - U * 3, X(D / 2) - X(-D / 2), U * 6);
       [-1, 1].forEach(sd => { const xw = X(sd * D / 2); c.fillStyle = COL.ink2; c.fillRect(xw - U * 0.25, ay - U * 3, U * 0.5, U * 6); hatch(c, sd < 0 ? xw - U * 1.2 : xw + U * 0.25, ay - U * 3, U * 0.95, U * 6, COL.ink3, 5); tx(c, sd < 0 ? 'duvar L' : 'duvar R', xw, ay - U * 3.6, { al: 'center', size: fs(0.8), col: COL.ink2 }); });
       let lastX = { '-1': -1e9, '1': -1e9 };
-      L.forEach(q => { if (Math.abs(q.x) > XR) return; const xx = X(q.x); if (!q.n) { dot(c, xx, ay, U * 0.65, COL.c1); return; } dot(c, xx, ay, U * (q.o <= 3 ? 0.5 : 0.32), alpha(COL.c2, Math.max(0.25, Math.pow(0.8, q.o))), q.o <= 3 ? 1.6 : 1.2); if (q.o <= 3 && Math.abs(q.x) > U) tx(c, NM(q.n), xx, ay - U * 1.3 - (q.o % 2) * U * 1.3, { al: 'center', size: fs(0.82), col: COL.c2, font: FONT.serif, it: true }); });
-      tx(c, 'kaynak', X(0), ay + U * 1.6, { al: 'center', size: fs(0.8), col: COL.c1 });
+      L.forEach(q => { if (Math.abs(q.x) > XR) return; const xx = X(q.x); if (!q.n) { dot(c, xx, ay, U * 0.65, COL.c1); return; } dot(c, xx, ay, U * (q.o <= 3 ? 0.5 : 0.32), alpha(COL.c2, Math.max(0.25, Math.pow(0.8, q.o))), q.o <= 3 ? 1.6 : 1.2); if (q.o <= 3) tx(c, NM(q.n), xx, ay - U * 1.3 - (q.o % 2) * U * 1.3, { al: 'center', size: fs(0.82), col: COL.c2, font: FONT.serif, it: true }); });
+      tx(c, 'kaynak', X(xsf()), ay + U * 1.6, { al: 'center', size: fs(0.8), col: COL.c1 });
       // varışlar
       const gy0 = h - U * 3, gy1 = h * 0.5, TM = 0.6, Xt = t => x0 + U * 3 + t / TM * (x1 - x0 - U * 3), a1 = L.find(q => q.n) ? L.find(q => q.n).a : 1, Ya = a => gy0 - clamp(a / a1, 0, 1.15) * (gy1 - gy0) * -0.85;
       ptitle(c, 'DİNLEYİCİYE VARIŞLAR (İLK YANSIMAYA GÖRE GENLİK)', x0, gy1 - U * 0.8);
