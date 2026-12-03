@@ -214,6 +214,7 @@ td.num{font-family:var(--font-mono); font-variant-numeric:tabular-nums}
   border-top:1px solid var(--line-2); font-family:var(--font-mono); font-size:.74em; letter-spacing:.04em}
 .legend i{display:inline-block; width:15px; height:3px; vertical-align:middle; margin-right:6px}
 footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line); font-size:.84em; color:var(--ink-3)}
+footer .ziyaret{margin:10px 0 0; font-family:var(--font-mono); font-size:.72em; letter-spacing:.04em; color:var(--ink-3); opacity:.75; text-align:right}
 footer a{color:var(--ink-2)}
 
 @media (max-width:980px){
@@ -411,7 +412,7 @@ html.has-tabs .hero{border-bottom:0; margin-bottom:0}
 
 <nav class="tabs" role="tablist" aria-label="Bölümler" hidden>
   <button type="button" role="tab" id="tab-dersler" aria-controls="dersler" aria-selected="true"><span class="num">01</span>Dersler<span class="count">6</span></button>
-  <button type="button" role="tab" id="tab-sunular" aria-controls="sunular" aria-selected="false" tabindex="-1"><span class="num">02</span>Sunular<span class="count">6</span></button>
+  <button type="button" role="tab" id="tab-sunular" aria-controls="sunular" aria-selected="false" tabindex="-1"><span class="num">02</span>Sunular<span class="count">7</span></button>
   <button type="button" role="tab" id="tab-makineler" aria-controls="makineler" aria-selected="false" tabindex="-1"><span class="num">03</span>Makineler<span class="count">13</span></button>
 </nav>
 
@@ -520,6 +521,14 @@ html.has-tabs .hero{border-bottom:0; margin-bottom:0}
       <h3>Yansıma</h3>
       <p>İmge kaynakları ve çarpıntı yankısı, panel boyutu ve Fresnel ölçütü, basıncın iki katı, eğri yüzeyler ve fısıltı galerisi, ortalama serbest yol, ekogram, yansımaların algısı.</p>
       <div class="meta">17 slayt · s. 95–106</div>
+      <div class="go">Sunuyu aç →</div>
+    </a>
+
+    <a class="ccard" href="sunular/07-08-kirinim-ve-kirilma.html">
+      <div class="tag">BÖLÜM 7–8 · LİSANSÜSTÜ SEMİNER</div>
+      <h3>Kırınım ve Kırılma</h3>
+      <p>Huygens ilkesi ve canlı dalga alanı, engeller ve gürültü perdeleri, açıklık, yarık ve bölge plakası, baş ve hoparlör kabininde kırınım; Snell yasası, atmosferde sıcaklık ve rüzgâr gradyanları, spor salonu ve SOFAR kanalı.</p>
+      <div class="meta">19 slayt · s. 107–123</div>
       <div class="go">Sunuyu aç →</div>
     </a>
   </div>
@@ -648,6 +657,7 @@ html.has-tabs .hero{border-bottom:0; margin-bottom:0}
 
 <footer>
   <p>İnönü Üniversitesi · Güzel Sanatlar ve Tasarım Fakültesi · Müzik Teknolojisi Programı — ders atölyeleri. Derslerin sorumlusu: Olgun Adem KAYA. Atölyeler özel yetenek sınavıyla gelmiş, matematik ve fizik altyapısı olmayan lisans öğrencileri için hazırlandı; hem projeksiyonla ders anlatımı hem öğrencinin kendi başına çalışması için tasarlandı. Her dersin kendi içindekiler sayfasında o dersin kaynakları ve konu sırası ayrıca belirtilmiştir.</p>
+  <p class="ziyaret" id="ziyaret" hidden>Toplam ziyaretçi: <span></span></p>
 </footer>
 
 </div>
@@ -728,6 +738,27 @@ if(!start){ try{ start=localStorage.getItem('mt-sekme'); }catch(e){} }
 show(start||ids[0],false,false);
 if(fromHash()) nav.scrollIntoView({block:'start'});
 window.addEventListener('hashchange',function(){ var h=fromHash(); if(h){ show(h,false,false); nav.scrollIntoView({block:'start'}); } });
+})();
+</script>
+<script>
+(function(){
+'use strict';
+// Ziyaretçi sayacı: her tarayıcı bir kez sayılır (ilk gelişte "hit", sonra yalnızca "get").
+// Sayaç servisi ulaşılamazsa satır gizli kalır; sayfanın geri kalanı etkilenmez.
+var el=document.getElementById('ziyaret');
+if(!el||!window.fetch) return;
+var URL='https://abacus.jasoncameron.dev/', KEY='olgun-kaya-atolyeler/anasayfa-ziyaretci', FLAG='mt-ziyaret';
+var seen=false; try{ seen=localStorage.getItem(FLAG)==='1'; }catch(e){}
+function ask(op){
+  return fetch(URL+op+'/'+KEY,{cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); });
+}
+(seen ? ask('get').catch(function(){ return ask('hit'); }) : ask('hit')).then(function(d){
+  var n=d&&d.value;
+  if(typeof n!=='number'||n<1) return;
+  if(!seen){ try{ localStorage.setItem(FLAG,'1'); }catch(e){} }
+  el.querySelector('span').textContent=n.toLocaleString('tr-TR');
+  el.hidden=false;
+}).catch(function(){});
 })();
 </script>
 </body></html>
