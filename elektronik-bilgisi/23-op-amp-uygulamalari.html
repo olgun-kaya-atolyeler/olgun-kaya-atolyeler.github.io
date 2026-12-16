@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Op-amp Uygulamaları</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -397,6 +396,29 @@
   #oSec button{min-width:92px;font-family:"IBM Plex Mono",monospace}
   #oSec button.correct{border-color:var(--cos);background:color-mix(in srgb,var(--cos) 16%,var(--panel));opacity:1}
   #oSec button.wrong{border-color:var(--arc);background:color-mix(in srgb,var(--arc) 16%,var(--panel));opacity:1}
+
+  /* ---------- 3B figurler ---------- */
+  .eb3fig{margin-top:14px;padding:0;overflow:hidden}
+  .eb3wrap{position:relative;background:var(--panel-2);border-bottom:1px solid var(--line-2)}
+  .eb3cv{display:block;width:100%;height:var(--eb3-h);cursor:grab;touch-action:pan-y;
+    background:radial-gradient(ellipse at 50% 40%, var(--panel) 0%, var(--panel-2) 80%)}
+  .eb3cv:active{cursor:grabbing}
+  #g3srt{height:var(--h-srt)} #g3kbl{height:var(--h-kbl)}
+  .eb3lab{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  .eb3not{position:absolute;right:8px;top:6px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.04em;
+    color:var(--ink-3);pointer-events:none;background:color-mix(in srgb, var(--panel-2) 82%, transparent);padding:1px 6px}
+  .eb3not b{color:var(--ink-2);font-weight:600}
+  .eb3dip{font-size:12.5px;color:var(--ink-3);padding:10px 16px 14px;margin:0;line-height:1.55;border-top:1px solid var(--line-2)}
+  .eb3dip b{color:var(--ink-2)}
+  .eb3oku{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-2);font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .eb3oku div{padding:9px 16px;border-left:1px solid var(--line-2)}
+  .eb3oku div:first-child{border-left:0}
+  .eb3oku span{display:block;color:var(--ink-3);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .eb3oku b{font-weight:500;font-size:15px;color:var(--sin)}
+  .eb3fig .controls{border-top:1px solid var(--line-2)}
+  :root{--h-srt:clamp(380px,40vw,500px);--h-kbl:clamp(320px,32vw,410px)}
+  :root[data-mode="proj"]{--h-srt:clamp(420px,44vw,560px);--h-kbl:clamp(360px,36vw,460px)}
+  @media (max-width:620px){ .eb3not{display:none} :root,:root[data-mode="proj"]{--h-srt:380px;--h-kbl:420px} .eb3oku div{padding:8px 10px} .eb3oku b{font-size:13.5px} }
 </style>
 <div class="wrap">
   <div class="topbar">
@@ -404,9 +426,8 @@
       <p class="eyebrow">Elektronik Bilgisi · Sınıf atölyesi</p>
       <h1>Op-amp Uygulamaları</h1>
       <p class="lede">Op-amp atölyesinde kara kutuyu, iki altın kuralı ve kazancı gördük. Şimdi aynı kutunun bir stüdyoda her gün
-        kullandığımız dört işi: kanalları birbirine karıştıran <b>mikser</b>, kablodaki uğultuyu silen <b>dengeli giriş</b>, bası ve
-        tizi ayarlayan <b>aktif ton devresi</b> ve bir mikrofonu ses kartına bağlarken doğru <b>kazancı</b> bulmak. Hepsi aynı iki
-        kurala dayanıyor.</p>
+        kullandığımız işleri: kanalları birbirine karıştıran <b>mikser</b>, bası ve tizi ayarlayan <b>aktif ton</b>, kablodaki uğultuyu
+        silen <b>dengeli giriş</b> ve bir mikrofonu ses kartına bağlarken doğru <b>kazancı</b> bulmak. Hepsi aynı iki kurala dayanıyor.</p>
     </header>
     <div class="theme" role="group" aria-label="Görünüm">
       <button type="button" data-t="light">Açık</button>
@@ -426,47 +447,66 @@
         <p>Bu devrelerin hepsi Op-amp atölyesindeki iki kuralla anlaşılır: <b>girişlerden akım akmaz</b> ve <b>geri besleme iki girişi eşit
           tutar</b>. Toplayıcıda eksi giriş 0 V’ta kalır, kanallar birbirini görmez. Fark yükseltecinde iki telde aynı olan her şey çıkar
           gider. Ton devresinde pot’lar geri beslemenin içindedir. Preamp’ta ise asıl mesele doğru seviyeyi bulmaktır.</p>
-        <p>Atölye bu yolu izliyor: <b>mikser</b> (dinleyerek), <b>dengeli giriş</b> (dinleyerek), <b>aktif ton</b> ve <b>mikrofon preamp’ı</b>
-          (gürültü ile kırpma arasında).</p>
+        <p>Üç boyutlu mikser kanalında kanalın kartı dışarı çekilmiş: noktalı çizgiler her düğmeyi karttaki pot’una bağlıyor, hangi düğmenin
+          arkasında hangi op-amp’ın olduğu görünüyor. Sinyalin yolunu izleyin, sonra <b>bas</b> ve <b>tiz</b> düğmelerini çevirip dinleyin.</p>
       </div>
     </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-head"><span class="num">02</span><h2>Bilmemiz gereken dokuz kavram</h2>
-      <span class="kicker">Toplayıcıdan dBFS’e</span></div>
-    <div class="defs">
-      <div class="def"><h3>Toplayıcı <em>summing amp</em></h3>
-        <p>Evirici yükseltecin çok girişli hâli. Çıkış, kanalların (kazançlarıyla çarpılmış) toplamıdır.</p></div>
-      <div class="def"><h3>Sanal toprak</h3>
-        <p>Geri beslemeyle 0 V’ta tutulan eksi giriş. Kanallar oraya akım gönderir, birbirini görmez.</p></div>
-      <div class="def"><h3>Mix bus</h3>
-        <p>Mikserde kanalların toplandığı ortak yol. Toplamın da bir sınırı vardır.</p></div>
-      <div class="def"><h3>Fark yükselteci</h3>
-        <p>İki girişin farkını alan op-amp devresi; dengeli girişlerin kalbi.</p></div>
-      <div class="def"><h3>Ortak işaret reddi <em>CMRR</em></h3>
-        <p>İki telde aynı olan (uğultu gibi) işaretin ne kadar bastırıldığı (dB). Dirençlerin uyumuna bağlı.</p></div>
-      <div class="def"><h3>Baxandall ton devresi</h3>
-        <p>Bas ve tiz pot’larının op-amp’ın geri beslemesinde olduğu aktif ton devresi: ±15 dB, kayıpsız.</p></div>
-      <div class="def"><h3>Raf süzgeci <em>shelving</em></h3>
-        <p>Bir frekansın altını (bas) ya da üstünü (tiz) toptan yükselten ya da kısan süzgeç.</p></div>
-      <div class="def"><h3>EIN</h3>
-        <p>Preamp’ın girişe göre gürültüsü. İyi bir mikrofon preamp’ında ≈ −128 dBu.</p></div>
-      <div class="def"><h3>PAD</h3>
-        <p>Çok yüksek kaynaklarda sinyali preamp’tan önce ≈ 20 dB kısan anahtar.</p></div>
+    <div class="panel eb3fig">
+      <div class="eb3wrap">
+        <canvas class="eb3cv" id="g3srt" aria-label="Bir mikser kanalı, üç boyutlu: üst plakada XLR girişi, gain, tiz, bas ve pan düğmeleri, mute ve fader; altındaki kartta preamp, aktif ton ve toplayıcı op-amp’ları, sinyalin yolu turuncu noktalarla"></canvas>
+        <canvas class="eb3lab" id="g3srtL" aria-hidden="true"></canvas>
+        <span class="eb3not"><b>noktaya gel</b> adı · <b>sürükle</b> döndür · <b>Ctrl + tekerlek</b> yakınlaştır · <b>çift tık</b> sıfırla</span>
+      </div>
+      <div class="controls">
+        <div class="ctl-row">
+          <div class="field"><label for="sr-bas">Bas <em id="v-srbas"></em></label>
+            <input id="sr-bas" type="range" min="-15" max="15" step="1" value="0"></div>
+          <div class="field"><label for="sr-tiz">Tiz <em id="v-srtiz"></em></label>
+            <input id="sr-tiz" type="range" min="-15" max="15" step="1" value="0"></div>
+          <div class="btn-group sm"><button type="button" id="srDinle">Dinle</button></div>
+        </div>
+      </div>
+      <div class="eb3oku">
+        <div><span>100 Hz</span><b id="sr100">0,0 dB</b></div>
+        <div><span>1 kHz</span><b id="sr1k">0,0 dB</b></div>
+        <div><span>10 kHz</span><b id="sr10k">0,0 dB</b></div>
+      </div>
+      <p class="eb3dip">Parçaların adı için işaret noktalarının üzerine gelin (telefonda dokunun). Sinyal <b>XLR</b> girişinden <b>preamp</b>’a, oradan <b>aktif ton</b> devresine, sonra <b>fader</b>’a ve en sonda bütün kanalların
+        buluştuğu <b>toplayıcı</b>’ya gidiyor. Bas ve tiz pot’ları, ton op-amp’ının geri beslemesinin içinde: düğme çevrilince sinyal kısılmıyor,
+        op-amp’ın kazancı yalnızca bas ya da yalnızca tiz bölgede değişiyor (±15 dB). <b>Bas +15</b> yapın: 100 Hz ≈ +10 dB, 1 kHz neredeyse hiç
+        değişmiyor. Fader bir pot; arkasında op-amp yok. Dinlenen şarkı (gitar, bas, davul) bu sayfada sentezlendi. Kanal sayısı ve kart
+        düzeni temsilîdir; gerçek mikserlerde kanal başına daha çok op-amp olur.</p>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">03</span><h2>Atölye: dört sahne</h2>
-      <span class="kicker">Mikser · dengeli giriş · ton · preamp</span></div>
+    <div class="sec-head"><span class="num">02</span><h2>Bilmemiz gereken altı kavram</h2>
+      <span class="kicker">Toplayıcıdan PAD’e</span></div>
+    <div class="defs">
+      <div class="def"><h3>Toplayıcı <em>mix bus</em></h3>
+        <p>Kanalların birleştiği op-amp devresi. Çıkış, kanalların (fader’larıyla çarpılmış) toplamıdır. Toplamın da bir sınırı vardır.</p></div>
+      <div class="def"><h3>Sanal toprak</h3>
+        <p>Geri beslemeyle 0 V’ta tutulan eksi giriş. Kanallar oraya akım gönderir, birbirini görmez.</p></div>
+      <div class="def"><h3>Aktif ton</h3>
+        <p>Bas ve tiz pot’larının op-amp’ın geri beslemesinde olduğu ton devresi: ±15 dB, kayıpsız; bas düğmesi tizlere, tiz düğmesi baslara karışmaz.</p></div>
+      <div class="def"><h3>Fark yükselteci</h3>
+        <p>İki telin <b>farkını</b> alan op-amp devresi; dengeli girişlerin kalbi. İki telde aynı olan uğultu farkta kaybolur.</p></div>
+      <div class="def"><h3>Ortak işaret reddi <em>CMRR</em></h3>
+        <p>İki telde aynı olanın ne kadar bastırıldığı (dB). Fark yükseltecinin dirençleri ne kadar eşse o kadar büyük.</p></div>
+      <div class="def"><h3>Preamp kazancı ve PAD</h3>
+        <p>Kazanç, tepeleri ses kartında ≈ −12 dBFS’e getirecek kadar açılır. Çok yüksek kaynaklarda PAD sinyali preamp’tan önce 20 dB kısar.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>Atölye: üç sahne</h2>
+      <span class="kicker">Mikser · dengeli giriş · preamp</span></div>
 
     <div class="stage" id="stage">
       <div class="stage-head">
         <div class="modes" role="group" aria-label="Sahne">
           <button type="button" data-m="mix">Mikser</button>
           <button type="button" data-m="den">Dengeli giriş</button>
-          <button type="button" data-m="ton">Aktif ton</button>
           <button type="button" data-m="pre">Mikrofon preamp’ı</button>
         </div>
         <div class="readout" id="readout"></div>
@@ -476,11 +516,11 @@
 
       <div class="controls">
         <div class="ctl-row" id="row-mix">
-          <div class="field"><label for="f-m0">Akor <em id="v-m0"></em></label>
+          <div class="field"><label for="f-m0">Gitar <em id="v-m0"></em></label>
             <input id="f-m0" type="range" min="-41" max="10" step="1" value="0"></div>
           <div class="field"><label for="f-m1">Bas <em id="v-m1"></em></label>
             <input id="f-m1" type="range" min="-41" max="10" step="1" value="-6"></div>
-          <div class="field"><label for="f-m2">Zil <em id="v-m2"></em></label>
+          <div class="field"><label for="f-m2">Davul <em id="v-m2"></em></label>
             <input id="f-m2" type="range" min="-41" max="10" step="1" value="-10"></div>
         </div>
         <div class="ctl-row" id="row-mix2" hidden>
@@ -509,7 +549,7 @@
           <div class="field"><label for="f-pg">Kazanç <em id="v-pg"></em></label>
             <input id="f-pg" type="range" min="20" max="70" step="1" value="40"></div>
           <span class="ctl-label">Kaynak</span><div class="btn-group sm" id="gPK"></div>
-          <div class="btn-group sm"><button type="button" id="b-ppad">PAD: kapalı</button></div>
+          <div class="btn-group sm"><button type="button" id="b-ppad">PAD: kapalı</button><button type="button" id="b-pdinle">Dinle</button></div>
           <span class="ctl-note" id="p-note"></span>
         </div>
       </div>
@@ -529,16 +569,44 @@
         <div class="panel-head"><h3>Kendin dene</h3><span class="count" id="ner-count"></span></div>
         <div class="panel-body">
           <p class="tbl-note" id="ner-not"></p>
-          <p class="tbl-note">Ses yalnızca <b>Mikser</b> ve <b>Dengeli giriş</b> sahnelerindeki <b>Dinle</b> düğmesiyle çalar ve sahne değişince durur. Akor, bas
-            ve zil sentezle üretildi (120 BPM, 4 saniyelik döngü). Mikserde toplam ±13,5 V’ta kesiliyor; dengeli girişte akora 50 Hz uğultu
-            (3. ve 5. harmonikleriyle) ekleniyor ve bağlantının reddi kadar azaltılıyor.</p>
+          <p class="tbl-note">Ses her sahnedeki <b>Dinle</b> düğmesiyle çalar ve sahne değişince durur. Gitar, bas, davul ve akustik gitar bu sayfada
+            sentezlendi (tel modeli ve davul sentezi, 120 BPM, 4 saniyelik döngü). Mikserde toplam ±13,5 V’ta kesiliyor. Dengeli girişte şarkıya 50 Hz
+            uğultu (3. ve 5. harmonikleriyle) ekleniyor ve bağlantının reddi kadar azaltılıyor. Preamp’ta ses, tepeleri −12 dBFS’e getirilmiş gibi
+            dinletiliyor; gürültü duyulsun diye <b>30 dB yükseltildi</b>, kaynaklar arasındaki farklar korunuyor.</p>
         </div>
       </section>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>Kaynağa göre kazanç</h2>
+    <div class="sec-head"><span class="num">04</span><h2>Dengeli kablonun içi</h2>
+      <span class="kicker">İki tel, bir fark</span></div>
+    <div class="panel eb3fig" style="margin-top:0">
+      <div class="eb3wrap">
+        <canvas class="eb3cv" id="g3kbl" aria-label="Dış kılıfı açılmış bir mikrofon kablosu, üç boyutlu: örgü ekran, birbirine sarılı sıcak ve soğuk teller, yanında uğultu yayan bir elektrik kablosu ve sağ uçta fark yükselteci kartı"></canvas>
+        <canvas class="eb3lab" id="g3kblL" aria-hidden="true"></canvas>
+        <span class="eb3not"><b>noktaya gel</b> adı · <b>sürükle</b> döndür · <b>Ctrl + tekerlek</b> yakınlaştır · <b>çift tık</b> sıfırla</span>
+      </div>
+      <div class="controls">
+        <div class="ctl-row">
+          <div class="btn-group sm"><button type="button" data-kbd="1">Dengeli</button><button type="button" data-kbd="0">Dengesiz</button></div>
+          <div class="btn-group sm"><button type="button" id="kbOyn">Durdur</button></div>
+        </div>
+      </div>
+      <div class="eb3oku" style="grid-template-columns:repeat(2,1fr)">
+        <div><span>Kablodaki uğultu</span><b id="kbKablo">iki telde aynı</b></div>
+        <div><span>Çıkıştaki uğultu</span><b id="kbCik">neredeyse yok</b></div>
+      </div>
+      <p class="eb3dip">Parçaların adı için işaret noktalarının üzerine gelin (telefonda dokunun). Elektrik kablosunun alanı mikrofon kablosuna bir <b>uğultu</b> bindiriyor. Dengeli kabloda iki tel birbirine sarılı aynı yoldan
+        gittiği için uğultu <b>iki tele de aynı</b> biniyor. Müzik ise iki telde ters işaretli: sıcak telde +, soğuk telde −. Alıcıdaki fark yükselteci
+        <b>sıcak − soğuk</b> alıyor: müzik iki kat oluyor, uğultu birbirini götürüyor (küçük osiloskopa bakın). <b>Dengesiz</b>’e basın: tek sinyal teli var,
+        dönüş ekrandan; uğultu yalnız sinyal teline biniyor ve çıkışa olduğu gibi geçiyor. Örgü ekran da uğultunun bir kısmını tutar, ama asıl işi fark yapar.
+        Çıkıştaki −54 dB, %0,1 uyumlu dirençler içindir (Dengeli giriş sahnesi).</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">05</span><h2>Kaynağa göre kazanç</h2>
       <span class="kicker">Satıra tıklayın, preamp o ayarla açılır</span></div>
     <div class="panel">
       <div class="tbl-scroll">
@@ -548,12 +616,12 @@
       </table>
       </div>
       <p class="tbl-note">Önerilen kazanç, tepeleri −12 dBFS’e getiren kazançtır. Kaynak seviyeleri 2 mV/Pa’lık bir dinamik mikrofon için temsilîdir (bas davul
-        satırı içeri konmuş bir kondenser). Sessiz kaynaklarda sinyal / gürültüyü kazanç değil, kaynağın seviyesi belirler: mikrofona yaklaşmak en etkili çözümdür.</p>
+        satırı içeri konmuş bir kondenser; akustik gitar satırları hafif çalınan bir gitar, 1 m’den ve 15 cm’den). Sessiz kaynaklarda sinyal / gürültüyü kazanç değil, kaynağın seviyesi belirler: mikrofona yaklaşmak en etkili çözümdür.</p>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">05</span><h2>Pratikte ne işe yarar?</h2><span class="kicker">Altı çıkarım</span></div>
+    <div class="sec-head"><span class="num">06</span><h2>Pratikte ne işe yarar?</h2><span class="kicker">Altı çıkarım</span></div>
     <div class="cks">
       <div class="ck ok"><span class="mk">✓</span><b>Fader’ları hep birlikte yukarı itmeyin</b>
         <span>Toplam kırpılıyorsa kanalları yükseltmek yerine birkaçını kısın; ana fader’ı ≈ 0 dB’de tutmak mix bus’a pay bırakır.</span></div>
@@ -573,7 +641,7 @@
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">06</span><h2>Bu kavramların dili</h2><span class="kicker">Kitapta ve katalogda</span></div>
+    <div class="sec-head"><span class="num">07</span><h2>Bu kavramların dili</h2><span class="kicker">Kitapta ve katalogda</span></div>
     <div class="panel">
       <div class="tbl-scroll">
       <table id="ltable">
@@ -596,7 +664,7 @@
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">07</span><h2>Alıştırma</h2><span class="kicker">On iki soru</span></div>
+    <div class="sec-head"><span class="num">08</span><h2>Alıştırma</h2><span class="kicker">On soru</span></div>
     <div class="panel quiz">
       <div class="q-head"><span class="count" id="q-count">0 / 0 doğru</span></div>
       <div class="panel-body">
@@ -609,10 +677,11 @@
   </section>
 
   <footer>
-    <span><b>Mikser:</b> Rf 10 kΩ, kanallar 0 dB’de 3 / 3 / 2 V tepe. Hepsi 0 dB: toplam 4,55 V. Hepsi +10 dB: 14,4 V (±13,5 V’ta kırpılır). Pasif: 1/4 (−12 dB).</span>
+    <span><b>Mikser:</b> Rf 10 kΩ, kanallar 0 dB’de 3 / 3 / 2 V tepe. Hepsi 0 dB: toplam 5,12 V. Hepsi +10 dB: 16,2 V (±13,5 V’ta kırpılır). Pasif: 1/4 (−12 dB).</span>
     <span><b>Dengeli giriş:</b> ret ≈ 2 ÷ (4 × tolerans), op-amp sınırı 90 dB. %0,01 → 73 dB, %0,1 → 54, %1 → 34, %5 → 20 dB. Dengesizde ret yok.</span>
     <span><b>Ton:</b> birinci dereceden raflar, bas ortası 150 Hz, tiz ortası 6 kHz, ±15 dB. Bas +15: 100 Hz +9,9, 1 kHz +0,5 dB. Tiz −15: 1 kHz −7,1, 10 kHz −14,7 dB.</span>
-    <span><b>Preamp:</b> EIN −128 dBu; 0 dBFS = +18 dBu; ses kartı gürültüsü −92 dBu. Şarkı −40 dBu, 46 dB → −12 dBFS, S/G 88 dB; 20 dB → −38 dBFS, 72 dB.</span>
+    <span><b>Preamp:</b> EIN −128 dBu; 0 dBFS = +18 dBu; ses kartı gürültüsü −92 dBu. Yakın gitar −40 dBu, 46 dB → −12 dBFS, S/G 88 dB; 20 dB → −38 dBFS, 72 dB.</span>
+    <span><b>Ses:</b> tel modeli (genişletilmiş Karplus–Strong) ve davul sentezi, gerçek kayıt değildir. Kanal şeridinde raflar tarayıcının raf süzgeçleriyle (150 Hz, 6 kHz) çalınıyor.</span>
   </footer>
 </div>
 
@@ -859,7 +928,7 @@
   function db(x){ return 20*Math.log10(Math.max(1e-12, Math.abs(x))); }
   function dbKat(d){ return d <= -60 ? 0 : Math.pow(10, d/20); }
   function sinirla(x, s){ return Math.max(-s, Math.min(s, x)); }
-  var KANAL = [{ ad:'akor', tepe:3 }, { ad:'bas', tepe:3 }, { ad:'zil', tepe:2 }];
+  var KANAL = [{ ad:'gitar', tepe:3 }, { ad:'bas', tepe:3 }, { ad:'davul', tepe:2 }];
   /* dengeli giriş */
   var TOL = [[0, 'kusursuz'], [1e-4, '%0,01'], [1e-3, '%0,1'], [1e-2, '%1'], [5e-2, '%5']];
   function cmrr(t){ var a = t > 0 ? 2/(4*t) : 1e9, op = Math.pow(10, 90/20); return 1/(1/a + 1/op); }
@@ -876,7 +945,7 @@
   function gen(c){ return Math.hypot(c[0], c[1]); }
   /* preamp ve ses kartı */
   var EIN = -128, ADC_TEPE = 18, ADC_GUR = -92, PRE_TEPE = 21.8;
-  var KAYNAKLAR = { kon:{ ad:'konuşma (30 cm)', tepe:-66 }, sar:{ ad:'şarkı (yakın)', tepe:-40 }, tra:{ ad:'trampet (yakın)', tepe:-6 }, dav:{ ad:'bas davul (kondenser, içeride)', tepe:10 } };
+  var KAYNAKLAR = { kon:{ ad:'akustik gitar (1 m)', kisa:'gitar · 1 m', tepe:-66 }, sar:{ ad:'akustik gitar (15 cm)', kisa:'gitar · 15 cm', tepe:-40 }, tra:{ ad:'trampet (yakın)', kisa:'trampet', tepe:-6 }, dav:{ ad:'bas davul (kondenser, içeride)', kisa:'bas davul', tepe:10 } };
   var PRE_MIN = 20, PRE_MAX = 70;
   function dbTop(a, b){ return 10*Math.log10(Math.pow(10, a/10) + Math.pow(10, b/10)); }
   function preamp(kay, g, pad){
@@ -1308,22 +1377,210 @@
 
   /* ================= sinyaller: 48 kHz, 4 s döngü, 120 BPM ================= */
   var SR = 48000, DONGU = 4, NS = SR*DONGU;
-  function kopar(x, f, t0, gen, bozun){
-    var N = Math.round(SR/f), buf = new Float64Array(N), R = rng(Math.round(f*100 + t0*7)), p = 0, bas = Math.round(SR*t0), k;
-    for (k = 0; k < N; k++) buf[k] = R()*2 - 1;
-    for (var t = 0; t < NS; t++){ var v = buf[p], nx = buf[(p + 1) % N]; buf[p] = bozun*(v + nx); p = (p + 1) % N; x[(bas + t) % NS] += gen*v*Math.pow(0.99996, t); }
+  /* ================= SES MOTORU: gerçekçi kaynaklar (gitar, bas, akustik gitar, davul) =================
+     Tel: genişletilmiş Karplus–Strong. Kesirli gecikme (tüm geçiren süzgeç) ile doğru akort, penanın teldeki yeri
+     (tarak süzgeci), tel başına sönüm süresi, yeniden vuruşta eski titreşimin susturulması, notanın sonunda parmakla
+     susturma. Elektro gitar ve basta manyetiğin yeri (ikinci tarak) ve manyetik + kablo tınısı; akustik gitarda gövde
+     rezonansları. Davul: perdesi düşen sinüs + tık (bas davul), iki ton + tel gürültüsü (trampet), metalik kare dalga
+     yığını (hi-hat). Hepsine küçük bir oda yankısı. 120 BPM, 4 s döngü; döngü dikişsiz (süzgeçler iki tur döner). */
+  function smRng(s){ s = (s >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s/4294967296; }; }
+  function smMidi(m){ return 440*Math.pow(2, (m - 69)/12); }
+  function smBq(tip, f, Q, dB, sr){
+    var A = Math.pow(10, (dB || 0)/40), w = 2*Math.PI*f/sr, c = Math.cos(w), s = Math.sin(w), al = s/(2*Q), q, b0, b1, b2, a0, a1, a2;
+    if (tip === 'lp'){ b0 = (1 - c)/2; b1 = 1 - c; b2 = b0; a0 = 1 + al; a1 = -2*c; a2 = 1 - al; }
+    else if (tip === 'hp'){ b0 = (1 + c)/2; b1 = -(1 + c); b2 = b0; a0 = 1 + al; a1 = -2*c; a2 = 1 - al; }
+    else if (tip === 'bp'){ b0 = al; b1 = 0; b2 = -al; a0 = 1 + al; a1 = -2*c; a2 = 1 - al; }
+    else if (tip === 'pk'){ b0 = 1 + al*A; b1 = -2*c; b2 = 1 - al*A; a0 = 1 + al/A; a1 = -2*c; a2 = 1 - al/A; }
+    else if (tip === 'ls'){ q = 2*Math.sqrt(A)*al; b0 = A*((A + 1) - (A - 1)*c + q); b1 = 2*A*((A - 1) - (A + 1)*c); b2 = A*((A + 1) - (A - 1)*c - q); a0 = (A + 1) + (A - 1)*c + q; a1 = -2*((A - 1) + (A + 1)*c); a2 = (A + 1) + (A - 1)*c - q; }
+    else { q = 2*Math.sqrt(A)*al; b0 = A*((A + 1) + (A - 1)*c + q); b1 = -2*A*((A - 1) + (A + 1)*c); b2 = A*((A + 1) + (A - 1)*c - q); a0 = (A + 1) - (A - 1)*c + q; a1 = 2*((A - 1) - (A + 1)*c); a2 = (A + 1) - (A - 1)*c - q; }
+    return [b0/a0, b1/a0, b2/a0, a1/a0, a2/a0];
   }
-  function tepeNorm(x){ var m = 0, k; for (k = 0; k < x.length; k++) m = Math.max(m, Math.abs(x[k])); for (k = 0; k < x.length; k++) x[k] /= m; return x; }
+  /* döngü için dikişsiz süzme: ilk tur yalnız durumu ısıtır */
+  function smSuz(x, ks){
+    ks.forEach(function(k){
+      var x1 = 0, x2 = 0, y1 = 0, y2 = 0, n = x.length, tur, i;
+      for (tur = 0; tur < 2; tur++) for (i = 0; i < n; i++){
+        var v = x[i], y = k[0]*v + k[1]*x1 + k[2]*x2 - k[3]*y1 - k[4]*y2;
+        x2 = x1; x1 = v; y2 = y1; y1 = y; if (tur) x[i] = y;
+      }
+    });
+    return x;
+  }
+  /* küçük oda: dört tarak (içinde sönüm) + iki tüm geçiren, döngüde iki tur */
+  function smOda(x, sr, islak, t60){
+    var n = x.length, cd = [0.0297, 0.0371, 0.0411, 0.0437], ap = [0.005, 0.0017], y = new Float32Array(n), i, j;
+    cd.forEach(function(d, ci){
+      var L = Math.round(d*sr*(1 + 0.013*ci)), b = new Float32Array(L), g = Math.pow(10, -3*d/t60), lp = 0, p = 0, tur;
+      for (tur = 0; tur < 2; tur++) for (i = 0; i < n; i++){
+        var o = b[p]; lp = 0.62*o + 0.38*lp; b[p] = x[i] + g*lp; p = (p + 1) % L; if (tur) y[i] += o/4;
+      }
+    });
+    ap.forEach(function(d){
+      var L = Math.round(d*sr), b = new Float32Array(L), p = 0, g = 0.7, tur, z = new Float32Array(n);
+      for (tur = 0; tur < 2; tur++) for (i = 0; i < n; i++){
+        var bo = b[p], v = y[i] + g*bo, o = bo - g*v; b[p] = v; p = (p + 1) % L; if (tur) z[i] = o;
+      }
+      for (i = 0; i < n; i++) y[i] = z[i];
+    });
+    for (j = 0; j < n; j++) x[j] = (1 - islak)*x[j] + islak*y[j]*2.2;
+    return x;
+  }
+  /* bir tel: olaylar = [{t, m (midi), v (0..1), son (susturma zamanı, s), pp (penanın yeri)}] */
+  function smTel(out, sr, olaylar, o){
+    var NF = out.length, maxN = Math.ceil(sr/25) + 8, d = new Float64Array(maxN), w = 0, R = smRng(o.tohum || 7);
+    var ev = olaylar.map(function(e){ var c = {}; for (var q in e) c[q] = e[q]; if (c.t < 0){ c.t += NF/sr; if (c.son != null) c.son += NF/sr; } return c; }).sort(function(a, b){ return a.t - b.t; }), ei = 0, cur = null;
+    var Ni = 100, C = 0, Sb = 0.5, g = 0.99, apx = 0, apy = 0, exc = null, ek = 0, mut = false, Mp = 0;
+    var tur, i;
+    function hazirla(e){
+      var f = smMidi(e.m), N = sr/f, S = o.parlak != null ? o.parlak : 0.5;
+      S = Math.max(0.08, Math.min(0.5, S + (1 - e.v)*0.12));
+      var ni = Math.floor(N - S - 0.15), fr = N - S - ni; Ni = ni; C = (1 - fr)/(1 + fr); Sb = S;
+      var t60 = o.t60(f), w0 = 2*Math.PI*f/sr, hl = Math.sqrt((1 - S)*(1 - S) + S*S + 2*S*(1 - S)*Math.cos(w0));
+      g = Math.pow(10, -3/(f*t60))/hl; if (g > 0.99995) g = 0.99995;
+      /* uyarım: bir periyot gürültü, vuruş hızına göre koyulaşan alçak geçiren, penanın yerinde tarak */
+      var L = Math.round(N), e1 = new Float64Array(L), lpk = 0.18 + 0.62*(1 - e.v)*(o.yumusak || 1), z = 0, k;
+      for (k = 0; k < L; k++){ z = (1 - lpk)*(R()*2 - 1) + lpk*z; e1[k] = z; }
+      var P = Math.max(1, Math.round((e.pp || 0.13)*N)); exc = new Float64Array(L);
+      for (k = 0; k < L; k++) exc[k] = (e1[k] - (k >= P ? e1[k - P] : 0))*e.v*0.5;
+      ek = 0; mut = false; Mp = o.manyetik ? Math.max(1, Math.round(o.manyetik*N)) : 0;
+      for (k = 0; k < maxN; k++) d[k] *= 0.25;     /* pena eski titreşimi büyük ölçüde susturur */
+    }
+    for (tur = 0; tur < 2; tur++){
+      ei = 0; cur = null;
+      for (i = 0; i < NF; i++){
+        var ts = i/sr;
+        while (ei < ev.length && ev[ei].t <= ts){ cur = ev[ei]; hazirla(cur); ei++; }
+        if (cur && !mut && cur.son != null && ts >= cur.son){
+          mut = true; var t60m = o.susT || 0.06; g = Math.pow(10, -3/(smMidi(cur.m)*t60m)); Sb = 0.5;
+        }
+        var a = d[(w - Ni + maxN) % maxN], b = d[(w - Ni - 1 + maxN) % maxN];
+        var lp = (1 - Sb)*a + Sb*b, v = C*lp + apx - C*apy; apx = lp; apy = v;
+        var x = 0; if (exc && ek < exc.length){ x = exc[ek]; ek++; }
+        var y = x + g*v; d[w] = y;
+        var cik = Mp ? y - d[(w - Mp + maxN) % maxN] : y;
+        w = (w + 1) % maxN;
+        if (tur) out[i] += cik*(o.kazanc || 1);
+      }
+    }
+    return out;
+  }
+  function smNorm(x, tepe){ var m = 0, k; for (k = 0; k < x.length; k++) m = Math.max(m, Math.abs(x[k])); if (m > 0) for (k = 0; k < x.length; k++) x[k] *= (tepe || 1)/m; return x; }
+
+  /* tıngırdatma: akorun tellerine sırayla gecikmeli vuruş (aşağı: kalından inceye, yukarı: inceden kalına, üst teller) */
+  var SM_AKOR = { E:[40, 47, 52, 56, 59, 64], A:[null, 45, 52, 57, 61, 64] };
+  var SM_RITIM = [[0, 'A', 1.0], [0.5, 'A', 0.85], [0.75, 'Y', 0.6], [1.25, 'Y', 0.65], [1.5, 'A', 0.85], [1.75, 'Y', 0.6]];
+  function smGitarOlay(R, sure){
+    var teller = [[], [], [], [], [], []];
+    [['E', 0], ['A', 2]].forEach(function(ak){
+      var ses = SM_AKOR[ak[0]];
+      SM_RITIM.forEach(function(r){
+        var t0 = ak[1] + r[0] + (R() - 0.5)*0.012, sira = r[1] === 'A' ? [0, 1, 2, 3, 4, 5] : [5, 4, 3, 2], ar = 0.008 + R()*0.006;
+        sira.forEach(function(s, j){
+          if (ses[s] == null) return;
+          var v = r[2]*(0.82 + 0.18*R())*(r[1] === 'Y' && j > 2 ? 0.7 : 1);
+          teller[s].push({ t:t0 + j*ar, m:ses[s], v:Math.min(1, v), pp:0.11 + 0.05*R() });
+        });
+      });
+    });
+    teller.forEach(function(l){ l.sort(function(a, b){ return a.t - b.t; }); l.forEach(function(e, k){ var nx = l[k + 1]; if (!nx && e.t > sure - 0.3) e.son = null; }); });
+    return teller;
+  }
+  /* elektro gitar, temiz, doğrudan (DI): manyetiğin yeri + manyetik tepesi + kablo */
+  function smGitarDI(sr, NF){
+    var x = new Float32Array(NF), R = smRng(1234), T = smGitarOlay(R, NF/sr);
+    T.forEach(function(ol, s){ smTel(x, sr, ol, { tohum:100 + s, parlak:0.32, manyetik:0.2, t60:function(f){ return 3.2*Math.pow(82/f, 0.35); }, kazanc:1 }); });
+    smSuz(x, [smBq('hp', 70, 0.7, 0, sr), smBq('pk', 3600, 1.6, 7, sr), smBq('lp', 6500, 0.75, 0, sr)]);
+    return smNorm(x, 1);
+  }
+  /* gitar amfisinin hoparlörü (12 inç kabin) + oda: DI'yı kayda benzetir */
+  function smKabin(x, sr){
+    smSuz(x, [smBq('hp', 85, 0.8, 0, sr), smBq('pk', 120, 1.2, 3, sr), smBq('pk', 2400, 1.4, 3, sr), smBq('lp', 4800, 0.7, 0, sr), smBq('lp', 5200, 0.6, 0, sr)]);
+    return x;
+  }
+  function smGitarKayit(sr, NF){ var x = smGitarDI(sr, NF); smKabin(x, sr); smOda(x, sr, 0.16, 0.5); return smNorm(x, 1); }
+  /* bas gitar: kök notalar, sekizlikler, bir öncekini susturarak */
+  function smBas(sr, NF){
+    var x = new Float32Array(NF), R = smRng(55), ol = [], kal = [[0, 28], [0.5, 28], [0.75, 40], [1.0, 28], [1.5, 28], [1.75, 35], [2, 33], [2.5, 33], [2.75, 45], [3.0, 33], [3.5, 33], [3.75, 31]];
+    kal.forEach(function(k, i){ var nx = kal[(i + 1) % kal.length][0] + (i + 1 === kal.length ? 4 : 0); ol.push({ t:k[0] + (R() - 0.5)*0.008, m:k[1], v:0.75 + 0.2*R(), pp:0.18, son:nx - 0.035 }); });
+    smTel(x, sr, ol, { tohum:77, parlak:0.42, yumusak:1.4, manyetik:0.17, susT:0.05, t60:function(f){ return 3.5; } });
+    smSuz(x, [smBq('hp', 32, 0.7, 0, sr), smBq('pk', 90, 1, 3, sr), smBq('lp', 3200, 0.7, 0, sr)]);
+    smNorm(x, 1); for (var i = 0; i < NF; i++) x[i] = Math.tanh(1.2*x[i]);        /* hafif doğal sıkışma */ smOda(x, sr, 0.05, 0.4); return smNorm(x, 1);
+  }
+  /* akustik gitar, arpej: gövde rezonansları, manyetik yok */
+  function smAkustik(sr, NF){
+    var x = new Float32Array(NF), R = smRng(808), teller = [[], [], [], [], [], []];
+    var arp = [0, 3, 2, 4, 1, 5, 4, 3];
+    [['E', 0], ['A', 2]].forEach(function(ak){
+      var ses = SM_AKOR[ak[0]], sira = ak[0] === 'A' ? [1, 3, 2, 4, 2, 5, 4, 3] : arp;
+      for (var k = 0; k < 8; k++){ var s = sira[k]; teller[s].push({ t:ak[1] + k*0.25 + (R() - 0.5)*0.014, m:ses[s], v:(k % 4 ? 0.62 : 0.85)*(0.85 + 0.15*R()), pp:0.16 }); }
+    });
+    teller.forEach(function(ol, s){ smTel(x, sr, ol, { tohum:300 + s, parlak:0.3, t60:function(f){ return 2.6*Math.pow(82/f, 0.4); } }); });
+    smSuz(x, [smBq('hp', 75, 0.7, 0, sr), smBq('pk', 100, 6, 9, sr), smBq('pk', 205, 5, 6, sr), smBq('pk', 420, 2, 3, sr), smBq('pk', 3000, 1, 2, sr), smBq('lp', 9500, 0.7, 0, sr)]);
+    smNorm(x, 1); smOda(x, sr, 0.18, 0.6); return smNorm(x, 1);
+  }
+  /* davul parçaları */
+  function smBasDavul(x, sr, t0, v, R){
+    var b = Math.round(t0*sr), L = Math.round(0.5*sr), ph = 0, k, n = x.length, lpz = 0;
+    for (k = 0; k < L; k++){
+      var t = k/sr, f = 48 + 120*Math.exp(-t/0.028); ph += 2*Math.PI*f/sr;
+      var s = Math.sin(ph)*Math.exp(-t/0.32), tik = 0;
+      if (k < 0.006*sr){ var nz = R()*2 - 1; tik = (nz - lpz)*0.5*Math.exp(-t/0.0015); lpz = nz; }
+      x[((b + k) % n + n) % n] += v*Math.tanh(1.6*(s + tik));
+    }
+  }
+  function smTrampet(x, sr, t0, v, R){
+    var b = Math.round(t0*sr), L = Math.round(0.35*sr), k, n = x.length, ph1 = 0, ph2 = 0, z = new Float32Array(L);
+    for (k = 0; k < L; k++){ var t = k/sr; ph1 += 2*Math.PI*(185*(1 + 0.15*Math.exp(-t/0.01)))/sr; ph2 += 2*Math.PI*330/sr;
+      z[k] = (0.55*Math.sin(ph1) + 0.3*Math.sin(ph2))*Math.exp(-t/0.06) + 0.9*(R()*2 - 1)*Math.exp(-t/(0.11 + 0.05*v)); }
+    smSuz(z, [smBq('hp', 140, 0.7, 0, sr), smBq('pk', 4500, 0.8, 4, sr), smBq('lp', 11000, 0.7, 0, sr)]);
+    for (k = 0; k < L; k++) x[((b + k) % n + n) % n] += v*z[k];
+  }
+  var SM_HAT = null;
+  function smHihat(x, sr, t0, v, acik){
+    var L = Math.round((acik ? 0.45 : 0.09)*sr), k, n = x.length, b = Math.round(t0*sr);
+    if (!SM_HAT || SM_HAT.sr !== sr){
+      var HL = Math.round(0.45*sr), h = new Float32Array(HL), oran = [2, 3, 4.16, 5.43, 6.79, 8.21], f0 = 41;
+      for (k = 0; k < HL; k++){ var s = 0; oran.forEach(function(r){ s += (Math.sin(2*Math.PI*f0*r*k/sr*7.3) > 0 ? 1 : -1); }); h[k] = s/6; }
+      smSuz(h, [smBq('bp', 10000, 0.9, 0, sr), smBq('hp', 7000, 0.7, 0, sr)]); SM_HAT = { sr:sr, h:h };
+    }
+    var tau = acik ? 0.16 : 0.028;
+    for (k = 0; k < L; k++) x[((b + k) % n + n) % n] += v*1.8*SM_HAT.h[k]*Math.exp(-k/sr/tau);
+  }
+  /* davul seti: 1 ve 3'te bas davul (+3'ün "ve"si), 2 ve 4'te trampet, sekizlik hi-hat */
+  function smDavul(sr, NF, parca){
+    var x = new Float32Array(NF), R = smRng(2026), bar, i;
+    for (bar = 0; bar < 2; bar++){
+      var b0 = bar*2, j = function(){ return (R() - 0.5)*0.006; };
+      if (!parca || parca === 'bas'){ [0, 1.0, 1.25].forEach(function(t, k){ smBasDavul(x, sr, b0 + t + j(), k === 2 ? 0.7 : 1, R); }); if (bar) smBasDavul(x, sr, b0 + 1.75 + j(), 0.6, R); }
+      if (!parca || parca === 'tra'){ [0.5, 1.5].forEach(function(t){ smTrampet(x, sr, b0 + t + j(), 1, R); }); if (parca === 'tra'){ smTrampet(x, sr, b0 + 1.125 + j(), 0.25, R); smTrampet(x, sr, b0 + 1.875 + j(), 0.3, R); } }
+      if (!parca) for (i = 0; i < 8; i++) smHihat(x, sr, b0 + i*0.25 + j(), (i % 2 ? 0.45 : 0.75)*(0.85 + 0.15*R()), bar === 1 && i === 7);
+    }
+    smNorm(x, 1); smOda(x, sr, parca === 'bas' ? 0.04 : 0.14, 0.45); return smNorm(x, 1);
+  }
+  /* yankı yanıtı: amfi odası (canlı grafikte, kırpmadan sonra) */
+  function smOdaIR(ac, sure){
+    var sr = ac.sampleRate, L = Math.round(sure*sr), ir = ac.createBuffer(2, L, sr), c, k, R = smRng(31);
+    for (c = 0; c < 2; c++){ var d = ir.getChannelData(c), lp = 0; for (k = 0; k < L; k++){ var t = k/sr, n = R()*2 - 1; lp = 0.55*n + 0.45*lp; d[k] = lp*0.35*Math.exp(-t/(sure/6.9))*(t < 0.008 ? t/0.008 : 1); } }
+    return ir;
+  }
+
+  function tepeNorm(x){ return smNorm(x, 1); }
   function sinyaller(){
     return sakla('sin', function(){
-      var akor = new Float32Array(NS), bas = new Float32Array(NS), zil = new Float32Array(NS), t, k;
-      [0, 1, 2, 3].forEach(function(t0){ [82.41, 123.47, 164.81, 207.65, 246.94, 329.63].forEach(function(f, s){ kopar(akor, f, t0 + 0.01 + s*0.018, 1, 0.4985); }); });
-      for (k = 0; k < 8; k++) kopar(bas, k % 4 < 2 ? 41.2 : 55, k*0.5, 1, 0.4995);
-      var R = rng(99), onceki = 0;
-      for (k = 0; k < 16; k++){ var b0 = Math.round(k*0.25*SR), ag = k % 2 ? 0.6 : 1; for (t = 0; t < SR*0.12; t++){ var n = R()*2 - 1, hp = n - onceki; onceki = n; zil[(b0 + t) % NS] += ag*hp*Math.exp(-t/(SR*0.025)); } }
-      return { akor:tepeNorm(akor), bas:tepeNorm(bas), zil:tepeNorm(zil) };
+      var akor = smGitarKayit(SR, NS), bas = smBas(SR, NS), zil = smDavul(SR, NS), sarki = new Float32Array(NS), k;
+      for (k = 0; k < NS; k++) sarki[k] = 0.42*akor[k] + 0.36*bas[k] + 0.5*zil[k];
+      return { akor:akor, bas:bas, zil:zil, sarki:smNorm(sarki, 1) };
     });
   }
+  function preKaynak(k){
+    return sakla('pk' + k, function(){
+      if (k === 'tra') return smDavul(SR, NS, 'tra');
+      if (k === 'dav') return smDavul(SR, NS, 'bas');
+      return sakla('aku', function(){ return smAkustik(SR, NS); });
+    });
+  }
+  var GURB = null;
+  function gurultu(){ if (!GURB){ var R = smRng(4242), k; GURB = new Float32Array(NS); for (k = 0; k < NS; k++) GURB[k] = (R() + R() + R() - 1.5)*2; } return GURB; }
   function mixKaz(i){ return dbKat(S.mG[i]); }
   function mixToplam(){
     var Sg = sinyaller(), g0 = mixKaz(0)*KANAL[0].tepe, g1 = mixKaz(1)*KANAL[1].tepe, g2 = mixKaz(2)*KANAL[2].tepe, bol = S.mPas ? 1/4 : 1;
@@ -1350,7 +1607,7 @@
   }
   function drawMix(w, h){
     var pad = 16*K.fs, dar = w < 760, top = 34*K.fs, M = mixToplam(), kirp = M.tepe > SAL, pas = S.mPas, KR = [C.cos, C.arc, C.ink2];
-    sahneBaslik(w, 'MİKSER  ·  ' + (pas ? 'pasif (yalnız dirençler)' : 'op-amp toplayıcı') + '  ·  akor ' + ayarT(S.mG[0]) + ', bas ' + ayarT(S.mG[1]) + ', zil ' + ayarT(S.mG[2]) + '  ·  ±15 V',
+    sahneBaslik(w, 'MİKSER  ·  ' + (pas ? 'pasif (yalnız dirençler)' : 'op-amp toplayıcı') + '  ·  gitar ' + ayarT(S.mG[0]) + ', bas ' + ayarT(S.mG[1]) + ', davul ' + ayarT(S.mG[2]) + '  ·  ±15 V',
       kirp ? 'toplam kırpılıyor' : 'toplam tepe ' + kis(M.tepe, 1) + ' V', kirp ? C.arc : C.sin, kirp ? 'kırpılıyor' : kis(M.tepe, 1) + ' V');
     var P = yerlesim(dar, top, pad, w, h, dar ? [0.40, 0.22] : [0.52, 0.22, 0.64, 0.58]), P1 = P[0], P2 = P[1], P3 = P[2];
     frame(P1[0], P1[1], P1[2], P1[3]);
@@ -1374,7 +1631,7 @@
       tel([[xb, ys[0]], [xb, yfb], [xon, yfb], [xon, cy]], C.ink2); noktaB(xon, cy);
       dirYatay((xb + xon)/2, yfb, Math.min(50*K.fs, (xon - xb)*0.4), C.sin, false); txt('Rf 10 kΩ', (xb + xon)/2, yfb - 14*K.fs, C.sin, 7.5, 'center', MONO, 600);
       tel([o.art, [o.art[0] - 12*K.fs, o.art[1]], [o.art[0] - 12*K.fs, o.art[1] + 10*K.fs]], C.ink2); toprak(o.art[0] - 12*K.fs, o.art[1] + 10*K.fs);
-      tel([[xon, cy], [xo, cy]], kirp ? C.arc : C.sin);
+      tel([o.o, [xo, cy]], kirp ? C.arc : C.sin);
       chip(dar ? '≈ 0 V' : 'sanal toprak ≈ 0 V', xb + (dar ? 26 : 44)*K.fs, ys[2] + 18*K.fs, C.cos, 7.5, 600);
       uc(xo, cy, 'çıkış', true);
     } else {
@@ -1385,9 +1642,9 @@
     txt(sig(pas ? 'pasif karıştırmada her kanal ötekilerle paylaşılır: ≈ −12 dB kayıp, sonra yeniden yükseltmek gerekir' : 'her kanalın akımı eksi girişte toplanır; o nokta 0 V’ta kaldığı için kanallar birbirini görmez',
       pas ? 'pasif: ≈ −12 dB' : 'kanallar birbirini görmez', P1[2] - 24*K.fs, 8.5), P1[0] + P1[2]/2, P1[1] + P1[3] - 11*K.fs, C.ink3, 8.5, 'center', MONO);
     sayiPanel(P2, dar ? 'SAYILAR' : 'SAYILAR  ·  kanallar 0 dB’de 3 / 3 / 2 V tepe', [
-      ['akor', ayarT(S.mG[0]), KR[0]],
+      ['gitar', ayarT(S.mG[0]), KR[0]],
       ['bas', ayarT(S.mG[1]), KR[1]],
-      ['zil', ayarT(S.mG[2]), KR[2]],
+      ['davul', ayarT(S.mG[2]), KR[2]],
       ['toplam tepe', kis(M.tepe, 2) + ' V', kirp ? C.arc : C.sin],
       ['çıkışın sınırı', '±13,5 V', C.ink2],
       ['eksi girişin gerilimi', pas ? '—' : '≈ ' + vT(Math.min(M.tepe, SAL)/1e5), C.cos, pas ? '—' : '≈ 0']
@@ -1440,7 +1697,7 @@
     var xa = art[0] - 12*K.fs, yt2 = art[1] - 46*K.fs; noktaB(xa, art[1]); tel([[xa, art[1]], [xa, yt2]], C.ink2); dirDik(xa, art[1] - 24*K.fs, 22*K.fs, C.cos, false); chip('0 V', xa, yt2 - 6*K.fs, C.ink3, 7.5, 600);
     var yfb = eks[1] + s0*1.3, xon = o.o[0] + 16*K.fs, xe = eks[0] - 12*K.fs;
     tel([[xe, eks[1]], [xe, yfb], [xon, yfb], [xon, cy]], C.ink2); noktaB(xe, eks[1]); noktaB(xon, cy); dirYatay((xe + xon)/2, yfb, Math.min(40*K.fs, (xon - xe)*0.5), C.cos, false);
-    tel([[xon, cy], [xo, cy]], C.sin); uc(xo, cy, 'çıkış', true);
+    tel([o.o, [xo, cy]], C.sin); uc(xo, cy, 'çıkış', true);
     if (!dar) txt(den ? 'dört eşit direnç (10 kΩ)' : 'soğuk giriş toprakta', (xR + xon)/2, yfb + 18*K.fs, C.ink3, 7.5, 'center', MONO);
     txt(sig(den ? 'fark yükselteci sıcak − soğuk alır: ses iki kat, uğultu sıfıra yakın' : 'uğultu doğrudan sinyal teline biniyor; çıkışta olduğu gibi duruyor',
       den ? 'uğultu çıkarılıyor' : 'uğultu kalıyor', P1[2] - 24*K.fs, 8.5), P1[0] + P1[2]/2, P1[1] + P1[3] - 11*K.fs, den ? C.ink3 : C.arc, 8.5, 'center', MONO);
@@ -1584,8 +1841,14 @@
   var AC = null, sKaz = null, kay = null, kayKaz = null, caliyor = false, sesZ = 0;
   function sesTampon(){
     var Sg = sinyaller(), ab = AC.createBuffer(1, NS, SR), d = ab.getChannelData(0), k;
-    if (S.mode === 'mix'){ var M = mixToplam(); for (k = 0; k < NS; k++) d[k] = 0.8*sinirla(M.y[k], SAL)/9; }
-    else { var E = denYapi(), nb = 1 + 1.6*E.kalan; for (k = 0; k < NS; k++) d[k] = 0.7*(Sg.akor[k] + E.kalan*hum(k/SR))/nb; }
+    if (S.mode === 'mix'){ var M = mixToplam(); for (k = 0; k < NS; k++) d[k] = 0.85*sinirla(M.y[k], SAL)/SAL; }
+    else if (S.mode === 'den'){ var E = denYapi(), nb = 1 + 1.6*E.kalan; for (k = 0; k < NS; k++) d[k] = 0.6*(Sg.sarki[k] + E.kalan*hum(k/SR))/nb; }
+    else {
+      /* preamp : tepe = cik (dBu), gurultu = gur (dBu, RMS); A/D 0 dBFS = +18 dBu. Dinletme tepeyi -12 dBFS'e getirir, gurultu +30 dB buyutulur. */
+      var P = preamp(S.pKay, S.pG, S.pPad), x = preKaynak(S.pKay), N = gurultu(), sg = Math.pow(10, (P.cik - ADC_TEPE)/20), gr = Math.pow(10, (P.gur - ADC_TEPE + 30)/20);
+      var mk = 0.25/Math.min(sg, 1.6);
+      for (k = 0; k < NS; k++){ var v = sg*x[k] + gr*N[k]; v = Math.max(-1, Math.min(1, v)); d[k] = Math.max(-1, Math.min(1, v*mk)); }
+    }
     return ab;
   }
   function sesGuncel(){
@@ -1603,6 +1866,7 @@
     }, 50);
   }
   function sesAc(){
+    if (window.OA23serit) window.OA23serit.dur();
     try {
       if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
       if (AC.state === 'suspended') AC.resume();
@@ -1616,6 +1880,7 @@
       var k2 = kay; setTimeout(function(){ try { if (k2) k2.stop(); } catch(e){} }, 250); } catch(e){}
     kay = null; kayKaz = null; caliyor = false; clearTimeout(sesZ);
   }
+  window.OA23 = { SR:SR, sinyaller:sinyaller, tonYanit:tonYanit, durdur:function(){ if (caliyor){ sesKapat(); sync(); } } };
   function drawBoard(){
     var g = sized(board); if (!g) return;
     ctx = g.c;
@@ -1655,7 +1920,7 @@
     } else {
       var o = preamp(S.pKay, S.pG, S.pPad);
       ro.innerHTML = cell('kazanç', kis(S.pG, 0) + ' dB', 'v-sin') + cell('tepe', (o.dbfs > 0 ? '+' : '') + kis(o.dbfs, 1) + ' dBFS', o.kirp ? 'v-arc' : 'v-sin') + cell('S/G', o.kirp ? '—' : kis(o.snr, 0) + ' dB', '');
-      fPG.value = S.pG; yaz('v-pg', kis(S.pG, 0) + ' dB'); mark('#gPK', 'k', S.pKay); dugme('b-ppad', S.pPad, 'PAD −20 dB: açık', 'PAD: kapalı');
+      fPG.value = S.pG; yaz('v-pg', kis(S.pG, 0) + ' dB'); mark('#gPK', 'k', S.pKay); dugme('b-ppad', S.pPad, 'PAD −20 dB: açık', 'PAD: kapalı'); dugme('b-pdinle', caliyor, 'Durdur', 'Dinle');
       yaz('p-note', 'Değerler temsilî: iyi bir mikrofon preamp’ı (EIN −128 dBu), ≈ 110 dB dinamik aralıklı bir ses kartı, 2 mV/Pa bir dinamik mikrofon. Bu preamp’ın en küçük kazancı 20 dB.');
     }
     nerSync(); tabloSec();
@@ -1721,73 +1986,62 @@
   var fDH = document.getElementById('f-dhum');
   fDH.addEventListener('input', function(){ S.dHum = +fDH.value; sync(); render(); sesGuncel(); });
   dinle('b-ddinle');
+  dinle('b-pdinle');
   /* sahne 3 */
   var fTB = document.getElementById('f-tbas'), fTT = document.getElementById('f-ttiz');
   fTB.addEventListener('input', function(){ S.tBas = +fTB.value; sync(); render(); });
   fTT.addEventListener('input', function(){ S.tTiz = +fTT.value; sync(); render(); });
   /* sahne 4 */
   var fPG = document.getElementById('f-pg');
-  fPG.addEventListener('input', function(){ S.pG = +fPG.value; sync(); render(); });
-  group('gPK', Object.keys(KAYNAKLAR).map(function(k){ return [KAYNAKLAR[k].ad.split(' (')[0], k, 'k']; }), function(v){ S.pKay = v; });
-  document.getElementById('b-ppad').addEventListener('click', function(){ S.pPad = !S.pPad; sync(); render(); });
+  fPG.addEventListener('input', function(){ S.pG = +fPG.value; sync(); render(); sesGuncel(); });
+  group('gPK', Object.keys(KAYNAKLAR).map(function(k){ return [KAYNAKLAR[k].kisa, k, 'k']; }), function(v){ S.pKay = v; });
+  document.getElementById('b-ppad').addEventListener('click', function(){ S.pPad = !S.pPad; sync(); render(); sesGuncel(); });
 
   /* ================= DERS ADIMLARI ================= */
   var STEPS = [
     { t:'Üç kanal, bir çıkış',
-      b:'<b>Mikser</b> sahnesinde <b>Dinle</b>’ye basın. Akor, bas ve zil üç ayrı kanal; her birinin bir fader’ı var. Her kanal kendi direnciyle op-amp’ın ' +
+      b:'<b>Mikser</b> sahnesinde <b>Dinle</b>’ye basın. Gitar, bas ve davul üç ayrı kanal; her birinin bir fader’ı var. Her kanal kendi direnciyle op-amp’ın ' +
         '<b>eksi girişine</b> akım gönderiyor, akımlar orada toplanıyor. Fader bir kanalın direncini değiştiriyor: kazanç = Rf ÷ Rin.',
       ap:{ mode:'mix', mG:[0, -6, -10], mPas:false } },
     { t:'Tepeler toplanmaz',
-      b:'Üç fader’ı da <b>0 dB</b> yapın. Kanalların tepeleri 3 + 3 + 2 = 8 V ama toplamın tepesi yalnızca <b>4,55 V</b>: tepeler aynı anda gelmiyor. ' +
-        'Grafikte renkli bantlar kanallar, kalın çizgi toplam.',
+      b:'Üç fader’ı da <b>0 dB</b> yapın. Kanalların tepeleri 3 + 3 + 2 = 8 V ama toplamın tepesi yalnızca <b>≈ 5,1 V</b>: gitarın, basın ve davulun tepeleri aynı anda gelmiyor. ' +
+        '“Toplam” grafiğinde renkli bantlar kanallar, kalın çizgi toplam.',
       ap:{ mode:'mix', mG:[0, 0, 0], mPas:false } },
     { t:'Toplam da kırpılır',
-      b:'Üç fader’ı <b>+10 dB</b>’e çıkarın. Her kanal tek başına rahat, ama toplam <b>14,4 V</b> istiyor ve ±13,5 V’ta kesiliyor. Mikserin “mix bus”ı da bir op-amp: ' +
-        'fader’ları hep birlikte yukarı itmek yerine birkaçını kısmak doğru çözüm. Dinleyin.',
+      b:'Üç fader’ı <b>+10 dB</b>’e çıkarın. Her kanal tek başına rahat, ama toplam <b>≈ 16 V</b> istiyor ve ±13,5 V’ta kesiliyor. Dinleyin: en çok davul vuruşları ezilir. ' +
+        'Mikserin “mix bus”ı da bir op-amp: fader’ları hep birlikte yukarı itmek yerine birkaçını kısmak doğru çözüm.',
       ap:{ mode:'mix', mG:[10, 10, 10], mPas:false } },
     { t:'Sanal toprak',
       b:'Eksi girişin gerilimine bakın: birkaç <b>mikrovolt</b>. Op-amp o noktayı 0 V’ta tutuyor (sanal toprak). Bu yüzden bir kanalın fader’ı ötekinin sesini ' +
         'değiştirmiyor: her kanal 0 V’luk bir noktaya akım gönderiyor, başka kanalların varlığını hiç görmüyor.',
       ap:{ mode:'mix', mG:[0, -6, -10], mPas:false } },
-    { t:'Op-amp’sız karıştırmak',
-      b:'<b>Pasif karıştırma</b>’ya basın: yalnızca dirençler, arkada 10 kΩ’luk bir amfi girişi. Aynı fader’larla toplam <b>1,14 V</b>: dörtte biri, <b>−12 dB</b>. ' +
-        'Pasif karıştırıcılar bu kaybı sonradan bir preamp’la geri almak zorunda; o preamp da gürültü ekler.',
-      ap:{ mode:'mix', mG:[0, 0, 0], mPas:true } },
     { t:'Dengesiz kabloda uğultu',
       b:'<b>Dengeli giriş</b> sahnesi, <b>Dengesiz</b>, <b>Dinle</b>. Kablonun yanında bir elektrik kablosu ya da dimmer var; sinyal teline −10 dB’lik 50 Hz uğultu biniyor. ' +
-        'Uğultu sinyalle aynı telde: çıkışta da −10 dB. Geri almanın yolu yok.',
+        'Uğultu müzikle aynı telde: çıkışta da −10 dB. Geri almanın yolu yok.',
       ap:{ mode:'den', dDen:false, dTol:1e-3, dHum:-10 } },
     { t:'Dengeli: fark alınınca',
-      b:'<b>Dengeli</b>’ye basın. Sinyal iki telde ters işaretli (sıcak +, soğuk −), uğultu ise iki tele <b>aynı</b> biniyor. Fark yükselteci sıcak − soğuk alıyor: ' +
-        'sinyal iki kat, uğultu sıfıra yakın. Dirençler %0,1 uyumlu: ret <b>54 dB</b>, çıkışta uğultu <b>−64 dB</b>. Dinleyin.',
+      b:'<b>Dengeli</b>’ye basın. Müzik iki telde ters işaretli (sıcak +, soğuk −), uğultu ise iki tele <b>aynı</b> biniyor. Fark yükselteci sıcak − soğuk alıyor: ' +
+        'müzik iki kat, uğultu sıfıra yakın. Dirençler %0,1 uyumlu: ret <b>54 dB</b>, çıkışta uğultu <b>−64 dB</b>. Kablonun içi “Dengeli kablonun içi” bölümünde üç boyutlu.',
       ap:{ mode:'den', dDen:true, dTol:1e-3, dHum:-10 } },
     { t:'Dirençlerin uyumu',
-      b:'Direnç uyumunu <b>%1</b> yapın: ret 34 dB, uğultu −44 dB (duyuluyor). <b>%5</b>’te ret yalnızca 20 dB. <b>%0,01</b>’de 73 dB. İyi dengeli girişler ' +
+      b:'Direnç uyumunu <b>%1</b> yapın: ret 34 dB, uğultu −44 dB (dinlerken duyuluyor). <b>%5</b>’te ret yalnızca 20 dB. İyi dengeli girişler ' +
         'bu yüzden eşleştirilmiş dirençler ya da hazır “dengeli alıcı” entegreleri kullanır.',
       ap:{ mode:'den', dDen:true, dTol:1e-2, dHum:-10 } },
-    { t:'Bas düğmesi',
-      b:'<b>Aktif ton</b> sahnesinde bası <b>+15 dB</b> yapın. 50 Hz’te +13 dB, 100 Hz’te +9,9 dB, 1 kHz’te yalnızca +0,5 dB: kapasitörler bas pot’unun yalnızca alçak frekanslarda ' +
-        'etkili olmasını sağlıyor. İki pot da op-amp’ın geri beslemesinde; pot ortadayken yanıt düz.',
-      ap:{ mode:'ton', tBas:15, tTiz:0 } },
-    { t:'Tiz düğmesi',
-      b:'Tizi <b>−15 dB</b> yapın: 10 kHz’te −14,7 dB, 1 kHz’te −7,1 dB, 300 Hz’te yalnızca −1,5 dB. Tiz rafı geniş ve yumuşak; bas bölgesine dokunmuyor. ' +
-        'Bas yükseltilmiş, tiz kısılmış: iki düğme birbirini bozmuyor. Gitar amfilerinin pasif ton yığınıyla fark: orada düğmeler birbirine karışır ve her ayar biraz sinyal kaybettirir.',
-      ap:{ mode:'ton', tBas:15, tTiz:-15 } },
     { t:'Preamp: doğru kazanç',
-      b:'<b>Preamp</b> sahnesi, kaynak <b>şarkı</b> (yakın, −40 dBu tepe), kazanç <b>46 dB</b>. Tepeler ses kartında <b>−12 dBFS</b>: iyi bölge. Sinyal / gürültü 88 dB. ' +
-        'Alttaki grafik zinciri gösteriyor: kalın çizgi tepeler, ince çizgi gürültü tabanı.',
+      b:'<b>Mikrofon preamp’ı</b> sahnesi, kaynak 15 cm’den bir <b>akustik gitar</b> (−40 dBu tepe), kazanç <b>46 dB</b>. Tepeler ses kartında <b>−12 dBFS</b>: iyi bölge. Sinyal / gürültü 88 dB. ' +
+        '<b>Dinle</b>’ye basın: gitar temiz, arkada çok hafif bir hışırtı. Zincir grafiğinde kalın çizgi tepeler, ince çizgi gürültü tabanı.',
       ap:{ mode:'pre', pKay:'sar', pG:46, pPad:false } },
     { t:'Az kazanç, çok kazanç',
-      b:'Kazancı <b>20 dB</b>’e indirin: tepeler −38 dBFS; sinyal ses kartının kendi gürültüsüne yaklaşıyor, S/G 72 dB’e düşüyor (sonradan DAW’da yükseltmek bunu geri getirmez). ' +
-        '<b>60 dB</b>’e çıkarın: tepeler +2 dBFS, <b>kırpılıyor</b>. Doğru ayar ikisinin arası.',
+      b:'Kazancı <b>20 dB</b>’e indirin: tepeler −38 dBFS; sinyal ses kartının kendi gürültüsüne yaklaşıyor, S/G 72 dB’e düşüyor. Dinleyin: hışırtı belirginleşti (sonradan DAW’da ' +
+        'yükseltmek bunu geri getirmez). <b>60 dB</b>’e çıkarın: tepeler +2 dBFS, en güçlü vuruşlar <b>kırpılıyor</b>. Doğru ayar ikisinin arası.',
       ap:{ mode:'pre', pKay:'sar', pG:60, pPad:false } },
     { t:'PAD',
       b:'Kaynak <b>trampet</b> (yakın, −6 dBu tepe). Bu preamp’ın en küçük kazancı 20 dB: tepeler −4 dBFS, sınırda. <b>PAD</b>’i açın: sinyal preamp’tan önce 20 dB kısılıyor, ' +
-        'kazanç 32 dB ile tepeler −12 dBFS. Bas davul içine konmuş bir kondenserde PAD şart.',
+        'kazanç 32 dB ile tepeler −12 dBFS. Bas davulun içine konmuş bir kondenserde PAD şart.',
       ap:{ mode:'pre', pKay:'tra', pG:32, pPad:true } },
     { t:'Sessiz kaynak',
-      b:'Kaynak <b>konuşma</b> (30 cm, −66 dBu). Kazanç 70 dB ile tepeler −14 dBFS, ama S/G yalnızca <b>62 dB</b>: bu kez sınır preamp’ın kendi gürültüsü (EIN). ' +
-        'Kazanç düğmesi bunu düzeltemez; çözüm mikrofona <b>yaklaşmak</b> ya da daha duyarlı bir mikrofon (kondenser).',
+      b:'Kaynak 1 m’den hafif çalınan bir <b>akustik gitar</b> (−66 dBu). Kazanç 70 dB ile tepeler −14 dBFS, ama S/G yalnızca <b>62 dB</b>: bu kez sınır preamp’ın kendi gürültüsü (EIN). ' +
+        'Dinleyin: hışırtı açıkça duyuluyor. Kazanç düğmesi bunu düzeltemez; çözüm mikrofona <b>yaklaşmak</b> (15 cm’de S/G 88 dB) ya da daha duyarlı bir mikrofon.',
       ap:{ mode:'pre', pKay:'kon', pG:70, pPad:false } }
   ];
   var si = 0;
@@ -1814,39 +2068,38 @@
       e:'Her kanal kendi direnciyle eksi girişe akım gönderir; akımlar orada toplanır ve geri besleme direnci üzerinden çıkışa dönüşür.' },
     { q:'“Sanal toprak” ne demektir?', o:['Gerçek bir toprak bağlantısı','Op-amp’ın geri beslemeyle 0 V’ta tuttuğu, ama toprağa bağlı olmayan nokta','Kablonun ekranı','Pilin eksi ucu'], c:1,
       e:'Artı giriş toprakta, op-amp iki girişi eşit tutar: eksi giriş de ≈ 0 V olur. Bu yüzden kanallar birbirini görmez.' },
-    { q:'Kanal kazancı Rf ÷ Rin ise, Rf = 10 kΩ ve Rin = 5 kΩ olan kanalın kazancı nedir?', o:['× 0,5','× 2 (+6 dB)','× 5','× 15'], c:1,
-      e:'10 ÷ 5 = 2, yani +6 dB. Rin büyüdükçe kanal kısılır.' },
     { q:'Üç kanal da 0 dB’deyken toplamın tepesi neden kanal tepelerinin toplamından (8 V) küçüktür?', o:['Op-amp zayıf olduğu için','Kanalların tepeleri aynı anda gelmez','Dirençler ısındığı için','Fader’lar yanlış'], c:1,
-      e:'Farklı sesler farklı anlarda tepe yapar; bu sayfada toplam tepe 4,55 V.' },
-    { q:'Pasif karıştırmanın (yalnız dirençler) dezavantajı nedir?', o:['Hiç yoktur','Seviye kaybı (burada −12 dB); sonra yeniden yükseltmek gürültü ekler','Sesi ters çevirir','Kanallar karışmaz'], c:1,
-      e:'Dirençler sinyali paylaştırır; op-amp olmadan kaybı geri kazanmak için bir preamp gerekir.' },
+      e:'Gitar, bas ve davul farklı anlarda tepe yapar; bu sayfada toplam tepe ≈ 5,1 V.' },
+    { q:'Kanal şeridindeki bas düğmesi neden orta frekansları çok az etkiler?', o:['Pot küçük olduğu için','Bas pot’u kapasitörlerle yalnız alçak frekanslarda etkin kalır','Op-amp ortaları süzer','Tiz düğmesi ortaları korur'], c:1,
+      e:'Kapasitörlerin direnci frekansla değişir: bas ağı yüksek frekanslarda devre dışı kalır. Bas +15 dB’de 100 Hz ≈ +10 dB, 1 kHz yalnızca +0,5 dB.' },
     { q:'Dengeli bir kabloda uğultu neden iki tele eşit biner?', o:['Teller farklı renkli olduğu için','İki tel aynı yoldan, birbirine sarılı gittiği için uğultuyu aynı alır','Ekran uğultuyu iki kat artırdığı için','Uğultu yalnız soğuk tele biner'], c:1,
       e:'Aynı alanın içindeki iki yakın tele aynı gerilim biner. Fark yükselteci ise yalnızca iki tel arasındaki farka bakar.' },
     { q:'Fark yükselteci neyi çıkışa verir?', o:['İki telin toplamını','Sıcak − soğuk farkını','Yalnız sıcak teli','Yalnız uğultuyu'], c:1,
-      e:'Sinyal (+s/2 ve −s/2) farkta iki kat olur; iki telde aynı olan uğultu farkta kaybolur.' },
+      e:'Müzik (sıcakta +, soğukta −) farkta iki kat olur; iki telde aynı olan uğultu farkta kaybolur.' },
     { q:'Fark yükseltecinin dirençleri %1 uyumlu olursa ret yaklaşık ne olur (kazanç 1)?', o:['90 dB','54 dB','34 dB','0 dB'], c:2,
       e:'Ret ≈ (1 + kazanç) ÷ (4 × tolerans) = 2 ÷ 0,04 = 50 → 34 dB. %0,1’de 54 dB.' },
-    { q:'Baxandall ton devresinde bas düğmesi neden orta frekansları çok az etkiler?', o:['Pot küçük olduğu için','Kapasitörler bas pot’unu yalnız alçak frekanslarda etkin kılar','Op-amp ortaları süzer','Tiz düğmesi ortaları korur'], c:1,
-      e:'Kapasitörlerin direnci frekansla değişir: bas ağı yüksek frekanslarda devre dışı kalır. Bu sayfada bas +15 dB’de 1 kHz yalnızca +0,5 dB.' },
     { q:'Kayıtta tepelerin ses kartında nerede olması önerilir?', o:['Tam 0 dBFS’te','−18 ile −6 dBFS arasında','−60 dBFS civarında','Önemi yok'], c:1,
       e:'Gürültüden yeterince uzak, bir sonraki yüksek sesin kırpılmayacağı kadar da 0 dBFS’ten aşağıda.' },
     { q:'Preamp kazancı çok az bırakılıp ses sonradan DAW’da yükseltilirse ne olur?', o:['Hiçbir şey','Ses kartının kendi gürültüsü de yükselir: S/G düşer','Ses kırpılır','Ses daha net olur'], c:1,
-      e:'Bu sayfada şarkı 20 dB kazançla −38 dBFS; S/G 88 yerine 72 dB. Gürültü kayda girdikten sonra ayrılamaz.' },
+      e:'Bu sayfada yakın gitar 20 dB kazançla −38 dBFS; S/G 88 yerine 72 dB. Gürültü kayda girdikten sonra ayrılamaz.' },
     { q:'PAD düğmesi ne işe yarar?', o:['Kazancı artırır','Çok yüksek kaynaklarda sinyali preamp’tan önce (≈ 20 dB) kısar','Phantom gücü açar','Tizleri keser'], c:1,
       e:'Preamp’ın en küçük kazancı bile fazla geliyorsa (yakın davul, bas davul içi) PAD kırpmayı önler.' }
   ];
+  var QPOS = [1, 3, 0, 2, 2, 0, 3, 1, 0, 2];
+  function qSira(q, i){ var n = q.o.length, h = QPOS[i % QPOS.length] % n, d = [], k; for (k = 0; k < n; k++) if (k !== q.c) d.push(k); d.splice(h, 0, q.c); return d; }
   var qi = 0, qok = 0, qDone = [];
   var qT = document.getElementById('q-text'), qO = document.getElementById('q-opts'),
       qE = document.getElementById('q-exp'), qC = document.getElementById('q-count'), qN = document.getElementById('q-next');
   function renderQ(){
     var q = QS[qi];
     qT.textContent = (qi+1)+'. '+q.q; qE.textContent = ''; qO.innerHTML = '';
-    q.o.forEach(function(o, k){
-      var b = document.createElement('button'); b.type='button'; b.textContent = o;
+    var ord = qSira(q, qi);
+    ord.forEach(function(k){
+      var b = document.createElement('button'); b.type='button'; b.textContent = q.o[k];
       b.addEventListener('click', function(){
         Array.prototype.forEach.call(qO.children, function(x){ x.disabled = true; });
         b.classList.add(k === q.c ? 'correct' : 'wrong');
-        if (k !== q.c) qO.children[q.c].classList.add('correct');
+        if (k !== q.c) qO.children[ord.indexOf(q.c)].classList.add('correct');
         qE.innerHTML = q.e;
         if (!qDone[qi]){ qDone[qi] = true; if (k === q.c) qok++; }
         qC.textContent = qok+' / '+qDone.filter(Boolean).length+' doğru';
@@ -1861,3 +2114,1052 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 })();
 </script>
+<script>
+(function(){
+/* ================= 3B : bu sayfanin temasina uyarlayici ================= */
+var TAU = Math.PI*2, root = document.documentElement;
+var mqSlow = window.matchMedia('(prefers-reduced-motion: reduce)');
+function $(id){ return document.getElementById(id); }
+var C = {}, K = { fs:1, lw:1 };
+function ebRenk(){
+  var s = getComputedStyle(root);
+  ['ground','ink','ink-2','ink-3','line','line-2','sin','cos','arc','brass','panel','panel-2','ok','no'].forEach(function(k){ C[k] = s.getPropertyValue('--'+k).trim(); });
+  var proj = root.getAttribute('data-mode') === 'proj';
+  K.fs = proj ? 1.24 : 1; K.lw = proj ? 1.5 : 1;
+}
+function isDarkNow(){
+  if(root.getAttribute('data-mode') === 'proj') return false;
+  var a = root.getAttribute('data-theme');
+  return a === 'dark' || (!a && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function setFont(ctx, px, w, sans){ ctx.font = (w||500)+' '+Math.max(9, Math.round(px))+'px '+(sans ? '"IBM Plex Sans",system-ui,sans-serif' : '"IBM Plex Mono",ui-monospace,monospace'); }
+function nf(v, d){ d = d === undefined ? 2 : d; var r = Number(v.toFixed(d)); if(r === 0) r = 0; return r.toFixed(d).replace('-','−').replace('.',','); }
+function label(ctx, t, x, y, col, px, al){ setFont(ctx, px*K.fs, 500); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(t, x, y); }
+ebRenk();
+new MutationObserver(ebRenk).observe(root, {attributes:true, attributeFilter:['data-theme','data-mode']});
+try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ebRenk); }catch(e){}
+/* baslik : sigmiyorsa kisa bicim */
+function ebBaslik(c2, uzun, kisa, W){
+  setFont(c2, 10.5*K.fs, 600); c2.textAlign = 'left'; c2.textBaseline = 'alphabetic'; c2.fillStyle = C['ink-2'];
+  var bos = W - (window.innerWidth <= 620 ? 24 : 215*K.fs);
+  c2.fillText(c2.measureText(uzun).width < bos ? uzun : kisa, 12, 20*K.fs);
+}
+function ebAlt(c2, uzun, kisa, W, H){
+  setFont(c2, 9.5*K.fs, 500); c2.textAlign = 'left'; c2.textBaseline = 'alphabetic'; c2.fillStyle = C['ink-3'];
+  c2.fillText(c2.measureText(uzun).width < W - 24 ? uzun : kisa, 12, H - 9);
+}
+
+/* ================= G3 : kucuk WebGL motoru (uc sahne ortak) =================
+   Olculer milimetre. Her sahne kendi tuvalini, kamerasini ve mesh'lerini tasir;
+   tek bir rAF dongusu yalniz gorunen ve degisen sahneleri cizer. */
+var G3RM = mqSlow;
+function vAdd(a,b){ return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]; }
+function vSub(a,b){ return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]; }
+function vMul(a,s){ return [a[0]*s,a[1]*s,a[2]*s]; }
+function vDot(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+function vCrs(a,b){ return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }
+function vLen(a){ return Math.sqrt(vDot(a,a)); }
+function vNor(a){ var l=vLen(a)||1; return [a[0]/l,a[1]/l,a[2]/l]; }
+function mMul(a,b){ var r=new Float32Array(16),i,j,k;
+  for(i=0;i<4;i++) for(j=0;j<4;j++){ var s=0; for(k=0;k<4;k++) s+=a[k*4+j]*b[i*4+k]; r[i*4+j]=s; } return r; }
+function mPersp(f,asp,nr,fa){ var t=1/Math.tan(f/2), r=new Float32Array(16);
+  r[0]=t/asp; r[5]=t; r[10]=(fa+nr)/(nr-fa); r[11]=-1; r[14]=2*fa*nr/(nr-fa); return r; }
+function mLook(e,c,u){ var z=vNor(vSub(e,c)), x=vNor(vCrs(u,z)), y=vCrs(z,x), r=new Float32Array(16);
+  r[0]=x[0]; r[4]=x[1]; r[8]=x[2]; r[1]=y[0]; r[5]=y[1]; r[9]=y[2]; r[2]=z[0]; r[6]=z[1]; r[10]=z[2];
+  r[12]=-vDot(x,e); r[13]=-vDot(y,e); r[14]=-vDot(z,e); r[15]=1; return r; }
+function mOrto(w,h,n,f){ var r=new Float32Array(16); r[0]=1/w; r[5]=1/h; r[10]=-2/(f-n); r[14]=-(f+n)/(f-n); r[15]=1; return r; }
+function mTr(x,y,z){ return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]); }
+var M_I = mTr(0,0,0);
+function hsh(i){ var x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+
+/* ---------- geometri ---------- */
+function geo(){ return {p:[],n:[]}; }
+function tri(g,a,b,c,na,nb,nc){ g.p.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);
+  g.n.push(na[0],na[1],na[2],nb[0],nb[1],nb[2],nc[0],nc[1],nc[2]); }
+function quad(g,a,b,c,d,na,nb,nc,nd){ tri(g,a,b,c,na,nb,nc); tri(g,a,c,d,na,nc,nd); }
+function kutu(g,x0,x1,y0,y1,z0,z1){
+  var P=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+  function f(a,b,c,d,nv){ quad(g,P[a],P[b],P[c],P[d],nv,nv,nv,nv); }
+  f(4,5,6,7,[0,0,1]); f(1,0,3,2,[0,0,-1]); f(5,1,2,6,[1,0,0]); f(0,4,7,3,[-1,0,0]);
+  f(3,7,6,2,[0,1,0]); f(0,1,5,4,[0,-1,0]);
+  return g;
+}
+function lathe(g,prof,seg,cx,cy,cz,sx,sz){
+  cx=cx||0; cy=cy||0; cz=cz||0; seg=seg||32; sx=sx||1; sz=sz||1;
+  var nr=[], i, j;
+  for(i=0;i<prof.length;i++){
+    var a=prof[Math.max(0,i-1)], b=prof[Math.min(prof.length-1,i+1)];
+    var dr=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dr,dy)||1;
+    nr.push([dy/l,-dr/l]);
+  }
+  for(j=0;j<seg;j++){
+    var a0=TAU*j/seg, a1=TAU*(j+1)/seg, c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+    for(i=0;i<prof.length-1;i++){
+      var p0=prof[i], p1=prof[i+1], n0=nr[i], n1=nr[i+1];
+      if(Math.hypot(p1[0]-p0[0],p1[1]-p0[1])<1e-6) continue;
+      quad(g,[cx+p0[0]*c0*sx,cy+p0[1],cz+p0[0]*s0*sz],[cx+p0[0]*c1*sx,cy+p0[1],cz+p0[0]*s1*sz],
+             [cx+p1[0]*c1*sx,cy+p1[1],cz+p1[0]*s1*sz],[cx+p1[0]*c0*sx,cy+p1[1],cz+p1[0]*s0*sz],
+             vNor([n0[0]*c0/sx,n0[1],n0[0]*s0/sz]),vNor([n0[0]*c1/sx,n0[1],n0[0]*s1/sz]),
+             vNor([n1[0]*c1/sx,n1[1],n1[0]*s1/sz]),vNor([n1[0]*c0/sx,n1[1],n1[0]*s0/sz]));
+    }
+  }
+  return g;
+}
+function birles(a,b){ for(var i=0;i<b.p.length;i++){ a.p.push(b.p[i]); a.n.push(b.n[i]); } return a; }
+/* bir geometriye donusum : f(p) -> p, nf(n) -> n */
+function donustur(g, f, nf){
+  for(var i=0;i<g.p.length;i+=3){
+    var p=f([g.p[i],g.p[i+1],g.p[i+2]]), n=nf([g.n[i],g.n[i+1],g.n[i+2]]);
+    g.p[i]=p[0]; g.p[i+1]=p[1]; g.p[i+2]=p[2]; g.n[i]=n[0]; g.n[i+1]=n[1]; g.n[i+2]=n[2];
+  }
+  return g;
+}
+/* ekseni x boyunca uzanan donel yuzey : profil [[r, x]] */
+function latheX(g, prof, seg, cx, cy, cz){
+  var t = lathe(geo(), prof, seg, 0, 0, 0);
+  donustur(t, function(p){ return [cx+p[1], cy+p[0], cz+p[2]]; }, function(n){ return [n[1], n[0], n[2]]; });
+  return birles(g, t);
+}
+function latheZ(g, prof, seg, cx, cy, cz, yon){
+  var t = lathe(geo(), prof, seg, 0, 0, 0);
+  donustur(t, function(p){ return [cx+p[0], cy+p[2], cz+yon*p[1]]; }, function(n){ return [n[0], n[2], yon*n[1]]; });
+  return birles(g, t);
+}
+/* boru : nokta dizisi boyunca, paralel tasima cerceveleri */
+function tube(g,pts,r,seg,rf){
+  seg=seg||10;
+  var nP=pts.length, T=[], N=[], B=[], i, j;
+  for(i=0;i<nP;i++){ var a=pts[Math.max(0,i-1)], b=pts[Math.min(nP-1,i+1)]; T.push(vNor(vSub(b,a))); }
+  var ref=Math.abs(T[0][1])<0.9? [0,1,0] : [1,0,0];
+  N[0]=vNor(vCrs(vCrs(T[0],ref),T[0])); B[0]=vCrs(T[0],N[0]);
+  for(i=1;i<nP;i++){ N[i]=vNor(vSub(N[i-1], vMul(T[i], vDot(N[i-1],T[i])))); B[i]=vCrs(T[i],N[i]); }
+  function ring(i,jj){ var a=TAU*jj/seg, c=Math.cos(a), s=Math.sin(a), rr = rf ? rf(i) : r;
+    var nv=vAdd(vMul(N[i],c),vMul(B[i],s)); return [vAdd(pts[i],vMul(nv,rr)), nv]; }
+  for(i=0;i<nP-1;i++) for(j=0;j<seg;j++){
+    var A=ring(i,j), Bq=ring(i,j+1), Cq=ring(i+1,j+1), D=ring(i+1,j);
+    quad(g,A[0],Bq[0],Cq[0],D[0],A[1],Bq[1],Cq[1],D[1]);
+  }
+  return g;
+}
+/* duz cokgen (y = sabit), ucgen yelpazesi : merkezden gorulebilir cokgenler icin */
+function yelpaze(g, poly, merkez, y, ny){
+  var n = [0, ny, 0];
+  for(var i=0;i<poly.length;i++){
+    var a = poly[i], b = poly[(i+1)%poly.length];
+    if(ny > 0) tri(g, [merkez[0],y,merkez[1]], [b[0],y,b[1]], [a[0],y,a[1]], n,n,n);
+    else tri(g, [merkez[0],y,merkez[1]], [a[0],y,a[1]], [b[0],y,b[1]], n,n,n);
+  }
+  return g;
+}
+/* cokgen kenarindan duvar (yan cidar) */
+function duvar(g, poly, y0, y1){
+  for(var i=0;i<poly.length;i++){
+    var a = poly[i], b = poly[(i+1)%poly.length], pa = poly[(i-1+poly.length)%poly.length], nb = poly[(i+2)%poly.length];
+    var na = vNor([ (b[1]-pa[1]), 0, -(b[0]-pa[0]) ]), nn = vNor([ (nb[1]-a[1]), 0, -(nb[0]-a[0]) ]);
+    quad(g, [a[0],y0,a[1]], [b[0],y0,b[1]], [b[0],y1,b[1]], [a[0],y1,a[1]], na, nn, nn, na);
+  }
+  return g;
+}
+
+/* izgara yuzey : nx x nz kose, f(i,j) -> [x,y,z], renk(i,j) -> [r,g,b]; ucgen listesi (Float32Array) */
+function izgara(nx, nz, f, renk, g){
+  var P = new Float32Array(nx*nz*3), Cc = new Float32Array(nx*nz*3), i, j, k;
+  for(j=0;j<nz;j++) for(i=0;i<nx;i++){ var q = f(i,j), r = renk(i,j); k = (j*nx+i)*3;
+    P[k]=q[0]; P[k+1]=q[1]; P[k+2]=q[2]; Cc[k]=r[0]; Cc[k+1]=r[1]; Cc[k+2]=r[2]; }
+  var Nn = new Float32Array(nx*nz*3);
+  for(j=0;j<nz;j++) for(i=0;i<nx;i++){
+    var a = (j*nx+Math.max(0,i-1))*3, b = (j*nx+Math.min(nx-1,i+1))*3, c = (Math.max(0,j-1)*nx+i)*3, d = (Math.min(nz-1,j+1)*nx+i)*3;
+    var ux = P[b]-P[a], uy = P[b+1]-P[a+1], uz = P[b+2]-P[a+2], vx = P[d]-P[c], vy = P[d+1]-P[c+1], vz = P[d+2]-P[c+2];
+    var nx2 = uy*vz-uz*vy, ny2 = uz*vx-ux*vz, nz2 = ux*vy-uy*vx, l = Math.hypot(nx2,ny2,nz2)||1;
+    if(ny2 < 0){ nx2 = -nx2; ny2 = -ny2; nz2 = -nz2; }
+    k = (j*nx+i)*3; Nn[k]=nx2/l; Nn[k+1]=ny2/l; Nn[k+2]=nz2/l;
+  }
+  var nT = (nx-1)*(nz-1)*6;
+  g = g || {};
+  if(!g.p || g.p.length !== nT*3){ g.p = new Float32Array(nT*3); g.n = new Float32Array(nT*3); g.c = new Float32Array(nT*3); }
+  var o = 0;
+  function v(ii,jj){ var s = (jj*nx+ii)*3; g.p[o]=P[s]; g.p[o+1]=P[s+1]; g.p[o+2]=P[s+2]; g.n[o]=Nn[s]; g.n[o+1]=Nn[s+1]; g.n[o+2]=Nn[s+2];
+    g.c[o]=Cc[s]; g.c[o+1]=Cc[s+1]; g.c[o+2]=Cc[s+2]; o += 3; }
+  for(j=0;j<nz-1;j++) for(i=0;i<nx-1;i++){ v(i,j); v(i+1,j); v(i+1,j+1); v(i,j); v(i+1,j+1); v(i,j+1); }
+  return g;
+}
+function karis(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+/* ---------- malzemeler (fiziksel renkler, temadan bagimsiz) ---------- */
+var G3MA = {
+  celik:   {c:[0.78,0.80,0.83], m:1, ro:0.22},
+  nikel:   {c:[0.86,0.86,0.84], m:1, ro:0.20},
+  bronz:   {c:[0.86,0.62,0.38], m:1, ro:0.30},
+  cam:     {c:[0.93,0.86,0.66], m:0, ro:0.42, gr:1, gk:0.80, gf:1.6},     /* ladin ust kapak */
+  gul:     {c:[0.24,0.12,0.07], m:0, ro:0.48, gr:1, gk:0.55, gf:2.4},     /* gul agaci klavye */
+  maun:    {c:[0.46,0.20,0.09], m:0, ro:0.36, gr:1, gk:0.70, gf:1.1},     /* maun yan ve sap */
+  kemik:   {c:[0.93,0.91,0.84], m:0, ro:0.40},
+  sedef:   {c:[0.92,0.92,0.95], m:0, ro:0.18},
+  ten:     {c:[0.86,0.62,0.50], m:0, ro:0.62},
+  pena:    {c:[0.55,0.22,0.08], m:0, ro:0.30},
+  siyah:   {c:[0.05,0.05,0.06], m:0, ro:0.45},
+  koyu:    {c:[0.11,0.10,0.10], m:0, ro:0.60},
+  kenar:   {c:[0.88,0.84,0.76], m:0, ro:0.35}
+};
+
+/* ---------- shader ---------- */
+var G3VS='attribute vec3 p; attribute vec3 n; uniform mat4 M, VP; varying vec3 vw; varying vec3 vn;'+
+  'void main(){ vec4 w=M*vec4(p,1.0); vw=w.xyz; vn=mat3(M)*n; gl_Position=VP*w; }';
+var G3FS='precision highp float; varying vec3 vw; varying vec3 vn;'+
+  'uniform vec3 eye, base; uniform float metal, rough, emis, grain, gk, gf; uniform vec4 vurgu, kes;'+
+  'vec3 env(vec3 r){'+
+  '  float y=r.y;'+
+  '  vec3 gok=mix(vec3(0.52,0.56,0.62),vec3(0.98,0.99,1.0),smoothstep(0.0,0.75,y));'+
+  '  vec3 yer=mix(vec3(0.22,0.22,0.23),vec3(0.55,0.54,0.52),smoothstep(-0.9,-0.02,y));'+
+  '  vec3 c=mix(yer,gok,smoothstep(-0.03,0.03,y));'+
+  '  c+=2.0*smoothstep(0.93,0.995,dot(r,normalize(vec3(-0.45,0.70,0.55))));'+
+  '  c+=1.0*smoothstep(0.90,0.985,dot(r,normalize(vec3(0.85,0.30,-0.35))));'+
+  '  c+=0.5*smoothstep(0.80,0.98,dot(r,normalize(vec3(0.1,0.2,1.0))));'+
+  '  return c; }'+
+  'void main(){'+
+  '  if(kes.w>-1e8 && dot(kes.xyz,vw)>kes.w) discard;'+
+  '  vec3 V=normalize(eye-vw); vec3 N=normalize(vn); float ic=1.0;'+
+  '  if(dot(N,V)<0.0){ N=-N; ic=0.55; }'+
+  '  vec3 b=base;'+
+  '  if(grain>0.5){'+
+  '    float u=vw.z*gf+2.2*sin(vw.x*0.011+vw.z*0.03)+0.9*sin(vw.x*0.037);'+
+  '    float g=0.5+0.5*sin(u)*sin(u*0.37+1.3); float f=smoothstep(0.55,0.95,g);'+
+  '    b=mix(base, base*gk, f*0.85+0.15*sin(u*7.0)*0.5);'+
+  '  }'+
+  '  vec3 L1=normalize(vec3(-0.4,0.85,0.5)), L2=normalize(vec3(0.7,0.3,-0.4));'+
+  '  float nv=max(dot(N,V),0.0); vec3 R=reflect(-V,N);'+
+  '  vec3 e=mix(env(R), env(N)*0.75, rough);'+
+  '  float fr=pow(1.0-nv,5.0);'+
+  '  vec3 H1=normalize(L1+V); float sp=pow(max(dot(N,H1),0.0), mix(160.0,16.0,rough));'+
+  '  vec3 col;'+
+  '  if(metal>0.5){ vec3 F=mix(b,vec3(1.0),fr*0.6); col=e*F*0.9+sp*mix(vec3(1.0),b,0.3)*0.8; }'+
+  '  else { float df=max(dot(N,L1),0.0)*0.75+max(dot(N,L2),0.0)*0.25; col=b*(0.26+0.8*df)+e*(0.05+0.25*fr)*(1.0-rough*0.6)+sp*0.28*(1.0-rough*0.7); }'+
+  '  col=mix(col, b*1.25, emis);'+
+  '  col*=ic;'+
+  '  col=mix(col, vurgu.rgb*(0.55+0.6*max(dot(N,L1),0.0)), vurgu.a);'+
+  '  col=col/(1.0+col*0.18); col=pow(col,vec3(0.92));'+
+  '  gl_FragColor=vec4(col,1.0); }';
+/* kose basina renkli yuzey (spektrogram, girisim alani) */
+var G3VSC='attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 M, VP; varying vec3 vw; varying vec3 vn; varying vec3 vc;'+
+  'void main(){ vec4 w=M*vec4(p,1.0); vw=w.xyz; vn=mat3(M)*n; vc=c; gl_Position=VP*w; }';
+var G3FSC='precision highp float; varying vec3 vw; varying vec3 vn; varying vec3 vc; uniform vec3 eye; uniform float parla;'+
+  'void main(){ vec3 V=normalize(eye-vw); vec3 N=normalize(vn); if(dot(N,V)<0.0) N=-N;'+
+  '  vec3 L1=normalize(vec3(-0.4,0.85,0.5)), L2=normalize(vec3(0.7,0.3,-0.4));'+
+  '  float df=max(dot(N,L1),0.0)*0.6+max(dot(N,L2),0.0)*0.2;'+
+  '  float sp=pow(max(dot(N,normalize(L1+V)),0.0),40.0)*parla;'+
+  '  vec3 col=vc*(0.55+0.6*df)+sp*0.35; gl_FragColor=vec4(col,1.0); }';
+/* renkli parcaciklar : nokta basina renk ve buyukluk */
+var G3VSP='attribute vec3 p; attribute vec4 c; uniform mat4 VP; uniform float boy; varying vec4 vc;'+
+  'void main(){ vc=c; gl_Position=VP*vec4(p,1.0); gl_PointSize=boy; }';
+var G3FSP='precision mediump float; varying vec4 vc; uniform float gc;'+
+  'void main(){ vec2 q=gl_PointCoord-0.5; float r=length(q); if(r>0.5) discard;'+
+  '  float k=smoothstep(0.5,0.15,r); gl_FragColor=vec4(vc.rgb, k*vc.a*gc); }';
+/* zemin golgesi */
+var G3VSG='attribute vec2 p; uniform mat4 VP; uniform float yy; varying vec2 q;'+
+  'void main(){ q=p; gl_Position=VP*vec4(p.x,yy,p.y,1.0); }';
+var G3FSG='precision mediump float; varying vec2 q; uniform vec4 kutu; uniform float koyu, yum;'+
+  'void main(){ vec2 d=max(abs(q-kutu.xy)-kutu.zw,0.0); float m=length(d);'+
+  '  float a=koyu*(1.0-smoothstep(0.0,yum,m)); gl_FragColor=vec4(0.0,0.0,0.0,a); }';
+
+function g3Shader(gl,vs,fs){
+  function sh(t,src){ var s=gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  var pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+  return pr;
+}
+function g3Koyu(){ return isDarkNow(); }
+function g3Rgb(h){ h = (h||'#888').replace('#',''); if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var v = parseInt(h,16); return [((v>>16)&255)/255, ((v>>8)&255)/255, (v&255)/255]; }
+
+/* ---------- sahne ---------- */
+var G3S = [];
+function g3Sahne(cvId, labId, o){
+  var S = { cv:$(cvId), lab:$(labId), yaw:o.yaw, pitch:o.pitch, zoom:1, yaw0:o.yaw, pitch0:o.pitch,
+            fov:o.fov||0.55, M:[], kirli:true, gor:true, hazir:false, hata:'', cam:null, kut:[],
+            cerceve:o.cerceve, ciz:o.ciz, etiket:o.etiket, once:o.once, anim:o.anim||function(){ return false; },
+            golge:o.golge, tikla:o.tikla, basla:o.basla, surukle:o.surukle, imlec:o.imlec, sur:false, pitchMin:o.pitchMin==null?0.04:o.pitchMin, pitchMax:o.pitchMax||1.45 };
+  var gl = null;
+  try{ gl = S.cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false}); }catch(e){ gl = null; }
+  if(!gl){ S.hata = 'Bu tarayıcı 3B çizimi (WebGL) desteklemiyor.'; }
+  else {
+    try{
+      S.gl = gl;
+      S.pr = g3Shader(gl,G3VS,G3FS); S.pp = g3Shader(gl,G3VSP,G3FSP); S.pg = g3Shader(gl,G3VSG,G3FSG);
+      S.pc = g3Shader(gl,G3VSC,G3FSC);
+      S.bP = gl.createBuffer(); S.bC = gl.createBuffer(); S.bG = gl.createBuffer();
+      S.U = {}; S.hazir = true;
+    }catch(e){ S.hata = '3B sahne kurulamadı: '+e.message; }
+  }
+  g3Etkilesim(S);
+  if(window.IntersectionObserver)
+    new IntersectionObserver(function(es){ S.gor = es[0].isIntersecting; if(S.gor) S.kirli = true; }, {rootMargin:'80px'}).observe(S.cv);
+  if(window.ResizeObserver) new ResizeObserver(function(){ S.kirli = true; }).observe(S.cv);
+  G3S.push(S);
+  return S;
+}
+function g3Mesh(S, g, mat, o){
+  if(!S.hazir || !g.p.length) return null;
+  var gl = S.gl, m = {mat:mat, o:o||{}, M:M_I, gizli:false};
+  m.bp = gl.createBuffer(); m.bn = gl.createBuffer(); if(g.c) m.bc = gl.createBuffer();
+  g3Yukle(S, m, g, (o && o.dyn));
+  S.M.push(m); return m;
+}
+function g3Yukle(S, m, g, dyn){
+  var gl = S.gl;
+  gl.bindBuffer(gl.ARRAY_BUFFER, m.bp); gl.bufferData(gl.ARRAY_BUFFER, g.p instanceof Float32Array ? g.p : new Float32Array(g.p), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, m.bn); gl.bufferData(gl.ARRAY_BUFFER, g.n instanceof Float32Array ? g.n : new Float32Array(g.n), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+  if(g.c){ if(!m.bc) m.bc = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.bc); gl.bufferData(gl.ARRAY_BUFFER, g.c instanceof Float32Array ? g.c : new Float32Array(g.c), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); }
+  m.n = (g.p.length)/3;
+}
+function g3Temizle(S, filtre){
+  S.M = S.M.filter(function(m){ if(filtre(m)){ S.gl.deleteBuffer(m.bp); S.gl.deleteBuffer(m.bn); return false; } return true; });
+}
+function g3Boyut(S){
+  var r = S.cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio||1);
+  var w = Math.max(2,Math.round(r.width*dpr)), h = Math.max(2,Math.round(r.height*dpr));
+  if(S.cv.width!==w || S.cv.height!==h){ S.cv.width=w; S.cv.height=h; }
+  return {w:r.width, h:r.height, dpr:dpr};
+}
+/* kadraj : verilen noktalar tuvale %pay ile sigsin (gercek izdusumle ikili arama) */
+function g3Kamera(S, asp){
+  var nk = S.cerceve(), c = [0,0,0], i;
+  nk.forEach(function(p){ c = vAdd(c, p); }); c = vMul(c, 1/nk.length);
+  var cp = Math.cos(S.pitch), zz = [Math.sin(S.yaw)*cp, Math.sin(S.pitch), Math.cos(S.yaw)*cp];
+  var xx = vNor(vCrs([0,1,0],zz)), yy = vCrs(zz,xx);
+  var tv = Math.tan(S.fov/2), th = tv*asp;
+  function tasma(d){ var mx0 = 1e9, mx1 = -1e9, my0 = 1e9, my1 = -1e9;
+    nk.forEach(function(p0){ var p = vSub(p0,c), z2 = d - vDot(p,zz);
+      var X = vDot(p,xx)/(z2*th), Y = vDot(p,yy)/(z2*tv);
+      mx0 = Math.min(mx0,X); mx1 = Math.max(mx1,X); my0 = Math.min(my0,Y); my1 = Math.max(my1,Y); });
+    return {m:Math.max((mx1-mx0)/2, (my1-my0)/2/0.92), ox:(mx1+mx0)/2, oy:(my1+my0)/2}; }
+  var lo = 10, hi = 400000, tt;
+  for(i=0;i<52;i++){ var mid = (lo+hi)/2; tt = tasma(mid); if(tt.m > 0.92) lo = mid; else hi = mid; }
+  tt = tasma(hi);
+  c = vAdd(c, vAdd(vMul(xx, tt.ox*hi*th), vMul(yy, tt.oy*hi*tv)));
+  return {c:c, d:hi};
+}
+function g3Yansit(S, p){
+  var VP = S.VP;
+  var x=VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12], y=VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13], w=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];
+  return [(x/w*0.5+0.5)*S.sz.w, (0.5-y/w*0.5)*S.sz.h, w];
+}
+/* ekran noktasindan isin ve y = sabit duzlemiyle kesisimi */
+function g3Duzlem(S, hx, hy, y0){
+  if(!S.cb || !S.sz) return null;
+  var u = (hx/S.sz.w)*2-1, v = 1-(hy/S.sz.h)*2, b = S.cb;
+  var d = vNor(vAdd(vMul(b.zz,-1), vAdd(vMul(b.xx, u*b.th), vMul(b.yy, v*b.tv))));
+  if(Math.abs(d[1]) < 1e-6) return null;
+  var t = (y0 - S.eye[1])/d[1]; if(t <= 0) return null;
+  return vAdd(S.eye, vMul(d, t));
+}
+function g3Ciz(S, t){
+  var c2 = S.lab.getContext('2d');
+  if(!S.hazir){ g3Etiketle(S, null); return; }
+  var gl = S.gl, sz = g3Boyut(S), asp = sz.w/sz.h;
+  S.sz = sz;
+  if(S.once) S.once(S, t);
+  var hedef = g3Kamera(S, asp);
+  if(!S.cam) S.cam = {c:hedef.c.slice(), d:hedef.d};
+  var hiz = G3RM.matches ? 1 : 0.14;
+  S.cam.c = S.cam.c.map(function(v,i){ return v+(hedef.c[i]-v)*hiz; });
+  S.cam.d += (hedef.d-S.cam.d)*hiz;
+  S.oynuyor = Math.abs(hedef.d-S.cam.d) > 0.3 || vLen(vSub(hedef.c, S.cam.c)) > 0.2;
+  var dist = S.cam.d/S.zoom, cp = Math.cos(S.pitch);
+  var eye = [S.cam.c[0]+dist*Math.sin(S.yaw)*cp, S.cam.c[1]+dist*Math.sin(S.pitch), S.cam.c[2]+dist*Math.cos(S.yaw)*cp];
+  var V = mLook(eye, S.cam.c, [0,1,0]), hh = dist*Math.tan(S.fov/2), Pm = S.fov < 0.2 ? mOrto(hh*asp, hh, dist*0.3, dist*3) : mPersp(S.fov, asp, Math.max(2, dist*0.3), dist*3), VP = mMul(Pm, V);
+  S.VP = VP; S.eye = eye;
+  var fz = vNor(vSub(eye, S.cam.c)), fx = vNor(vCrs([0,1,0], fz)), fy = vCrs(fz, fx);
+  S.cb = {zz:fz, xx:fx, yy:fy, tv:Math.tan(S.fov/2), th:Math.tan(S.fov/2)*asp};
+  gl.viewport(0,0,S.cv.width,S.cv.height);
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  /* zemin golgesi */
+  var G = S.golge ? S.golge() : null;
+  if(G){
+    var pg = S.pg; gl.useProgram(pg);
+    var e = G.kutu[2]+G.yum*3, f = G.kutu[3]+G.yum*3, x0 = G.kutu[0], z0 = G.kutu[1];
+    var gp = [x0-e,z0-f, x0+e,z0-f, x0+e,z0+f, x0-e,z0-f, x0+e,z0+f, x0-e,z0+f];
+    gl.bindBuffer(gl.ARRAY_BUFFER, S.bG); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(gp), gl.DYNAMIC_DRAW);
+    var lg = gl.getAttribLocation(pg,'p'); gl.enableVertexAttribArray(lg); gl.vertexAttribPointer(lg,2,gl.FLOAT,false,0,0);
+    gl.uniformMatrix4fv(gl.getUniformLocation(pg,'VP'), false, VP);
+    gl.uniform4fv(gl.getUniformLocation(pg,'kutu'), G.kutu);
+    gl.uniform1f(gl.getUniformLocation(pg,'yy'), G.y);
+    gl.uniform1f(gl.getUniformLocation(pg,'yum'), G.yum);
+    gl.uniform1f(gl.getUniformLocation(pg,'koyu'), g3Koyu() ? 0.55 : 0.24);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.disableVertexAttribArray(lg); gl.disable(gl.BLEND);
+  }
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  var pr = S.pr; gl.useProgram(pr);
+  var un = function(nm){ return S.U[nm] || (S.U[nm] = gl.getUniformLocation(pr,nm)); };
+  gl.uniformMatrix4fv(un('VP'), false, VP); gl.uniform3fv(un('eye'), eye);
+  var la = gl.getAttribLocation(pr,'p'), ln = gl.getAttribLocation(pr,'n');
+  gl.enableVertexAttribArray(la); gl.enableVertexAttribArray(ln);
+  S.M.forEach(function(m){
+    if(m.gizli || !m.n || m.bc) return;
+    var mt = m.mat;
+    gl.uniformMatrix4fv(un('M'), false, m.M);
+    gl.uniform3fv(un('base'), mt.c); gl.uniform1f(un('metal'), mt.m); gl.uniform1f(un('rough'), mt.ro);
+    gl.uniform1f(un('emis'), mt.e || 0);
+    gl.uniform1f(un('grain'), mt.gr || 0); gl.uniform1f(un('gk'), mt.gk || 1); gl.uniform1f(un('gf'), mt.gf || 1);
+    gl.uniform4fv(un('vurgu'), m.vurgu || [0,0,0,0]);
+    gl.uniform4fv(un('kes'), m.o.kes ? (S.kes || [0,0,0,-1e9]) : [0,0,0,-1e9]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.bp); gl.vertexAttribPointer(la,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.bn); gl.vertexAttribPointer(ln,3,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.TRIANGLES, 0, m.n);
+  });
+  gl.disableVertexAttribArray(ln); gl.disableVertexAttribArray(la);
+  /* kose renkli yuzeyler */
+  var renkli = S.M.filter(function(m){ return m.bc && !m.gizli && m.n; });
+  if(renkli.length){
+    var pc = S.pc; gl.useProgram(pc);
+    gl.uniformMatrix4fv(gl.getUniformLocation(pc,'VP'), false, VP); gl.uniform3fv(gl.getUniformLocation(pc,'eye'), eye);
+    var pa2 = gl.getAttribLocation(pc,'p'), na2 = gl.getAttribLocation(pc,'n'), ca2 = gl.getAttribLocation(pc,'c');
+    gl.enableVertexAttribArray(pa2); gl.enableVertexAttribArray(na2); gl.enableVertexAttribArray(ca2);
+    renkli.forEach(function(m){
+      gl.uniformMatrix4fv(gl.getUniformLocation(pc,'M'), false, m.M);
+      gl.uniform1f(gl.getUniformLocation(pc,'parla'), m.o.parla == null ? 1 : m.o.parla);
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.bp); gl.vertexAttribPointer(pa2,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.bn); gl.vertexAttribPointer(na2,3,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.bc); gl.vertexAttribPointer(ca2,3,gl.FLOAT,false,0,0);
+      gl.drawArrays(gl.TRIANGLES, 0, m.n);
+    });
+    gl.disableVertexAttribArray(pa2); gl.disableVertexAttribArray(na2); gl.disableVertexAttribArray(ca2);
+  }
+  if(S.ciz) S.ciz(S, t);
+  g3Etiketle(S, VP);
+}
+/* renkli noktalari ciz : pos (Float32Array xyz), col (Float32Array rgba) */
+function g3Noktalar(S, pos, col, boy, ortu){
+  var gl = S.gl, pp = S.pp; gl.useProgram(pp);
+  gl.uniformMatrix4fv(gl.getUniformLocation(pp,'VP'), false, S.VP);
+  gl.uniform1f(gl.getUniformLocation(pp,'boy'), boy*S.sz.dpr);
+  var pa = gl.getAttribLocation(pp,'p'), ca = gl.getAttribLocation(pp,'c');
+  gl.bindBuffer(gl.ARRAY_BUFFER, S.bP); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(pa); gl.vertexAttribPointer(pa,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, S.bC); gl.bufferData(gl.ARRAY_BUFFER, col, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(ca); gl.vertexAttribPointer(ca,4,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+  if(ortu){ gl.disable(gl.DEPTH_TEST); gl.uniform1f(gl.getUniformLocation(pp,'gc'), ortu); gl.drawArrays(gl.POINTS, 0, pos.length/3); gl.enable(gl.DEPTH_TEST); }
+  gl.uniform1f(gl.getUniformLocation(pp,'gc'), 1.0); gl.drawArrays(gl.POINTS, 0, pos.length/3);
+  gl.depthMask(true); gl.disable(gl.BLEND); gl.disableVertexAttribArray(ca); gl.disableVertexAttribArray(pa);
+}
+/* ---------- etiket katmani ---------- */
+function g3Etiketle(S, VP){
+  var cv = S.lab, c2 = cv.getContext('2d'), r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio||1);
+  if(cv.width !== Math.round(r.width*dpr) || cv.height !== Math.round(r.height*dpr)){ cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr); }
+  c2.setTransform(dpr,0,0,dpr,0,0); c2.clearRect(0,0,r.width,r.height);
+  S.kut = [];
+  if(!VP){ label(c2, S.hata, 14, 24, C['ink-2'], 11, 'left'); return; }
+  if(S.etiket) S.etiket(S, c2, r.width, r.height);
+}
+/* yerlestirici : etiketler birbirine ve kenara carpmasin */
+function g3Rozetler(S, c2, W, H, lis){
+  var kut = [], fs = W < 520 ? 9.5 : 10.5;
+  lis.forEach(function(e, i){
+    if(!e) return;
+    var q = e.ekran || g3Yansit(S, e.p); if(q[2] <= 0) return;
+    setFont(c2, fs*K.fs, e.kalin ? 600 : 500, false);
+    var w = c2.measureText(e.t).width + 14*K.fs, h = 18*K.fs;
+    var yon = e.yon || (q[1] < H*0.45 ? -1 : 1);
+    var tx0 = q[0] + (e.dx != null ? e.dx : (q[0] < W/2 ? -14 : 14)), ty0 = q[1] + yon*(e.uz || 30)*K.fs, tx = tx0, ty = ty0;
+    function serbest(x, y){
+      if(x < w/2+3 || x > W-w/2-3 || y < h/2+26*K.fs || y > H-h/2-24*K.fs) return false;
+      return !kut.some(function(b){ return Math.abs(b[0]-x) < (b[2]+w)/2+4 && Math.abs(b[1]-y) < h+3; });
+    }
+    var bul = false;
+    for(var it=0; it<16 && !bul; it++){
+      var dy = (it%2 ? -1 : 1)*Math.ceil(it/2)*(h+3)*yon;
+      [0, 1, -1].forEach(function(sx){
+        if(bul) return;
+        var x = Math.max(w/2+3, Math.min(W-w/2-3, tx0 + sx*(w*0.6+8))), y = Math.max(h/2+26*K.fs, Math.min(H-h/2-24*K.fs, ty0 + dy));
+        if(serbest(x, y)){ tx = x; ty = y; bul = true; }
+      });
+    }
+    if(!bul){ tx = Math.max(w/2+3, Math.min(W-w/2-3, tx0)); ty = Math.max(h/2+26*K.fs, Math.min(H-h/2-24*K.fs, ty0)); }
+    kut.push([tx, ty, w]);
+    var col = e.r || C['ink-2'];
+    c2.save();
+    c2.strokeStyle = col; c2.globalAlpha = 0.85; c2.lineWidth = 1.1*K.lw;
+    if(!e.cizgisiz){ c2.beginPath(); c2.moveTo(q[0], q[1]); c2.lineTo(tx, ty + (ty > q[1] ? -h/2 : h/2)); c2.stroke(); }
+    c2.globalAlpha = 1; c2.fillStyle = col;
+    if(!e.cizgisiz){ c2.beginPath(); c2.arc(q[0], q[1], 2.6*K.fs, 0, TAU); c2.fill(); }
+    c2.fillStyle = e.dolu ? col : C.panel; c2.globalAlpha = e.dolu ? 1 : 0.93;
+    c2.fillRect(tx-w/2, ty-h/2, w, h); c2.globalAlpha = 1;
+    c2.strokeStyle = col; c2.lineWidth = 1; c2.strokeRect(tx-w/2+0.5, ty-h/2+0.5, w-1, h-1);
+    c2.fillStyle = e.dolu ? C.panel : col; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    setFont(c2, fs*K.fs, e.kalin ? 600 : 500, false);
+    c2.fillText(e.t, tx, ty+0.5);
+    c2.restore();
+    if(e.k) S.kut.push({x:tx, y:ty, w:w, h:h, k:e.k});
+  });
+}
+/* ---------- etkilesim : surukle dondur, iki parmak / Ctrl yakinlastir ---------- */
+function g3Etkilesim(S){
+  var cv = S.cv, ptr = {}, m0 = 0, z0 = 1, bas = null;
+  cv.addEventListener('pointerdown', function(e){
+    if(S.basla){ var r0 = cv.getBoundingClientRect();
+      if(S.basla(e.clientX-r0.left, e.clientY-r0.top)){ S.sur = true; try{ cv.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); return; } }
+    ptr[e.pointerId] = [e.clientX, e.clientY]; bas = [e.clientX, e.clientY];
+    try{ cv.setPointerCapture(e.pointerId); }catch(er){}
+    var ks = Object.keys(ptr); if(ks.length === 2){ var a = ptr[ks[0]], b = ptr[ks[1]]; m0 = Math.hypot(a[0]-b[0], a[1]-b[1]); z0 = S.zoom; } });
+  cv.addEventListener('pointermove', function(e){
+    if(S.sur){ var r1 = cv.getBoundingClientRect(); S.surukle(e.clientX-r1.left, e.clientY-r1.top); S.kirli = true; e.preventDefault(); return; }
+    if(!ptr[e.pointerId]){
+      if(S.imlec){ var r2 = cv.getBoundingClientRect(); cv.style.cursor = S.imlec(e.clientX-r2.left, e.clientY-r2.top) || 'grab'; return; }
+      if(S.tikla){ var r0 = cv.getBoundingClientRect(), hx = e.clientX-r0.left, hy = e.clientY-r0.top;
+        cv.style.cursor = S.kut.some(function(b){ return Math.abs(hx-b.x) < b.w/2 && Math.abs(hy-b.y) < b.h/2; }) ? 'pointer' : 'grab'; }
+      return;
+    }
+    var ks = Object.keys(ptr), o = ptr[e.pointerId];
+    if(ks.length === 1){
+      S.yaw -= (e.clientX-o[0])*0.008; S.pitch += (e.clientY-o[1])*0.006;
+      S.pitch = Math.max(S.pitchMin, Math.min(S.pitchMax, S.pitch)); S.kirli = true;
+    } else if(ks.length === 2){
+      ptr[e.pointerId] = [e.clientX, e.clientY];
+      var a = ptr[ks[0]], b = ptr[ks[1]], m = Math.hypot(a[0]-b[0], a[1]-b[1]);
+      if(m0 > 0){ S.zoom = Math.max(0.6, Math.min(5, z0*m/m0)); S.kirli = true; }
+    }
+    ptr[e.pointerId] = [e.clientX, e.clientY];
+  });
+  function birak(e){
+    if(S.sur){ S.sur = false; return; }
+    var tek = Object.keys(ptr).length === 1;
+    delete ptr[e.pointerId];
+    if(tek && bas && S.tikla && Math.hypot(e.clientX-bas[0], e.clientY-bas[1]) < 5){
+      var r0 = cv.getBoundingClientRect(), hx = e.clientX-r0.left, hy = e.clientY-r0.top, hit = null;
+      S.kut.forEach(function(b){ if(Math.abs(hx-b.x) < b.w/2+2 && Math.abs(hy-b.y) < b.h/2+2) hit = b.k; });
+      S.tikla(hit);
+    }
+    bas = null;
+  }
+  cv.addEventListener('pointerup', birak); cv.addEventListener('pointercancel', birak);
+  cv.addEventListener('wheel', function(e){ if(!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); S.zoom = Math.max(0.6, Math.min(5, S.zoom*Math.exp(-e.deltaY*0.0012))); S.kirli = true; }, {passive:false});
+  cv.addEventListener('dblclick', function(){ S.yaw = S.yaw0; S.pitch = S.pitch0; S.zoom = 1; S.kirli = true; });
+}
+var g3T0 = performance.now(), g3Tema = '';
+function g3Dongu(){
+  var simdi = performance.now(), t = (simdi - g3T0)/1000;
+  var tema = (C.panel||'') + (C.sin||'') + K.fs;
+  if(tema !== g3Tema){ g3Tema = tema; G3S.forEach(function(S){ S.kirli = true; }); }
+  G3S.forEach(function(S){
+    if(!S.gor) return;
+    var an = S.anim(t);
+    if(an || S.kirli || S.oynuyor){ g3Ciz(S, t); S.kirli = false; }
+  });
+  requestAnimationFrame(g3Dongu);
+}
+/* ================= 3B parca kutuphanesi (olculer mm, kart ustu y = 1,6) ================= */
+G3MA.alu   = {c:[0.80,0.82,0.85], m:1, ro:0.34};
+G3MA.bakir = {c:[0.86,0.46,0.26], m:1, ro:0.26};
+G3MA.altin = {c:[0.92,0.74,0.36], m:1, ro:0.22};
+var EB_Y = 1.6;
+var EB_RK = [[0.06,0.06,0.06],[0.42,0.22,0.10],[0.80,0.10,0.10],[0.95,0.46,0.08],[0.96,0.84,0.12],
+             [0.14,0.56,0.22],[0.14,0.30,0.78],[0.52,0.22,0.66],[0.52,0.52,0.52],[0.96,0.96,0.96]];
+var EB_ALTIN = [0.82,0.64,0.24];
+/* renkli geometri : her eklenen parcanin koselerine renk */
+function ebG(){ var g = geo(); g.c = []; return g; }
+function ebKat(G, col, f){ var n0 = G.p.length/3; f(G); for(var i=n0;i<G.p.length/3;i++) G.c.push(col[0], col[1], col[2]); return G; }
+function ebPcb(G, x0, x1, z0, z1){
+  ebKat(G, [0.07,0.30,0.20], function(g){ kutu(g, x0, x1, 0, EB_Y, z0, z1); });
+  ebKat(G, [0.62,0.52,0.30], function(g){ [[x0+3,z0+3],[x1-3,z0+3],[x0+3,z1-3],[x1-3,z1-3]].forEach(function(q){ lathe(g, [[0,EB_Y+0.02],[2.2,EB_Y+0.02]], 14, q[0], 0, q[1]); }); });
+  return G;
+}
+/* bacak : karttan cikan ince tel */
+function ebBacak(G, pts, r){ ebKat(G, [0.78,0.78,0.76], function(g){ tube(g, pts, r || 0.32, 5); }); }
+/* direnc : 4 bant (iki hane, carpan, altin tolerans). yon : 'x' ya da 'z' */
+function ebBantlar(ohm){
+  var e = Math.floor(Math.log(ohm)/Math.LN10 + 1e-9) - 1, d = Math.round(ohm/Math.pow(10, e));
+  if(d >= 100){ d = Math.round(d/10); e++; }
+  return [Math.floor(d/10), d % 10, e];
+}
+function ebDirenc(G, x, z, ohm, yon){
+  var L = 6.4, R = 1.25, y = EB_Y + 2.6, b = ebBantlar(ohm), i;
+  function P(u, yy, w){ return yon === 'z' ? [x + w, yy, z + u] : [x + u, yy, z + w]; }
+  var g = geo();
+  /* govde (bej) */
+  var prof = [[0,-L/2],[R*0.95,-L/2],[R*1.12,-L/2+0.9],[R*0.95,-L/2+1.8],[R*0.95,L/2-1.8],[R*1.12,L/2-0.9],[R*0.95,L/2],[0,L/2]];
+  ebKat(G, [0.86,0.76,0.58], function(gg){
+    var t = latheX(geo(), prof, 16, 0, 0, 0);
+    donustur(t, function(q){ return P(q[0], y + q[1], q[2]); }, function(n){ return yon === 'z' ? [n[2], n[1], n[0]] : n; });
+    birles(gg, t);
+  });
+  var yer = [-L/2+0.9, -L/2+2.0, -L/2+3.0, L/2-1.0], renk = [EB_RK[b[0]], EB_RK[b[1]], EB_RK[Math.max(0,Math.min(9,b[2]))], EB_ALTIN];
+  for(i=0;i<4;i++){
+    (function(u, col){
+      ebKat(G, col, function(gg){
+        var r = (i === 0 || i === 3) ? R*1.15 : R*1.0;
+        var t = latheX(geo(), [[r,u-0.32],[r,u+0.32]], 16, 0, 0, 0);
+        donustur(t, function(q){ return P(q[0], y + q[1], q[2]); }, function(n){ return yon === 'z' ? [n[2], n[1], n[0]] : n; });
+        birles(gg, t);
+      });
+    })(yer[i], renk[i]);
+  }
+  ebBacak(G, [P(-L/2, y, 0), P(-L/2-1.6, y, 0), P(-5.1, y-1.2, 0), P(-5.1, EB_Y-0.2, 0)]);
+  ebBacak(G, [P(L/2, y, 0), P(L/2+1.6, y, 0), P(5.1, y-1.2, 0), P(5.1, EB_Y-0.2, 0)]);
+}
+/* elektrolitik kondansator : dik silindir */
+function ebElko(G, x, z, r, h, kilif){
+  var y0 = EB_Y + 0.6;
+  ebKat(G, kilif || [0.10,0.16,0.42], function(g){ lathe(g, [[0,y0],[r*0.96,y0],[r,y0+0.6],[r,y0+h-1.2],[r*0.96,y0+h-0.4],[r*0.9,y0+h-0.4]], 26, x, 0, z); });
+  ebKat(G, [0.80,0.81,0.83], function(g){ lathe(g, [[r*0.9,y0+h-0.4],[r*0.88,y0+h-0.1],[0,y0+h-0.1]], 26, x, 0, z);
+    tube(g, [[x-r*0.5, y0+h-0.05, z],[x+r*0.5, y0+h-0.05, z]], 0.12, 4); tube(g, [[x, y0+h-0.05, z-r*0.5],[x, y0+h-0.05, z+r*0.5]], 0.12, 4); });
+  /* eksi bacak seridi */
+  ebKat(G, [0.78,0.80,0.84], function(g){ var a0 = 0.55, a1 = 1.05, pts = [];
+    for(var k=0;k<=6;k++){ var a = a0+(a1-a0)*k/6; quad(g, [x+r*1.004*Math.cos(a), y0+1, z+r*1.004*Math.sin(a)], [x+r*1.004*Math.cos(a+(a1-a0)/6), y0+1, z+r*1.004*Math.sin(a+(a1-a0)/6)],
+      [x+r*1.004*Math.cos(a+(a1-a0)/6), y0+h-1.4, z+r*1.004*Math.sin(a+(a1-a0)/6)], [x+r*1.004*Math.cos(a), y0+h-1.4, z+r*1.004*Math.sin(a)],
+      [Math.cos(a),0,Math.sin(a)],[Math.cos(a),0,Math.sin(a)],[Math.cos(a),0,Math.sin(a)],[Math.cos(a),0,Math.sin(a)]); } });
+}
+/* film / seramik kondansator : kucuk kutu */
+function ebFilm(G, x, z, w, h, d, col){ ebKat(G, col || [0.90,0.66,0.16], function(g){ kutu(g, x-w/2, x+w/2, EB_Y+1.2, EB_Y+1.2+h, z-d/2, z+d/2); });
+  ebBacak(G, [[x-w*0.3, EB_Y+1.2, z],[x-w*0.3, EB_Y-0.2, z]]); ebBacak(G, [[x+w*0.3, EB_Y+1.2, z],[x+w*0.3, EB_Y-0.2, z]]); }
+/* TO-92 transistor : duz yuz +z */
+function ebTO92(G, x, z){
+  var y0 = EB_Y + 5.2, h = 4.6, r = 2.4, ol = [], k;
+  for(k=0;k<=16;k++){ var a = Math.PI*k/16; ol.push([x + r*Math.cos(a), z + 0.9 - 1.9*Math.sin(a)]); }
+  ebKat(G, [0.08,0.08,0.09], function(g){ duvar(g, ol, y0, y0 + h); yelpaze(g, ol, [x, z], y0 + h, 1); yelpaze(g, ol, [x, z], y0, -1); });
+  ebKat(G, [0.55,0.55,0.56], function(g){ kutu(g, x-1.4, x+1.4, y0+1.6, y0+3.0, z+0.9, z+0.94); });
+  [-1.27, 0, 1.27].forEach(function(dx){ ebBacak(G, [[x+dx, y0, z],[x+dx*1.6, y0-2.2, z],[x+dx*1.9, EB_Y-0.2, z]], 0.24); });
+}
+/* TO-3P / TO-220 : sogutucu on yuzune vidali. (x, y) gövde merkezi, z0 : sogutucu yuzu */
+function ebGucTr(G, x, y, z0, buyuk){
+  var w = buyuk ? 15.6 : 10.2, h = buyuk ? 20 : 15, t = buyuk ? 4.8 : 4.5;
+  ebKat(G, [0.07,0.07,0.08], function(g){ kutu(g, x-w/2, x+w/2, y-h/2, y+h/2, z0+0.6, z0+t); });
+  ebKat(G, [0.82,0.82,0.80], function(g){ kutu(g, x-w/2+0.2, x+w/2-0.2, y-h/2, y+h/2+ (buyuk ? 0 : 6), z0, z0+0.6); });
+  ebKat(G, [0.30,0.30,0.32], function(g){ lathe(g, [[0,0],[buyuk ? 2.6 : 1.9,0],[buyuk ? 2.6 : 1.9,0.8],[0,0.8]], 16, 0, 0, 0);
+    var t2 = lathe(geo(), [[0,0],[buyuk ? 2.6 : 1.9,0],[buyuk ? 2.6 : 1.9,1.2],[0,1.2]], 16, 0, 0, 0);
+    donustur(t2, function(q){ return [x + q[0], y + (buyuk ? 4 : 9) + q[2], z0 + t - 0.2 + q[1]]; }, function(n){ return [n[0], n[2], n[1]]; }); birles(g, t2); });
+  return {alt:[x, y-h/2, z0+t/2], w:w};
+}
+/* LED : 5 mm kubbe ; mesh dondurur (malzemesi yanikken parlar) */
+function ebLed(S, G, x, z, rgb){
+  var y0 = EB_Y + 4.5, g = geo();
+  lathe(g, [[0,y0],[2.9,y0],[2.9,y0+1],[2.5,y0+1],[2.5,y0+5.6],[2.2,y0+7.0],[1.3,y0+8.0],[0,y0+8.3]], 26, x, 0, z);
+  var m = g3Mesh(S, g, {c:rgb.slice(), m:0, ro:0.18, e:0.15});
+  ebBacak(G, [[x-1.27, y0, z],[x-1.27, EB_Y-0.2, z]], 0.26); ebBacak(G, [[x+1.27, y0, z],[x+1.27, EB_Y-0.2, z]], 0.26);
+  return {m:m, p:[x, y0+5, z], rgb:rgb};
+}
+function ebLedYak(L, k){                       /* k : 0 – 1 parlaklik */
+  if(!L || !L.m) return;
+  var b = Math.max(0, Math.min(1, k)), c = L.rgb;
+  L.m.mat = {c:[c[0]*(0.55+0.45*b)+0.45*b, c[1]*(0.55+0.45*b)+0.45*b*0.85, c[2]*(0.55+0.45*b)+0.45*b*0.7], m:0, ro:0.18, e:0.12 + 0.88*b};
+  L.k = b;
+}
+/* LED parlamasi : etiket katmaninda */
+function ebParilti(S, c2, L, olcek){
+  if(!L || !(L.k > 0.02)) return;
+  var q = g3Yansit(S, L.p); if(q[2] <= 0) return;
+  var r = (olcek || 26)*K.fs*(0.5 + 0.7*L.k), c = L.rgb, col = 'rgba('+Math.round(255*Math.min(1,c[0]+0.3))+','+Math.round(255*Math.min(1,c[1]+0.25))+','+Math.round(255*Math.min(1,c[2]+0.2))+',';
+  var gr = c2.createRadialGradient(q[0], q[1], 0, q[0], q[1], r);
+  gr.addColorStop(0, col+(0.75*L.k)+')'); gr.addColorStop(0.35, col+(0.32*L.k)+')'); gr.addColorStop(1, col+'0)');
+  c2.save(); c2.globalCompositeOperation = isDarkNow() ? 'lighter' : 'source-over'; c2.fillStyle = gr; c2.beginPath(); c2.arc(q[0], q[1], r, 0, TAU); c2.fill(); c2.restore();
+}
+/* kanatli sogutucu : taban x0..x0+W, y 0..H (kart ustunden), z -4..0 ; kanatlar -z yonunde */
+function ebSogutucu(g, x0, W, H, Dz, nk){
+  var y0 = EB_Y, k;
+  kutu(g, x0, x0+W, y0, y0+H, -4, 0);
+  var t = Math.max(1.2, Math.min(2.2, W/nk*0.32));
+  for(k=0;k<nk;k++){ var x = x0 + t/2 + (W - t)*k/(nk-1); kutu(g, x-t/2, x+t/2, y0, y0+H, -4-Dz, -4); }
+  return g;
+}
+/* 9 V pil */
+function ebPil(G, x, z, yon){
+  var L = 48.5, w = 26.5, d = 17.5;
+  ebKat(G, [0.10,0.10,0.11], function(g){ kutu(g, x-L/2, x+L/2-8, 0, d, z-w/2, z+w/2); });
+  ebKat(G, [0.80,0.58,0.12], function(g){ kutu(g, x+L/2-8, x+L/2, 0, d, z-w/2, z+w/2); });
+  ebKat(G, [0.82,0.82,0.80], function(g){ lathe(g, [[0,0],[3.4,0],[3.4,2.2],[0,2.2]], 6, x+L/2+1.1, d/2+6, z-6.3);
+    var t = lathe(geo(), [[0,0],[3.6,0],[3.6,2.4],[2.4,2.4],[2.4,1],[0,1]], 16, 0, 0, 0);
+    donustur(t, function(q){ return [x+L/2+q[1], d/2 + q[0], z + 6.3 + q[2]]; }, function(n){ return [n[1], n[0], n[2]]; }); birles(g, t); });
+}
+/* ================= 3B : 23 · kanal seridi ve dengeli kablo ================= */
+var OA_PLAKA = [0.17,0.18,0.20], OA_PCB = [0.07,0.30,0.19], OA_BAKIR = [0.80,0.55,0.25];
+function oaDondurY(x, y, z, a){ var c = Math.cos(a), s = Math.sin(a); return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, x,y,z,1]); }
+/* DIP-8 entegre : x ekseni boyunca uzun, ust yuzu y0+h ; olcek k */
+function oaDip(g, x, y0, z, k, yon){
+  k = k || 1; var L = 9.8*k, W = 6.4*k, H = 3.3*k, i;
+  var xs = yon === 'z' ? W : L, zs = yon === 'z' ? L : W;
+  kutu(g, x - xs/2, x + xs/2, y0 + 0.6*k, y0 + 0.6*k + H, z - zs/2, z + zs/2);
+  for(i=0;i<4;i++){
+    var u = (-1.5 + i)*2.54*k;
+    [-1, 1].forEach(function(sd){
+      var px = yon === 'z' ? x + sd*(W/2 + 0.5*k) : x + u, pz = yon === 'z' ? z + u : z + sd*(W/2 + 0.5*k);
+      kutu(g, px - 0.3*k, px + 0.3*k, y0, y0 + 0.6*k + H*0.55, pz - 0.3*k, pz + 0.3*k);
+    });
+  }
+}
+function oaCentik(g, x, y0, z, k, yon){ var H = 3.3*k, L = 9.8*k; var px = yon === 'z' ? x : x - L/2 + 1.2*k, pz = yon === 'z' ? z - L/2 + 1.2*k : z; lathe(g, [[0, y0 + 0.62*k + H], [0.75*k, y0 + 0.62*k + H]], 14, px, 0, pz); }
+/* dugme : etek + govde + renkli kapak + beyaz cizgi (orijinde, sonra donusum) */
+function oaDugmeGeo(kapak){
+  var g = ebG();
+  ebKat(g, [0.08,0.08,0.09], function(q){ lathe(q, [[0,0],[7.2,0],[7.2,1.6],[6.2,2.4],[5.4,2.6]], 30, 0, 0, 0); });
+  ebKat(g, [0.10,0.10,0.11], function(q){ var p = [[5.4,2.6],[5.6,3.0]]; for(var k=0;k<=10;k++) p.push([5.6 - 0.5*k/10 + 0.18*(k%2), 3 + 7*k/10]); p.push([4.9,10.2],[4.2,10.6]); lathe(q, p, 36, 0, 0, 0); });
+  ebKat(g, kapak, function(q){ lathe(q, [[4.2,10.6],[4.0,10.8],[0,10.8]], 30, 0, 0, 0); });
+  ebKat(g, [0.95,0.95,0.92], function(q){ kutu(q, -0.45, 0.45, 10.82, 10.95, 0.6, 4.0); kutu(q, -0.35, 0.35, 4.5, 10.6, 5.25, 5.75); });
+  return g;
+}
+var SR3 = { bas:0, tiz:0, cal:false, M:{}, anah:'', faderZ:68, dur:null };
+var SRS = null;
+var SR_Z = { xlr:-136, gain:-108, hi:-78, lo:-52, pan:-26, mute:-4, f0:16, f1:132 };
+var SR_PX = 60, SR_PY = -22;     /* disari cekilmis kartin ortasi (x) ve ust yuzu (y) */
+var SR_CK = 2.2;                 /* entegre olcegi */
+var SR_CIP = { pre:SR_Z.gain + 18, eq:(SR_Z.hi + SR_Z.lo)/2, top:182 };
+function srKur(){
+  var S = SRS; if(!S || !S.hazir) return;
+  g3Temizle(S, function(){ return true; });
+  var G = ebG(), i, X = SR_PX, Y = SR_PY;
+  /* iki kanal seridi : asil (x 0) ve komsu (x -44), plaka */
+  [-44, 0].forEach(function(x0, k){
+    var asil = x0 === 0;
+    ebKat(G, asil ? OA_PLAKA : [0.22,0.23,0.25], function(g){ kutu(g, x0 - 21, x0 + 21, 0, 2, -152, 152); });
+    ebKat(G, [0.05,0.05,0.06], function(g){ kutu(g, x0 - 1.4, x0 + 1.4, 2.0, 2.05, SR_Z.f0, SR_Z.f1); });
+    ebKat(G, [0.62,0.63,0.66], function(g){ [SR_Z.f0 + 10, (SR_Z.f0 + SR_Z.f1)/2, SR_Z.f1 - 10].forEach(function(z){ kutu(g, x0 + 5, x0 + 11, 2.0, 2.06, z - 0.3, z + 0.3); }); });
+    ebKat(G, [0.70,0.71,0.73], function(g){ lathe(g, [[9.6,2],[9.6,5],[8.2,5],[8.2,3.6]], 30, x0, 0, SR_Z.xlr); });
+    ebKat(G, [0.05,0.05,0.06], function(g){ lathe(g, [[8.2,3.6],[0,3.6]], 30, x0, 0, SR_Z.xlr); });
+    ebKat(G, [0.9,0.9,0.88], function(g){ [[-3.2,-1.6],[3.2,-1.6],[0,3.4]].forEach(function(q){ lathe(g, [[1.1,3.62],[0,3.62]], 10, x0 + q[0], 0, SR_Z.xlr + q[1]); }); });
+    ebKat(G, asil ? [0.95,0.78,0.15] : [0.55,0.45,0.12], function(g){ kutu(g, x0 - 7, x0 + 7, 2, 6, SR_Z.mute - 4, SR_Z.mute + 4); });
+  });
+  /* disari cekilmis kart */
+  ebKat(G, OA_PCB, function(g){ kutu(g, X - 21, X + 21, Y - 1.6, Y, -150, 150); });
+  /* mix bus karti : seritlerin ucunda, enlemesine */
+  ebKat(G, OA_PCB, function(g){ kutu(g, -66, X + 22, Y - 1.6, Y, 158, 198); });
+  ebKat(G, OA_BAKIR, function(g){
+    kutu(g, -44, X, Y, Y + 0.08, 167, 169.2);
+    tube(g, [[X, Y + 0.05, -128], [X, Y + 0.05, 150]], 0.5, 4);
+    kutu(g, X - 0.6, X + 0.6, Y, Y + 0.08, 150, 168);
+    kutu(g, -44.6, -43.4, Y, Y + 0.08, 158, 168);
+    kutu(g, 7.4, 8.6, Y, Y + 0.08, 168, SR_CIP.top - 6);
+  });
+  /* potlar */
+  ['gain', 'hi', 'lo', 'pan'].forEach(function(p){
+    var z = SR_Z[p];
+    ebKat(G, [0.10,0.22,0.55], function(g){ kutu(g, X - 5, X + 5, Y, Y + 7, z - 5, z + 5); });
+    ebKat(G, [0.76,0.77,0.79], function(g){ lathe(g, [[2.6,Y + 7],[2.6,Y + 9],[1.6,Y + 9],[1.6,Y + 18]], 16, X, 0, z); });
+  });
+  /* fader govdesi */
+  ebKat(G, [0.12,0.12,0.13], function(g){ kutu(g, X - 5, X + 5, Y, Y + 9, SR_Z.f0 - 6, SR_Z.f1 + 6); });
+  ebKat(G, [0.76,0.77,0.79], function(g){ kutu(g, X - 0.7, X + 0.7, Y + 9, Y + 15, SR3.faderZ - 0.8, SR3.faderZ + 0.8); });
+  /* XLR'nin karttaki govdesi */
+  ebKat(G, [0.14,0.14,0.15], function(g){ kutu(g, X - 10, X + 10, Y, Y + 16, SR_Z.xlr - 10, SR_Z.xlr + 10); });
+  ebKat(G, [0.70,0.71,0.73], function(g){ lathe(g, [[8.6,Y + 16],[8.6,Y + 17],[0,Y + 17]], 24, X, 0, SR_Z.xlr); });
+  /* kucuk parcalar */
+  var R = smRngG(5);
+  for(i=0;i<26;i++){ var zz = -140 + R()*270, xx = X - 11 - R()*7;
+    ebKat(G, R() < 0.6 ? [0.86,0.76,0.58] : [0.80,0.62,0.18], function(g){ kutu(g, xx - 1.2, xx + 1.2, Y, Y + 2.2, zz - 3, zz + 3); }); }
+  g3Mesh(S, G, null, {parla:0.6});
+  /* entegreler */
+  SR3.M.cip = {};
+  [['pre', X + 12, SR_CIP.pre], ['eq', X + 12, SR_CIP.eq], ['top', 8, SR_CIP.top]].forEach(function(c){
+    var g = geo(); oaDip(g, c[1], Y, c[2], SR_CK, 'z');
+    SR3.M.cip[c[0]] = g3Mesh(S, g, G3MA.koyu);
+    var n = geo(); oaCentik(n, c[1], Y, c[2], SR_CK, 'z'); g3Mesh(S, n, G3MA.kemik);
+  });
+  /* dugmeler */
+  SR3.M.dug = {};
+  [['gain', [0.80,0.14,0.12]], ['hi', [0.14,0.38,0.80]], ['lo', [0.16,0.58,0.30]], ['pan', [0.62,0.62,0.64]]].forEach(function(d){
+    SR3.M.dug[d[0]] = g3Mesh(S, oaDugmeGeo(d[1]), null, {parla:0.9});
+    var m = g3Mesh(S, oaDugmeGeo(karis(d[1], [0.5,0.5,0.5], 0.35)), null, {parla:0.6}); if(m) m.M = oaDondurY(-44, 2, SR_Z[d[0]], d[0] === 'gain' ? 0.6 : 0);
+  });
+  var fg = ebG();
+  ebKat(fg, [0.10,0.10,0.11], function(g){ kutu(g, -7, 7, 2, 11, -5, 5); });
+  ebKat(fg, [0.95,0.95,0.92], function(g){ kutu(g, -7.05, 7.05, 6, 7, -0.4, 0.4); kutu(g, -6, 6, 11.02, 11.1, -0.4, 0.4); });
+  SR3.M.fad = g3Mesh(S, fg, null, {parla:0.8});
+  var mf = g3Mesh(S, fg, null, {parla:0.6}); if(mf) mf.M = mTr(-44, 0, 58);
+  SR3.anah = C.sin + C.cos;
+  srDonusum();
+}
+function srDonusum(){
+  var D = SR3.M.dug; if(!D) return;
+  function a(v){ return -v/15*2.36; }
+  if(D.gain) D.gain.M = oaDondurY(0, 2, SR_Z.gain, 0.5);
+  if(D.hi) D.hi.M = oaDondurY(0, 2, SR_Z.hi, a(SR3.tiz));
+  if(D.lo) D.lo.M = oaDondurY(0, 2, SR_Z.lo, a(SR3.bas));
+  if(D.pan) D.pan.M = oaDondurY(0, 2, SR_Z.pan, 0);
+  if(SR3.M.fad) SR3.M.fad.M = mTr(0, 0, SR3.faderZ);
+}
+/* kilavuz cizgileri : plakadaki ogeden karttaki karsiligina */
+var SR_KIL = null;
+function srKilavuz(){
+  var pts = [], X = SR_PX, Y = SR_PY;
+  [['xlr', 5, 17], ['gain', 2, 18], ['hi', 2, 18], ['lo', 2, 18], ['pan', 2, 18]].forEach(function(e){
+    var z = SR_Z[e[0]], a = [10, e[1], z], b = [X - 3, Y + e[2], z], k;
+    for(k=0;k<=14;k++){ var u = k/14; pts.push(a[0] + (b[0] - a[0])*u, a[1] + (b[1] - a[1])*u, z); }
+  });
+  SR_KIL = new Float32Array(pts);
+}
+/* sinyal yolu : karttaki XLR -> preamp -> ton -> fader -> bus -> toplayici */
+var SR_YOL = null;
+function srYol(){
+  var X = SR_PX, y = SR_PY + 1.2, p = [[X, y + 17, SR_Z.xlr], [X, y, SR_Z.xlr + 12], [X, y, SR_CIP.pre - 10], [X + 12, y + 8, SR_CIP.pre], [X, y, SR_CIP.pre + 10], [X, y, SR_CIP.eq - 10], [X + 12, y + 8, SR_CIP.eq], [X, y, SR_CIP.eq + 10], [X, y, SR_Z.f0 - 4], [X, y + 9.5, SR3.faderZ], [X, y, SR_Z.f1 + 10], [X, y, 168], [8, y, 168], [8, y, SR_CIP.top]];
+  var L = [0], i; for(i=1;i<p.length;i++) L.push(L[i-1] + vLen(vSub(p[i], p[i-1])));
+  SR_YOL = {p:p, L:L};
+}
+function srYolNokta(u){
+  var Y = SR_YOL, s = u*Y.L[Y.L.length - 1], i = 1;
+  while(i < Y.L.length - 1 && Y.L[i] < s) i++;
+  var t = (s - Y.L[i-1])/((Y.L[i] - Y.L[i-1]) || 1);
+  return vAdd(Y.p[i-1], vMul(vSub(Y.p[i], Y.p[i-1]), t));
+}
+var SR_ASAMA = [['pre', 0.06, 0.24], ['eq', 0.24, 0.42], ['fad', 0.42, 0.74], ['top', 0.80, 1.0]];
+function srHazirla(){
+  if(!$('g3srt')) return;
+  SRS = g3Sahne('g3srt', 'g3srtL', {
+    yaw:1.12, pitch:0.50, fov:0.42, pitchMin:0.08, pitchMax:1.35,
+    cerceve:function(){ return [[-66,4,-152],[SR_PX+22,4,-152],[-66,SR_PY-2,198],[SR_PX+22,SR_PY-2,198],[0,12,-152],[0,12,150]]; },
+    anim:function(){ return !mqSlow.matches; },
+    once:function(S, t){
+      if(!S.hazir) return;
+      if(SR3.anah !== C.sin + C.cos) srKur();
+      SR3.t = t;
+      var u = (t*0.16) % 1, as = null;
+      SR_ASAMA.forEach(function(a){ if(u >= a[1] && u < a[2]) as = a[0]; });
+      SR3.as = as;
+      var vr = g3Rgb(C.sin);
+      ['pre', 'eq', 'top'].forEach(function(k){ var m = SR3.M.cip && SR3.M.cip[k]; if(m) m.vurgu = as === k ? [vr[0], vr[1], vr[2], 0.85] : [0,0,0,0]; });
+    },
+    ciz:function(S){
+      if(!SR_YOL) srYol(); if(!SR_KIL) srKilavuz();
+      var kc = g3Rgb(C['ink-3']), kn = SR_KIL.length/3, kcol = new Float32Array(kn*4), i;
+      for(i=0;i<kn;i++){ kcol[i*4] = kc[0]; kcol[i*4+1] = kc[1]; kcol[i*4+2] = kc[2]; kcol[i*4+3] = 0.55; }
+      g3Noktalar(S, SR_KIL, kcol, 2.4*K.fs, 0.25);
+      var n = 10, pos = [], col = [], sv = g3Rgb(C.sin), cv = g3Rgb(C.cos), t = SR3.t || 0;
+      for(i=0;i<n;i++){ var u = ((t*0.16) - i*0.010 + 1) % 1, q = srYolNokta(u); pos.push(q[0], q[1] + 1.4, q[2]); col.push(sv[0], sv[1], sv[2], 1 - i/n*0.75); }
+      for(i=0;i<7;i++){ var v = ((t*0.45) + i/7) % 1, x, z; if(v < 0.2){ x = -44; z = 158 + 50*v; } else { x = -44 + (52)*(v - 0.2)/0.8; z = 168; } pos.push(x, SR_PY + 1.5, z); col.push(cv[0], cv[1], cv[2], 0.9); }
+      g3Noktalar(S, new Float32Array(pos), new Float32Array(col), 7.5*K.fs, 0.4);
+    },
+    etiket:function(S, c2, W, H){
+      var dar = W < 640, as = SR3.as, lis = [];
+      function e(p, t, k, yon, uz){ lis.push({p:p, t:t, r:as === k ? C.sin : C['ink-2'], kalin:as === k, yon:yon, uz:uz}); }
+      e([SR_PX + 12, SR_PY + 8, SR_CIP.pre], dar ? 'preamp' : 'preamp op-amp · gain', 'pre', 1, 34);
+      e([SR_PX + 12, SR_PY + 8, SR_CIP.eq], dar ? 'aktif ton' : 'aktif ton op-amp · bas / tiz', 'eq', 1, 50);
+      e([SR_PX, SR_PY + 9, (SR_Z.f0 + SR_Z.f1)/2], dar ? 'fader' : 'fader · pot, op-amp yok', 'fad', 1, 34);
+      e([8, SR_PY + 8, SR_CIP.top], dar ? 'toplayıcı' : 'toplayıcı op-amp · mix bus', 'top', 1, 34);
+      lis.push({p:[0, 5, SR_Z.xlr], t:dar ? 'XLR' : 'mikrofon girişi (XLR)', r:C['ink-3'], yon:-1, uz:26});
+      lis.push({p:[0, 13, (SR_Z.hi + SR_Z.lo)/2], t:dar ? 'tiz · bas' : 'tiz ve bas düğmeleri', r:C['ink-3'], yon:-1, uz:38});
+      lis.push({p:[SR_PX, SR_PY, -40], t:dar ? 'kanalın kartı' : 'kanalın kartı · dışarı çekildi', r:C['ink-3'], yon:1, uz:30});
+      if(!dar) lis.push({p:[-44, SR_PY + 1, 166], t:'komşu kanal', r:C.cos, yon:1, uz:26});
+      g3Rozetler(S, c2, W, H, lis);
+      ebBaslik(c2, 'BİR MİKSER KANALI · KARTI DIŞARI ÇEKİLMİŞ', 'MİKSER KANALI', W);
+      ebAlt(c2, 'turuncu: bu kanalın sinyali · mavi: komşu kanal · yanan entegre: sinyalin şu an geçtiği op-amp · entegreler 2,2 kat büyük', 'turuncu: sinyal · yanan: şu anki op-amp', W, H);
+    }
+  });
+  srKur(); srYol(); oaFare(SRS);
+  ['bas', 'tiz'].forEach(function(k){
+    var r = $('sr-' + k);
+    r.addEventListener('input', function(){ SR3[k] = +r.value; srDonusum(); srYaz(); srSesGuncel(); if(SRS) SRS.kirli = true; });
+  });
+  $('srDinle').addEventListener('click', function(){ if(SR3.cal) srSesKapat(); else srSesAc(); srYaz(); });
+  window.OA23serit = { dur:function(){ if(SR3.cal){ srSesKapat(); srYaz(); } } };
+  srYaz();
+}
+function srDb(f){ var O = window.OA23; if(!O) return 0; var h = O.tonYanit(f, SR3.bas, SR3.tiz); return 20*Math.log10(Math.hypot(h[0], h[1])); }
+function srT(d){ return (d > 0.05 ? '+' : d < -0.05 ? '−' : '') + nf(Math.abs(d), 1) + ' dB'; }
+function srYaz(){
+  $('v-srbas').textContent = srT(SR3.bas); $('v-srtiz').textContent = srT(SR3.tiz);
+  $('sr100').textContent = srT(srDb(100)); $('sr1k').textContent = srT(srDb(1000)); $('sr10k').textContent = srT(srDb(10000));
+  var b = $('srDinle'); b.textContent = SR3.cal ? 'Durdur' : 'Dinle'; b.classList.toggle('on', SR3.cal);
+}
+/* ses : sarki (gitar + bas + davul), bas ve tiz raflari canli */
+var SRA = null;
+function srSesAc(){
+  try{
+    var O = window.OA23; if(!O) return;
+    O.durdur();
+    if(!SRA){
+      var ac = new (window.AudioContext || window.webkitAudioContext)(), Sg = O.sinyaller(), n = Sg.akor.length, ab = ac.createBuffer(1, n, O.SR), d = ab.getChannelData(0), i, m = 0;
+      for(i=0;i<n;i++){ d[i] = 0.42*Sg.akor[i] + 0.36*Sg.bas[i] + 0.5*Sg.zil[i]; m = Math.max(m, Math.abs(d[i])); }
+      for(i=0;i<n;i++) d[i] *= 0.2/m;
+      var ls = ac.createBiquadFilter(); ls.type = 'lowshelf'; ls.frequency.value = 150;
+      var hs = ac.createBiquadFilter(); hs.type = 'highshelf'; hs.frequency.value = 6000;
+      var lim = ac.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.15;
+      var kz = ac.createGain(); kz.gain.value = 0;
+      ls.connect(hs); hs.connect(lim); lim.connect(kz); kz.connect(ac.destination);
+      SRA = {ac:ac, ab:ab, ls:ls, hs:hs, kz:kz, src:null};
+    }
+    if(SRA.ac.state === 'suspended') SRA.ac.resume();
+    var s = SRA.ac.createBufferSource(); s.buffer = SRA.ab; s.loop = true; s.connect(SRA.ls); s.start(); SRA.src = s;
+    SR3.cal = true; srSesGuncel();
+    SRA.kz.gain.setTargetAtTime(1, SRA.ac.currentTime, 0.04);
+  }catch(e){ SR3.cal = false; }
+}
+function srSesGuncel(){ if(!SRA || !SR3.cal) return; var t = SRA.ac.currentTime; SRA.ls.gain.setTargetAtTime(SR3.bas, t, 0.03); SRA.hs.gain.setTargetAtTime(SR3.tiz, t, 0.03); }
+function srSesKapat(){
+  SR3.cal = false;
+  if(!SRA) return;
+  try{ var t = SRA.ac.currentTime, s = SRA.src; SRA.kz.gain.setTargetAtTime(0, t, 0.03); setTimeout(function(){ try{ if(s) s.stop(); }catch(e){} }, 250); SRA.src = null; }catch(e){}
+}
+
+/* ================= dengeli kablo ================= */
+var KB3 = { den:true, oyn:true, anah:'', M:{} };
+var KBS = null;
+var KB_X0 = -120, KB_X1 = 96, KB_KES0 = -62, KB_KES1 = 48, KB_HUM = [-10, 30, -34];
+function kbSarmal(faz, r, x0, x1){ var p = [], x; for(x = x0; x <= x1 + 0.01; x += 1.2) p.push([x, r*Math.cos(x/22*TAU + faz), r*Math.sin(x/22*TAU + faz)]); return p; }
+function kbKur(){
+  var S = KBS; if(!S || !S.hazir) return;
+  g3Temizle(S, function(){ return true; });
+  var G = ebG(), den = KB3.den;
+  /* dis kilif: kesik bolgenin iki yaninda */
+  ebKat(G, [0.10,0.10,0.11], function(g){
+    latheX(g, [[0, KB_X0], [5.6, KB_X0], [5.6, KB_KES0], [4.8, KB_KES0]], 28, 0, 0, 0);
+    latheX(g, [[4.8, KB_KES1], [5.6, KB_KES1], [5.6, KB_X1], [0, KB_X1]], 28, 0, 0, 0);
+  });
+  /* orgu ekran : kesigin ilk kisminda gorunur */
+  ebKat(G, [0.72,0.70,0.66], function(g){
+    var x, a;
+    for(x = KB_KES0; x < KB_KES0 + 34; x += 2.2) for(a = 0; a < 16; a++){
+      var a0 = a/16*TAU + x*0.15, a1 = a0 + TAU/16*0.6;
+      quad(g, [x, 4.5*Math.cos(a0), 4.5*Math.sin(a0)], [x + 1.8, 4.5*Math.cos(a0 + 0.25), 4.5*Math.sin(a0 + 0.25)], [x + 1.8, 4.5*Math.cos(a1 + 0.25), 4.5*Math.sin(a1 + 0.25)], [x, 4.5*Math.cos(a1), 4.5*Math.sin(a1)],
+        [0, Math.cos(a0), Math.sin(a0)], [0, Math.cos(a0), Math.sin(a0)], [0, Math.cos(a1), Math.sin(a1)], [0, Math.cos(a1), Math.sin(a1)]);
+    }
+  });
+  /* teller */
+  if(den){
+    ebKat(G, [0.80,0.16,0.12], function(g){ tube(g, kbSarmal(0, 1.7, KB_KES0 - 4, KB_KES1 + 4), 1.35, 10); });
+    ebKat(G, [0.92,0.92,0.90], function(g){ tube(g, kbSarmal(Math.PI, 1.7, KB_KES0 - 4, KB_KES1 + 4), 1.35, 10); });
+  } else {
+    ebKat(G, [0.80,0.16,0.12], function(g){ tube(g, [[KB_KES0 - 4, 0, 0], [KB_KES1 + 4, 0, 0]], 1.35, 10); });
+  }
+  /* sol uc : XLR fis */
+  ebKat(G, [0.78,0.79,0.81], function(g){ latheX(g, [[0, KB_X0 - 46], [9.5, KB_X0 - 46], [9.5, KB_X0 - 12], [7.5, KB_X0 - 6], [6.2, KB_X0]], 32, 0, 0, 0); });
+  ebKat(G, [0.12,0.12,0.13], function(g){ latheX(g, [[6.4, KB_X0 - 6], [6.4, KB_X0 + 10], [5.6, KB_X0 + 12]], 24, 0, 0, 0); });
+  /* sag uc : alici kart */
+  ebKat(G, OA_PCB, function(g){ kutu(g, KB_X1 + 4, KB_X1 + 64, -11.6, -10, -22, 22); });
+  ebKat(G, OA_BAKIR, function(g){
+    tube(g, [[KB_X1, 0, 0], [KB_X1 + 8, -9.8, den ? -3 : 0], [KB_X1 + 22, -9.9, den ? -5 : 0]], 0.5, 5);
+    tube(g, [[KB_X1, 0, 0], [KB_X1 + 8, -9.8, 3], [KB_X1 + 22, -9.9, 5]], 0.5, 5);
+    tube(g, [[KB_X1 + 46, -9.9, 0], [KB_X1 + 64, -9.9, 0]], 0.5, 5);
+  });
+  /* dirences benzer dort parca (fark yukseltecinin direncleri) */
+  [[KB_X1 + 16, -10], [KB_X1 + 16, 10], [KB_X1 + 36, -14], [KB_X1 + 36, 14]].forEach(function(q){
+    ebKat(G, [0.86,0.76,0.58], function(g){ latheX(g, [[0, -3.2], [1.2, -3.2], [1.2, 3.2], [0, 3.2]], 12, q[0], -10 + 2.2, q[1]); });
+  });
+  /* cikis kablosu */
+  ebKat(G, [0.10,0.10,0.11], function(g){ latheX(g, [[0, KB_X1 + 64], [3.0, KB_X1 + 64], [3.0, KB_X1 + 120], [0, KB_X1 + 120]], 18, 0, -8, 0); });
+  /* ugultu kaynagi : elektrik kablosu */
+  ebKat(G, [0.08,0.08,0.08], function(g){ latheX(g, [[0, KB_X0 - 20], [4.2, KB_X0 - 20], [4.2, KB_X1 + 20], [0, KB_X1 + 20]], 22, 0, KB_HUM[1], KB_HUM[2]); });
+  ebKat(G, [0.90,0.90,0.88], function(g){ kutu(g, KB_X1 + 20, KB_X1 + 44, KB_HUM[1] - 9, KB_HUM[1] + 9, KB_HUM[2] - 12, KB_HUM[2] + 12); });
+  g3Mesh(S, G, null, {parla:0.7});
+  var c = geo(); oaDip(c, KB_X1 + 34, -10, 0, 1.3); KB3.M.cip = g3Mesh(S, c, G3MA.koyu);
+  var n = geo(); oaCentik(n, KB_X1 + 34, -10, 0, 1.3); g3Mesh(S, n, G3MA.kemik);
+  KB3.anah = C.sin + C.cos + C.arc + (den ? 1 : 0);
+}
+function kbHazirla(){
+  if(!$('g3kbl')) return;
+  KBS = g3Sahne('g3kbl', 'g3kblL', {
+    yaw:0.42, pitch:0.36, fov:0.40, pitchMin:-0.2, pitchMax:1.3,
+    cerceve:function(){ return [[KB_X0 - 46, -12, 0], [KB_X1 + 120, -12, 0], [KB_X0 - 46, KB_HUM[1] + 10, KB_HUM[2]], [KB_X1 + 44, KB_HUM[1] + 10, KB_HUM[2]], [0, -12, 24], [0, 8, -46]]; },
+    anim:function(){ return KB3.oyn && !mqSlow.matches; },
+    once:function(S, t){ if(!S.hazir) return; if(KB3.anah !== C.sin + C.cos + C.arc + (KB3.den ? 1 : 0)) kbKur(); KB3.t = t; },
+    ciz:function(S){
+      var t = KB3.t || 0, pos = [], col = [], sv = g3Rgb(C.sin), av = g3Rgb(C.arc), i, k, den = KB3.den;
+      /* ugultu halkalari : elektrik kablosundan yayiliyor */
+      for(k=0;k<3;k++){
+        var r = ((t*0.55 + k/3) % 1)*44 + 4, al = 1 - r/48;
+        for(i=0;i<40;i++){ var a = i/40*TAU; for(var x = -40; x <= 40; x += 40){ pos.push(x, KB_HUM[1] + r*Math.sin(a), KB_HUM[2] + r*Math.cos(a)); col.push(av[0], av[1], av[2], 0.55*al); } }
+      }
+      /* sinyal noktalari teller boyunca, ugultu noktalari kesik bolgede binip saga akiyor */
+      function telP(x, faz){ return den ? [x, 1.7*Math.cos(x/22*TAU + faz), 1.7*Math.sin(x/22*TAU + faz)] : [x, 0, 0]; }
+      var tellr = den ? [0, Math.PI] : [0];
+      tellr.forEach(function(faz){
+        for(i=0;i<14;i++){ var x = KB_KES0 + ((t*30 + i*8) % (KB_KES1 - KB_KES0)); var q = telP(x, faz); pos.push(q[0], q[1] + 2.0, q[2]); col.push(sv[0], sv[1], sv[2], 0.95); }
+        for(i=0;i<9;i++){ var x2 = -20 + ((t*30 + i*7.5 + 3) % (KB_KES1 + 20)); var q2 = telP(x2, faz); pos.push(q2[0], q2[1] + 2.0, q2[2]); col.push(av[0], av[1], av[2], 0.9); }
+      });
+      /* cikis : sinyal hep, ugultu yalniz dengesizde */
+      for(i=0;i<8;i++){ var x3 = KB_X1 + 66 + ((t*30 + i*7) % 52); pos.push(x3, -8 + 4, 0); col.push(sv[0], sv[1], sv[2], 0.95); }
+      if(!den) for(i=0;i<6;i++){ var x4 = KB_X1 + 66 + ((t*30 + i*9 + 4) % 52); pos.push(x4, -8 + 4, 0); col.push(av[0], av[1], av[2], 0.9); }
+      g3Noktalar(S, new Float32Array(pos), new Float32Array(col), 5.5*K.fs, 0.5);
+    },
+    etiket:function(S, c2, W, H){
+      var dar = W < 640, den = KB3.den, lis = [];
+      lis.push({p:[KB_X1 + 10, KB_HUM[1] + 5, KB_HUM[2]], t:dar ? 'elektrik kablosu' : 'elektrik kablosu · 50 Hz alan', r:C.arc, yon:-1, uz:26, kalin:true});
+      lis.push({p:[KB_KES0 + 50, 2, 0], t:den ? (dar ? 'iki tel, burgulu' : 'sıcak (+) ve soğuk (−) tel, birbirine sarılı') : (dar ? 'tek sinyal teli' : 'tek sinyal teli · dönüş ekrandan'), r:C['ink-2'], yon:1, uz:40});
+      lis.push({p:[KB_KES0 + 14, 4.5, 0], t:'örgü ekran', r:C['ink-3'], yon:-1, uz:30});
+      lis.push({p:[KB_X1 + 34, -5, 0], t:den ? (dar ? 'fark yükselteci' : 'fark yükselteci · sıcak − soğuk') : (dar ? 'giriş' : 'dengesiz giriş'), r:C.sin, yon:-1, uz:34, kalin:true});
+      lis.push({p:[KB_X0 - 30, 9.5, 0], t:'XLR', r:C['ink-3'], yon:1, uz:26});
+      g3Rozetler(S, c2, W, H, lis);
+      ebBaslik(c2, den ? 'DENGELİ KABLO · DIŞ KILIF AÇILMIŞ' : 'DENGESİZ KABLO · DIŞ KILIF AÇILMIŞ', den ? 'DENGELİ KABLO' : 'DENGESİZ KABLO', W);
+      kbSkop(c2, W, H, dar);
+      ebAlt(c2, 'turuncu: müzik sinyali · pembe: uğultu · temsilî çizim, ölçek ve hız ayarlandı', 'turuncu: sinyal · pembe: uğultu', W, H);
+    }
+  });
+  kbKur(); oaFare(KBS);
+  [].slice.call(document.querySelectorAll('[data-kbd]')).forEach(function(b){ b.addEventListener('click', function(){ KB3.den = b.getAttribute('data-kbd') === '1'; kbYaz(); if(KBS) KBS.kirli = true; }); });
+  $('kbOyn').addEventListener('click', function(){ KB3.oyn = !KB3.oyn; kbYaz(); if(KBS) KBS.kirli = true; });
+  kbYaz();
+}
+/* kucuk osiloskop : alicidaki teller ve cikis */
+function kbSkop(c2, W, H, dar){
+  var bw = dar ? Math.min(W - 24, 220) : 230, bh = dar ? 96 : 132, x0 = W - bw - 12, y0 = dar ? H - bh - 30 : 34*K.fs, den = KB3.den, t = KB3.t || 0;
+  if(dar){ x0 = 12; }
+  c2.save(); c2.globalAlpha = 0.94; c2.fillStyle = C.panel; c2.fillRect(x0, y0, bw, bh); c2.globalAlpha = 1; c2.strokeStyle = C.line; c2.lineWidth = 1; c2.strokeRect(x0 + 0.5, y0 + 0.5, bw - 1, bh - 1);
+  /* her satirda iki iz : muzik (turuncu) ve ugultu (pembe) */
+  var sat = den ? [['sıcak tel', 1, 1], ['soğuk tel', -1, 1], ['çıkış = sıcak − soğuk', 2, 0]] : [['sinyal teli', 1, 1], ['çıkış', 1, 1]];
+  var rh = (bh - 10)/sat.length;
+  function muz(u){ return 0.62*Math.sin(TAU*(2.6*u + t*0.35)) + 0.28*Math.sin(TAU*(6.1*u + t*0.5) + 1.2); }
+  function hum(u){ return 0.75*Math.sin(TAU*(1.0*u - t*0.9)); }
+  sat.forEach(function(s, k){
+    var yc = y0 + 6 + rh*(k + 0.5), A = rh*0.19;
+    setFont(c2, 8.5*K.fs, 600); c2.fillStyle = C['ink-3']; c2.textAlign = 'left'; c2.textBaseline = 'alphabetic'; c2.fillText(s[0], x0 + 6, yc - rh*0.30);
+    c2.strokeStyle = C.line; c2.globalAlpha = 0.5; c2.lineWidth = 1; c2.beginPath(); c2.moveTo(x0 + 6, yc); c2.lineTo(x0 + bw - 6, yc); c2.stroke(); c2.globalAlpha = 1;
+    [[C.arc, function(u){ return s[2]*hum(u); }, 1.3], [C.sin, function(u){ return s[1]*muz(u)*(s[1] === 2 ? 0.75 : 1); }, 1.8]].forEach(function(iz){
+      c2.strokeStyle = iz[0]; c2.lineWidth = iz[2]*K.lw; c2.beginPath();
+      for(var i=0;i<=120;i++){ var u = i/120, x = x0 + 6 + u*(bw - 12), y = yc - iz[1](u)*A*1.5; if(i) c2.lineTo(x, y); else c2.moveTo(x, y); }
+      c2.stroke();
+    });
+  });
+  c2.restore();
+}
+function kbYaz(){
+  [].slice.call(document.querySelectorAll('[data-kbd]')).forEach(function(b){ var on = (b.getAttribute('data-kbd') === '1') === KB3.den; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $('kbKablo').textContent = KB3.den ? 'iki telde aynı' : 'sinyal telinde';
+  $('kbCik').textContent = KB3.den ? 'neredeyse yok (−54 dB)' : 'olduğu gibi kalır';
+  $('kbOyn').textContent = KB3.oyn ? 'Durdur' : 'Oynat';
+}
+function smRngG(s){ s = (s >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s/4294967296; }; }
+
+/* etiketler : gizli; parcanin uzerinde kucuk bir isaret noktasi, imlec (ya da dokunma) yaklasinca o parcanin adi gorunur.
+   Yari saydam kutu, yazi yakinlastirmayla buyuyup kuculur. (g3.js'tekinin yerine gecer) */
+function oaFare(S){
+  if(!S || !S.cv) return;
+  var cv = S.cv, bas = null;
+  function yer(e){ var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cv.addEventListener('pointermove', function(e){ if(e.pointerType === 'mouse'){ S.fare = yer(e); S.kirli = true; } });
+  cv.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ S.fare = null; S.kirli = true; } });
+  cv.addEventListener('pointerdown', function(e){ bas = yer(e); });
+  cv.addEventListener('pointerup', function(e){
+    if(e.pointerType === 'mouse' || !bas) return;
+    var p = yer(e); if(Math.hypot(p[0] - bas[0], p[1] - bas[1]) < 8){ S.fare = p; S.kirli = true; }
+    bas = null;
+  });
+}
+function g3Rozetler(S, c2, W, H, lis){
+  function setFont(ctx, px, w){ ctx.font = (w||500)+' '+Math.max(7, Math.round(px))+'px "IBM Plex Mono",ui-monospace,monospace'; }
+  var zs = Math.max(0.6, Math.min(1.8, Math.pow(S.zoom || 1, 0.8))), fs = (W < 520 ? 9.5 : 10.5)*zs, F = S.fare, sec = -1, enk = 30*K.fs;
+  var qs = lis.map(function(e){ if(!e) return null; var q = e.ekran || g3Yansit(S, e.p); return q[2] > 0 ? q : null; });
+  /* isaret noktalari */
+  qs.forEach(function(q, i){
+    if(!q) return; var col = lis[i].r || C['ink-2'];
+    if(F){ var d = Math.hypot(q[0] - F[0], q[1] - F[1]); if(d < enk){ enk = d; sec = i; } }
+    c2.save(); c2.globalAlpha = 0.9; c2.fillStyle = C.panel; c2.beginPath(); c2.arc(q[0], q[1], 4.6*K.fs, 0, TAU); c2.fill();
+    c2.strokeStyle = col; c2.lineWidth = 1.6*K.lw; c2.stroke(); c2.fillStyle = col; c2.beginPath(); c2.arc(q[0], q[1], 1.8*K.fs, 0, TAU); c2.fill(); c2.restore();
+  });
+  if(sec < 0) return;
+  var e = lis[sec], q = qs[sec];
+  setFont(c2, fs*K.fs, e.kalin ? 600 : 500);
+  var w = c2.measureText(e.t).width + 14*K.fs*zs, h = 18*K.fs*zs;
+  var yon = q[1] < H*0.5 ? 1 : -1;
+  var tx = Math.max(w/2 + 3, Math.min(W - w/2 - 3, q[0])), ty = Math.max(h/2 + 26*K.fs, Math.min(H - h/2 - 24*K.fs, q[1] + yon*(16*K.fs + h/2)));
+  var col = e.r || C['ink-2'];
+  c2.save();
+  c2.fillStyle = C.panel; c2.globalAlpha = 0.72; c2.fillRect(tx - w/2, ty - h/2, w, h);
+  c2.globalAlpha = 0.9; c2.strokeStyle = col; c2.lineWidth = 1; c2.strokeRect(tx - w/2 + 0.5, ty - h/2 + 0.5, w - 1, h - 1);
+  c2.globalAlpha = 1; c2.fillStyle = col; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+  c2.fillText(e.t, tx, ty + 0.5);
+  c2.restore();
+}
+
+srHazirla(); kbHazirla();
+requestAnimationFrame(g3Dongu);
+})();
+</script>
+
